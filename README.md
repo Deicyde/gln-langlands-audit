@@ -1,8 +1,10 @@
 # A Lean audit of the GLₙ challenge
 
+**[Counterexample to the symmetric-power draft](COUNTEREXAMPLE.md).** The full proposition in [the contributor’s fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126) fails for the constant GL₃ eigenform and its symmetric square. [Lean proves the negation](Counterexample.lean) independently of gln. The finite clause forces a central eigenvalue of $p^{-3}$ while the condition at infinity forces a root of unity. The [corrected statement](DraftStatement.lean#L50-L59) still requires two comparison results to follow from gln in general.
+
 **What follows if the statements in [constantterm/gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean) hold?** Corollary E alone implies Mathlib's Riemann hypothesis, the primitive Dirichlet GRH formulation in Formal Conjectures, and its Dedekind ERH formulation. Corollary D implies an almost-everywhere transfer of finite Satake parameters for bounded cuspidal Hecke eigenfunctions.
 
-These are **conditional implications**. The upstream results are hypotheses. This project does not verify their proofs or establish the full Langlands functoriality conjecture.
+The deductions from gln are **conditional implications**. The upstream results are hypotheses. This project does not verify their proofs or establish the full Langlands functoriality conjecture.
 
 ## Where to start
 
@@ -31,7 +33,7 @@ Take **zero input forms** and a one-dimensional trivial output in E. This produc
 3. [DirichletBoundary.lean](DirichletBoundary.lean) proves the equivalence between the all-character strip result and the [Formal Conjectures primitive-character statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/Millennium/RiemannHypothesis.lean#L70-L97). The proof treats the trivial zeros, parity, the boundary lines and induced characters. Modulus one then gives ordinary RH.
 4. For [Dedekind ERH](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/Millennium/RiemannHypothesis.lean#L107-L131), omit no primes. [ZetaEuler.lean](ZetaEuler.lean) compares the Euler product with Mathlib's series on its half-plane of convergence. [Universe.lean](Universe.lean) transports the series to a small isomorphic field. As in Formal Conjectures, the target quantifies over every holomorphic continuation away from 1. It does not assert that a continuation exists.
 
-The RH target is Mathlib's definition directly. The GRH and ERH propositions are transcribed under local namespaces to keep the toolchain pinned to the upstream version. We do not import Formal Conjectures or use its theorem bodies.
+The RH target is Mathlib's definition directly. The GRH and ERH propositions are transcribed under local namespaces to keep the toolchain pinned to the upstream version. The RH reductions use no Formal Conjectures imports or theorem bodies.
 
 ## What the transfer result says
 
@@ -41,22 +43,19 @@ The conclusion gives **one global multiset** of cusp constituents of the prescri
 
 The power formulas use the upstream representation examples and eigenvalue identities. The proof [derives continuity from regular coordinates](Solutions.lean#L259-L278). For the adjoint action, adjoining one scalar eigenvalue restores all pairwise ratios. There is no assertion of local compatibility at ramified or archimedean places in these targets.
 
-## Comparison with the symmetric-power draft
+## The symmetric-power draft and the correction
 
-At the pinned revision of [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/81b9ece3370fcb843744d41c74fa69ae8a125ac4) I found [Borel–Jacquet foundations](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjecturesForMathlib/NumberTheory/AutomorphicForm/BorelJacquet.lean). The [symmetric-power conjecture](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L143) I located is in a contributor's fork.
+See the [counterexample, correction and replay instructions](COUNTEREXAMPLE.md). The full draft was checked on its original Lean 4.33.1 toolchain and on the gln Lean 4.34.1 toolchain. The refutation applies to that draft's combination of normalizations. It leaves the finite-only statement and conventional Langlands functoriality open.
 
-The draft asks for a single Borel–Jacquet eigenform over $\mathbb{Q}$ for each automorphic eigenform, including noncuspidal inputs. Its full version also transfers the infinitesimal character at infinity. Proving the draft would require a comparison of spaces of forms and Hecke operators, a broader source class, a realization of the output, and an archimedean argument. **Neither the full draft nor its finite-place variant is proved here.**
-
-There is a further local issue. Substituting the challenge's Hecke scalars into the [draft polynomial](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjecturesForMathlib/NumberTheory/Hecke/Satake.lean#L112-L173) multiplies the analytic roots in rank $m$ by $(\sqrt p)^{m-1}$. For degree $k$ and output rank $N=\binom{m+k-1}{k}$, the two paths multiply the same monomials by different factors in general.
-
-| Path | Factor |
+| Result | Status |
 | --- | --- |
-| Form the input polynomial, then take degree-$k$ monomials | $(\sqrt p)^{k(m-1)}$ |
-| Take degree-$k$ monomials, then form the output polynomial | $(\sqrt p)^{N-1}$ |
+| [Full original draft](verification/Literal.lean) | Refuted in Lean, only standard axioms |
+| [Correction of the root scale](NormalizationFix.lean) | Analytic parameters recovered in all ranks |
+| [Corrected draft for degrees zero and one](SmallPowers.lean) | Proved directly |
+| [One isobaric output at finite places and infinity](StrongTransfer.lean) | Derived from gln statements |
+| [General corrected FC eigenform statement](GlnBridge.lean) | Conditional on gln and two additional comparisons, `Recognizes` and `Realizes` |
 
-[corrected](Comparison.lean#L62-L71) proves that scaling the **output tuple** by the ratio of the first factor to the second reconciles the two polynomials. [glTwo](Comparison.lean#L73-L80) proves this ratio can be taken to be 1 for every $k$ when $m=2$. These are local identities for tuples attached to the same global multiset. They do not construct an automorphic form realizing the rescaling.
-
-For $m=3$, $k=2$, [symSq_three_last](Normalization.lean#L163-L178) shows that the draft's arithmetic rule with $a_0=b_0=a_3=1$ forces $p^{15}b_6=p^{12}$. This calculation constrains the central eigenvalue. It leaves open whether a global eigenform satisfies the draft.
+[Draft verification record](draft-checks.txt) · [Proof on the original definitions](Counterexample.lean) · [Independent replay](scripts/verify_native.py)
 
 ## Checking the result
 
@@ -70,7 +69,7 @@ lake build NewChallenge
 lake build
 ```
 
-To work on the targets alone, stop after `lake build NewChallenge`. The full build includes the large upstream specification and can take substantially longer. Warnings about placeholders in the vendored file are expected. The toolchain is Lean 4.34.1 and Mathlib is pinned to [d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612).
+To work on the targets alone, stop after `lake build NewChallenge`. For only the refutation use `lake build Counterexample`. The full build includes the large upstream specification and can take substantially longer. Warnings about placeholders in the vendored file are expected. The toolchain is Lean 4.34.1 and Mathlib is pinned to [d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612).
 
 The [axiom report](checks.txt) records the `#print axioms` output. After building, use `lake env lean Solutions.lean` to rerun the main checks.
 
@@ -79,6 +78,6 @@ The [axiom report](checks.txt) records the `#print axioms` output. After buildin
 
 ## Sources and license
 
-[Challenge.lean](Challenge.lean) is an unmodified copy from [constantterm/gln at 9924a35](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean). Its SHA-256 is `7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d`. The other Lean files are specific to this audit and include source credits for adapted definitions and proofs. The Euler product argument adapts parts of the upstream proof library. See [ZetaEuler.lean](ZetaEuler.lean#L1-L8) and the [boundary proof credits](DirichletBoundary.lean#L1-L24).
+[Challenge.lean](Challenge.lean) is an unmodified copy from [constantterm/gln at 9924a35](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean). Its SHA-256 is `7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d`. The ten modules in [FormalConjecturesForMathlib](FormalConjecturesForMathlib) come from [bwangpj/formal-conjectures at 4eec9b35](https://github.com/bwangpj/formal-conjectures/tree/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjecturesForMathlib/NumberTheory), with a compatibility edit to proofs in HeckePair.lean. The other modules include credits for adapted definitions and proofs. The Euler product argument adapts parts of the upstream proof library. See [ZetaEuler.lean](ZetaEuler.lean#L1-L8) and the [boundary proof credits](DirichletBoundary.lean#L1-L24).
 
 [Apache License 2.0](LICENSE).

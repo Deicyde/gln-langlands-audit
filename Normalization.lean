@@ -142,10 +142,10 @@ theorem satakeParameters_prod (p : ℕ) (a : Fin (m + 1) → ℂ) (ha : a 0 = 1)
       (heckePolynomial p a).coeff (m - j.val) =
         (-1) ^ j.val * (p : ℂ) ^ j.val.choose 2 * a j := by
     rw [heckePolynomial, finsetSum_coeff, Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-    · rw [coeff_C_mul_X_pow, ite_eq_left rfl]
+    · rw [coeff_C_mul_X_pow]; simp
     · intro i _ hij
       have h : m - i.val ≠ m - j.val := by omega
-      rw [coeff_C_mul_X_pow, ite_eq_right (Ne.symm h)]
+      rw [coeff_C_mul_X_pow]; simp [Ne.symm h]
   have htop : (heckePolynomial p a).coeff m = 1 := by simpa [ha] using hc 0
   have hdeg : (heckePolynomial p a).natDegree = m := by
     apply le_antisymm

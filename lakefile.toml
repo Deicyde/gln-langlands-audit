@@ -1,5 +1,5 @@
 name = "gln_langlands_audit"
-defaultTargets = ["Solutions", "Comparison"]
+defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge"]
 weakLeanArgs = ["-j2"]
 
 [[require]]
@@ -33,3 +33,46 @@ name = "Solutions"
 
 [[lean_lib]]
 name = "Comparison"
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+globs = ["FormalConjecturesForMathlib.+"]
+
+[[lean_lib]]
+name = "AdeleCenter"
+
+[[lean_lib]]
+name = "ArchCenter"
+
+[[lean_lib]]
+name = "CentralHecke"
+
+[[lean_lib]]
+name = "ConstantWeight"
+
+[[lean_lib]]
+name = "VermaModel"
+
+[[lean_lib]]
+name = "VermaNonzero"
+
+[[lean_lib]]
+name = "DraftStatement"
+
+[[lean_lib]]
+name = "Counterexample"
+
+[[lean_lib]]
+name = "SmallPowers"
+
+[[lean_lib]]
+name = "CorrectedReduction"
+
+[[lean_lib]]
+name = "StrongTransfer"
+
+[[lean_lib]]
+name = "GlnBridge"
+
+[[lean_lib]]
+name = "NormalizationFix"

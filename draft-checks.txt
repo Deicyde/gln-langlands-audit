@@ -1,0 +1,79 @@
+Verification record for the symmetric-power draft
+Source https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126
+SHA-256 of the upstream statement file d4c6dde81b63ba5c164ebd002067f36ac88965bcecb54b579e24aef7d58c89d2
+
+1. Native replay, using the ten unmodified FC modules
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checked with lean -j2 in module dependency order. The proof source and
+the extracted Literal.lean exactly match the verify_native.py inputs.
+Only the axiom lines are reproduced below. Literal.lean has one warning
+for the unused name of the input hypothesis copied from the draft.
+
+Counterexample.lean
+'GlnChallenge.Draft.noSymmetricSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.not_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Literal.lean
+'SymmetricPowerFunctoriality.literal_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+2. Main project, with the five proof-script port changes in HeckePair.lean
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lake targets Counterexample, SmallPowers, NormalizationFix, CorrectedReduction
+and Comparison passed using local checkouts at the locked revisions.
+
+DraftStatement.lean
+'GlnChallenge.Draft.Original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.Corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ConstantWeight.lean
+'GlnChallenge.Draft.constantWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+VermaNonzero.lean
+'VermaModel.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ArchCenter.lean
+'SemanticAudit.archInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemanticAudit.symSquareTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CentralHecke.lean
+'GlnChallenge.Draft.constantEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.lastEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.lastConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AdeleCenter.lean
+'GlnChallenge.Draft.centralPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Counterexample.lean
+'GlnChallenge.Draft.noSymmetricSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.not_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NormalizationFix.lean
+'GlnChallenge.Draft.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.correctedCentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SmallPowers.lean
+'GlnChallenge.Draft.correctedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.correctedOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CorrectedReduction.lean
+'GlnChallenge.Draft.diagonalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.Spectrum.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. Conditional gln theorems, checked with lean -j2 on the pinned specification
+The upstream satI definition itself depends on a placeholder. The gln
+statement types therefore have a different axiom report from section 2.
+The final two theorems also assume recognition and realization explicitly.
+
+StrongTransfer.lean
+'GlnChallenge.Draft.StrongTransfer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.strong' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.strongFromOriginal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+GlnBridge.lean
+'AutomorphicTensorProduct.satI' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.glnSpectrum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.transferOnSpectrum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.correctedFromClauses' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GlnChallenge.Draft.correctedFromOriginal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
