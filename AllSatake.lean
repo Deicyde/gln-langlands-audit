@@ -35,7 +35,7 @@ local instance (v : Pl ℚ) : CompactSpace (v.adicCompletionIntegers ℚ) := by
 
 /-- The orbit is the image of the compact group of integral matrices in
 the discrete space of cosets. -/
-private theorem finiteOrbit (v : Pl F) [CompactSpace (v.adicCompletionIntegers F)]
+theorem finiteOrbit (v : Pl F) [CompactSpace (v.adicCompletionIntegers F)]
     (g : GL (Fin n) (v.adicCompletion F)) :
     (MulAction.orbit (KO v n) (g : _ ⧸ KO v n)).Finite := by
   let U := (v.adicCompletionIntegers F).toSubring
@@ -91,13 +91,11 @@ private theorem finiteOrbit (v : Pl F) [CompactSpace (v.adicCompletionIntegers F
 
 /-- The group permutes the cosets being summed, so the sum of translates
 of a fixed vector is fixed. -/
-private theorem sphericalSum {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
+theorem sphericalSum_fixed {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
     (K : Subgroup G) (ρ : Representation ℂ G V) (x : V)
-    (hx : ∀ y : V, (∀ k ∈ K, ρ k y = y) ↔ ∃ a : ℂ, y = a • x)
+    (fixed : ∀ k ∈ K, ρ k x = x)
     (g : G) (hf : (MulAction.orbit K (g : G ⧸ K)).Finite) :
-    ∃ a : ℂ, (∑ h ∈ hf.toFinset, ρ h.out x) = a • x := by
-  have fixed := (hx x).mpr ⟨1, (one_smul _ x).symm⟩
-  refine (hx _).mp ?_
+    ∀ k ∈ K, ρ k (∑ h ∈ hf.toFinset, ρ h.out x) = ∑ h ∈ hf.toFinset, ρ h.out x := by
   intro k hk
   rw [map_sum]
   let u : K := ⟨k, hk⟩
@@ -123,15 +121,22 @@ private theorem sphericalSum {G V : Type} [Group G] [AddCommGroup V] [Module ℂ
     rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel_left] at hm
     exact hm.symm
 
+private theorem sphericalSum {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
+    (K : Subgroup G) (ρ : Representation ℂ G V) (x : V)
+    (hx : ∀ y : V, (∀ k ∈ K, ρ k y = y) ↔ ∃ a : ℂ, y = a • x)
+    (g : G) (hf : (MulAction.orbit K (g : G ⧸ K)).Finite) :
+    ∃ a : ℂ, (∑ h ∈ hf.toFinset, ρ h.out x) = a • x := by
+  have fixed := (hx x).mpr ⟨1, (one_smul _ x).symm⟩
+  exact (hx _).mp (sphericalSum_fixed K ρ x fixed g hf)
 
-private theorem hecke_sum (v : Pl ℚ) (g : GL (Fin n) (v.adicCompletion ℚ))
+theorem hecke_sum (v : Pl ℚ) (g : GL (Fin n) (v.adicCompletion ℚ))
     (φ : AdelicFunction ℚ n) :
     hecke v g φ = ∑ h ∈ (finiteOrbit v g).toFinset, rt (finitePlaceEmbedding v h.out) φ := by
   funext z
   rw [Finset.sum_apply, hecke, finsum_mem_eq_finite_toFinset_sum _ (finiteOrbit v g)]
   rfl
 
-private def heckeLinear (v : Pl ℚ) (g : GL (Fin n) (v.adicCompletion ℚ)) :
+def heckeLinear (v : Pl ℚ) (g : GL (Fin n) (v.adicCompletion ℚ)) :
     Module.End ℂ (AdelicFunction ℚ n) where
   toFun := hecke v g
   map_add' φ ψ := by
@@ -276,3 +281,5 @@ end GlnChallenge.Draft.Rational
 end
 #print axioms GlnChallenge.Draft.Rational.allSatake
 #print axioms GlnChallenge.Draft.Rational.allSatakeWithParameters
+#print axioms GlnChallenge.Draft.Rational.sphericalSum_fixed
+#print axioms GlnChallenge.Draft.Rational.hecke_sum

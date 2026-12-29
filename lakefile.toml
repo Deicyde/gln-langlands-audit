@@ -1,5 +1,5 @@
 name = "gln_langlands_audit"
-defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations"]
+defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations", "Progress"]
 weakLeanArgs = ["-j2"]
 
 [[require]]
@@ -280,3 +280,27 @@ name = "SmoothSection"
 
 [[lean_lib]]
 name = "StableWindow"
+
+[[lean_lib]]
+name = "DerivativeFlows"
+
+[[lean_lib]]
+name = "GeometricSupport"
+
+[[lean_lib]]
+name = "KernelHecke"
+
+[[lean_lib]]
+name = "KernelLength"
+
+[[lean_lib]]
+name = "Progress"
+
+[[lean_lib]]
+name = "SatakeCosets"
+
+[[lean_lib]]
+name = "SatakePrincipal"
+
+[[lean_lib]]
+name = "SatakeTransform"

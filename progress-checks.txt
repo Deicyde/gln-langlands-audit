@@ -1,0 +1,49 @@
+Lean 4.34.1, pinned Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+The declarations below include explicit hypotheses. See PROGRESS.md.
+
+[propext, Classical.choice, Quot.sound] (14 declarations)
+
+  AllSatake.lean  GlnChallenge.Draft.Rational.sphericalSum_fixed
+  AllSatake.lean  GlnChallenge.Draft.Rational.hecke_sum
+  DerivativeFlows.lean  GlnChallenge.Draft.JointCenter.scalar_growth
+  DerivativeFlows.lean  GlnChallenge.Draft.JointCenter.compact_growth
+  DerivativeFlows.lean  GlnChallenge.Draft.JointCenter.firstGrowth_one
+  DerivativeFlows.lean  GlnChallenge.Draft.JointCenter.firstGrowth_iff_root
+  DerivativeFlows.lean  GlnChallenge.Draft.JointCenter.laplace_finite
+  DerivativeFlows.lean  GlnChallenge.Draft.JointCenter.firstGrowth_of_laplace
+  KernelHecke.lean  GlnChallenge.Draft.Rational.KTypes.equivariant
+  KernelHecke.lean  GlnChallenge.Draft.Rational.KTypes.hecke_mem_range
+  KernelHecke.lean  GlnChallenge.Draft.Rational.finite_space
+  KernelLength.lean  GlnChallenge.Draft.Rational.KTypes.finite_step
+  KernelLength.lean  GlnChallenge.Draft.Rational.KTypes.orbit_finite
+  KernelLength.lean  GlnChallenge.Draft.Rational.KTypes.center_mem
+
+[propext, sorryAx, Classical.choice, Quot.sound] (16 declarations)
+
+  AllSatake.lean  GlnChallenge.Draft.Rational.allSatake
+  AllSatake.lean  GlnChallenge.Draft.Rational.allSatakeWithParameters
+  GeometricSupport.lean  GlnChallenge.Draft.Rational.geometric_support
+  GeometricSupport.lean  GlnChallenge.Draft.Rational.near_of_residual
+  KernelHecke.lean  GlnChallenge.Draft.Rational.kernelBound_of_series
+  KernelHecke.lean  GlnChallenge.Draft.Rational.kernelFinite_of_multiplicity
+  KernelHecke.lean  GlnChallenge.Draft.Rational.kernelFinite_of_length
+  KernelLength.lean  GlnChallenge.Draft.Rational.KTypes.finite_maps
+  Progress.lean  GlnChallenge.Draft.Rational.correctedOfCyclicMultiplicity
+  Progress.lean  GlnChallenge.Draft.Rational.correctedOfCyclicLength
+  SatakeCosets.lean  GlnChallenge.Draft.transformOfCount
+  SatakeCosets.lean  GlnChallenge.Draft.intermediateOfCount
+  SatakePrincipal.lean  GlnChallenge.Draft.principalRoots
+  SatakePrincipal.lean  GlnChallenge.Draft.intermediateOfPrincipal
+  SatakeTransform.lean  GlnChallenge.Draft.sphericalOfTransform
+  SatakeTransform.lean  GlnChallenge.Draft.intermediateOfTransform
+
+[Reference scan]
+Checking 84 audit modules
+Checked 1842 declarations. No local axioms or direct references to sorryAx or Results.*.
+
+[Kernel replay against imported dependencies]
+Replaying 9 audit modules with Lean.Kernel.Environment.replay
+#[SatakeCosets, SatakeTransform, SatakePrincipal, KernelHecke, KernelLength, Obligations, AllSatake, GeometricSupport, DerivativeFlows]
+Kernel replay succeeded for 287 declarations.
+replaying Progress
+leanchecker -v Progress exited with code 0.
