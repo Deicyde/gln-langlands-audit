@@ -2,9 +2,9 @@
 
 **[Counterexample to the symmetric-power draft](COUNTEREXAMPLE.md).** The full proposition in [the contributor’s fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126) fails for the constant GL₃ eigenform and its symmetric square. [Lean proves the negation](Counterexample.lean) independently of gln. The finite clause forces a central eigenvalue of $p^{-3}$ while the condition at infinity forces a root of unity. [Report to Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/pull/5629#issuecomment-8194783839).
 
-**[Rank one and the all-rank comparisons](EIGENSPACES.md).** For every symmetric power of a rank-one FC eigenform, [Lean derives the corrected conclusion](RankOneConclusion.lean#L27-L32) from two gln statements. The [general theorem](Eigenspaces.lean) still needs higher-rank compact multiplicity and a global support theorem for certain noncuspidal families.
+**[Compact multiplicity in all ranks](REAL.md).** Lean proves [`HigherMultiplicity` and `CyclicMultiplicity`](RealComparison.lean#L25-L31) with only standard axioms. Given the gln statements `words` and `functoriality_all_representations`, [every positive-rank isobaric output](RealComparison.lean#L54-L60) is realized by one FC eigenform. This gives [the corrected symmetric-power conclusion](RealComparison.lean#L62-L83) for every nonzero FC vector in a gln cuspidal representation, including transfers with several constituents.
 
-**[Earlier comparisons](OBLIGATIONS.md).** The real-place comparison now holds in every rank. From the type of `Results.words`, every one-constituent isobaric object over a copy of ℚ is realized by a single FC eigenform with the prescribed finite and real parameters. The [full corrected statement](DraftStatement.lean#L50-L59) remains conditional.
+**[General inputs](REAL.md#what-remains).** The [corrected draft](DraftStatement.lean#L46-L59) quantifies over all FC eigenforms. The outstanding comparison is global support for certain noncuspidal subquotients. Earlier steps are documented in [EIGENSPACES.md](EIGENSPACES.md) and [OBLIGATIONS.md](OBLIGATIONS.md).
 
 **What follows if the statements in [constantterm/gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean) hold?** Corollary E alone implies Mathlib's Riemann hypothesis, the primitive Dirichlet GRH formulation in Formal Conjectures, and its Dedekind ERH formulation. Corollary D implies an almost-everywhere transfer of finite Satake parameters for bounded cuspidal Hecke eigenfunctions.
 
@@ -58,13 +58,13 @@ See the [counterexample, correction and replay instructions](COUNTEREXAMPLE.md).
 | [Corrected draft for degrees zero and one](SmallPowers.lean) | Proved directly |
 | [One isobaric output at finite places and infinity](StrongTransfer.lean) | Derived from gln statements |
 | [The central character on a matched subquotient](RealAgreement.lean) | Proved directly from the local match and the real parameter data |
-| [Cuspidal realization and transfer](OBLIGATIONS.md#cuspidal-case) | Realization from `words`. Transfer also uses `functoriality_all_representations`. An FC output follows when the transfer is cuspidal. |
-| [Integral infinity type](OBLIGATIONS.md#integral-infinity-type) | The Galois clause supplies the finite comparison. Only a kernel bound remains for cuspidal inputs. |
+| [Cuspidal realization and transfer](OBLIGATIONS.md#cuspidal-case) | Realization from `words`. Transfer also uses `functoriality_all_representations`. The [FC output](RealComparison.lean) may have any number of constituents. |
+| [Integral infinity type](OBLIGATIONS.md#integral-infinity-type) | The [new cuspidal result](RealComparison.lean) also covers nonintegral infinity types. |
 | [Every symmetric power in rank one](RankOneConclusion.lean) | Derived from `words` and `functoriality_all_representations` |
 | [First derivative growth](Bernstein.lean#L751-L769) | Proved in every rank with standard Lean axioms |
-| [Compact multiplicity](CyclicCenter.lean) | Proved [in rank one](LineMultiplicity.lean#L155-L192). Ordinary joint eigenspace finiteness suffices in higher ranks. |
+| [Compact multiplicity](CyclicCenter.lean) | [Proved in every positive rank](RealComparison.lean) with standard Lean axioms. |
 | [Intermediate Satake coefficients](Eigenspaces.lean#L19-L23) | Derived from `words` using the [Hecke coset counts](HeckeCells.lean) and [principal series generation](SatakeGeneration.lean) |
-| [General corrected FC eigenform statement](Eigenspaces.lean) | [Explicit remaining hypotheses](EIGENSPACES.md#the-general-implications) |
+| [General corrected FC eigenform statement](SupportComparison.lean) | [Conditional on global support](REAL.md#what-remains) |
 
 [Draft verification record](draft-checks.txt) · [Proof on the original definitions](Counterexample.lean) · [Independent replay](scripts/verify_native.py)
 

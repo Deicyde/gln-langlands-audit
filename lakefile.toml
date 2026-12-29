@@ -1,5 +1,5 @@
 name = "gln_langlands_audit"
-defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations", "Progress", "Eigenspaces"]
+defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations", "Progress", "Eigenspaces", "RealComparison", "SupportComparison"]
 weakLeanArgs = ["-j2"]
 
 [[require]]
@@ -361,3 +361,156 @@ name = "SatakeSpan"
 
 [[lean_lib]]
 name = "SatakeUnramified"
+
+[[lean_lib]]
+name = "AdelicReduction"
+
+[[lean_lib]]
+name = "AllRanks"
+
+[[lean_lib]]
+name = "ArithmeticCover"
+
+[[lean_lib]]
+name = "ArithmeticRestriction"
+
+[[lean_lib]]
+name = "BlockAlgebra"
+
+[[lean_lib]]
+name = "BlockCharacter"
+
+[[lean_lib]]
+name = "BlockExponential"
+
+[[lean_lib]]
+name = "BlockGrowth"
+
+[[lean_lib]]
+name = "BlockIdeal"
+
+[[lean_lib]]
+name = "BlockOrbit"
+
+[[lean_lib]]
+name = "BlockOrthogonal"
+
+[[lean_lib]]
+name = "BoundarySystem"
+
+[[lean_lib]]
+name = "CanonicalMean"
+
+[[lean_lib]]
+name = "CapelliLevi"
+
+[[lean_lib]]
+name = "CapelliSplit"
+
+[[lean_lib]]
+name = "CompactSampling"
+
+[[lean_lib]]
+name = "CompactSystem"
+
+[[lean_lib]]
+name = "CuspSampling"
+
+[[lean_lib]]
+name = "CuspidalPairing"
+
+[[lean_lib]]
+name = "CuspidalSpan"
+
+[[lean_lib]]
+name = "DetPolynomial"
+
+[[lean_lib]]
+name = "DetProduct"
+
+[[lean_lib]]
+name = "FactorEquation"
+
+[[lean_lib]]
+name = "FactorOrbit"
+
+[[lean_lib]]
+name = "FiniteSlices"
+
+[[lean_lib]]
+name = "LeviBlocks"
+
+[[lean_lib]]
+name = "LeviBridge"
+
+[[lean_lib]]
+name = "LeviMean"
+
+[[lean_lib]]
+name = "MonicDivisor"
+
+[[lean_lib]]
+name = "QuadraticCapelli"
+
+[[lean_lib]]
+name = "RationalCell"
+
+[[lean_lib]]
+name = "RationalDecomposition"
+
+[[lean_lib]]
+name = "RealComparison"
+
+[[lean_lib]]
+name = "RealInduction"
+
+[[lean_lib]]
+name = "RealMultiplicity"
+
+[[lean_lib]]
+name = "RealParabolic"
+
+[[lean_lib]]
+name = "RealSpectrum"
+
+[[lean_lib]]
+name = "RealSystem"
+
+[[lean_lib]]
+name = "ReducedSets"
+
+[[lean_lib]]
+name = "RegularSlices"
+
+[[lean_lib]]
+name = "ScalarSystem"
+
+[[lean_lib]]
+name = "SiegelData"
+
+[[lean_lib]]
+name = "SiegelReduction"
+
+[[lean_lib]]
+name = "SiegelSampling"
+
+[[lean_lib]]
+name = "SiegelShortest"
+
+[[lean_lib]]
+name = "SmoothMean"
+
+[[lean_lib]]
+name = "UnipotentCell"
+
+[[lean_lib]]
+name = "CuspidalOrdinary"
+
+[[lean_lib]]
+name = "LeviTerm"
+
+[[lean_lib]]
+name = "TermEigen"
+
+[[lean_lib]]
+name = "SupportComparison"
