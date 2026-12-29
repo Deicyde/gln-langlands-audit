@@ -124,6 +124,7 @@ end
 
 open RamanujanSelberg (KO blockScalarDiagonal)
 open LocalCorrespondence (Ind)
+open WeilDeligneDictionary (Spherical)
 open scoped TensorProduct
 
 private theorem compact_K (v : Pl ℚ) :
@@ -181,11 +182,11 @@ def PrincipalTransform : Prop :=
 /-- A spherical vector in the quotient has a right-invariant lift by
 finite averaging. Thus it suffices to do the calculation on the normalized
 induced space. -/
-theorem sphericalOfTransform (support : PrincipalSupport)
-    (calculation : PrincipalTransform) : SphericalPrincipal := by
-  intro n hn v τ hline s hs
-  obtain ⟨σ, ω, hp⟩ := support n hn v τ hline
-  refine ⟨σ,ω,hp,?_⟩
+theorem sphericalOfQuotient (calculation : PrincipalTransform) (hn : 1 < n)
+    {v : Pl ℚ} {τ : Irr (lf v) n} {σ : Fin n → Irr (lf v) 1}
+    {ω : Fin n → (lf v).Kˣ →* ℂˣ} (hp : PrincipalData τ σ ω)
+    {s : Multiset ℂ} (hs : Spherical τ s) :
+    ∀ z, Unif v z → s = Finset.univ.val.map fun i => (ω i z : ℂ) := by
   obtain ⟨⟨_,_,hω⟩,e,T,he,honto,hT⟩ := hp
   obtain ⟨hc,y,hy,hk,heig⟩ := hs
   obtain ⟨f,hf,rfl⟩ := (show y ∈ T '' Ind e σ 0 from
@@ -229,6 +230,12 @@ theorem sphericalOfTransform (support : PrincipalSupport)
     exact (congrArg T act).trans (map_smul T _ _)
   exact (roots_eigenvalues hv hc).symm.trans
     ((congrArg (analyticRoots _) eq).trans (roots_eigenvalues hv htcard))
+
+theorem sphericalOfTransform (support : PrincipalSupport)
+    (calculation : PrincipalTransform) : SphericalPrincipal := by
+  intro n hn v τ hline s hs
+  obtain ⟨σ, ω, hp⟩ := support n hn v τ hline
+  exact ⟨σ,ω,hp,sphericalOfQuotient calculation hn hp hs⟩
 
 theorem intermediateOfTransform (h : type_of% Results.words)
     (support : PrincipalSupport) (calculation : PrincipalTransform) : IntermediateSatake :=

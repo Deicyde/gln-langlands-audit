@@ -1,10 +1,10 @@
 # Four comparisons for corrected symmetric powers
 
-**The full corrected conjecture remains open in this audit.** The target is
-[`Corrected`](DraftStatement.lean#L50-L59) for the [contributor draft](COUNTEREXAMPLE.md)
-with the Satake normalization adjusted. [Progress.lean](Progress.lean) combines the
-proofs below. None of the four general hypotheses in [the previous reduction](OBLIGATIONS.md#remaining-hypotheses)
-has been discharged in full from gln alone.
+**This page records an earlier stage.** See [the current comparison](EIGENSPACES.md)
+for the general theorem and the completed rank-one case. The table below
+describes the hypotheses at the time of [Progress.lean](Progress.lean).
+The target is [`Corrected`](DraftStatement.lean#L50-L59) for the
+[contributor draft](COUNTEREXAMPLE.md) with adjusted Satake normalization.
 
 | Previous hypothesis | What the Lean proofs establish | Remaining input on one sufficient route |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ roots with multiplicity. [`sphericalOfTransform`](SatakeTransform.lean#L184-L232
 lifts a fixed vector through the quotient by finite averaging.
 [`transformOfCount`](SatakeCosets.lean#L80-L101) sums the triangular cells
 indexed by subsets. The count and modulus factor must multiply to
-$q^{i(n-i)/2}$ for each subset of size $i$. The outstanding steps are to
+$q^{i(n-i)/2}$ for each subset of size $i$. The outstanding steps at this stage were to
 construct the ordered quotient for every spherical line and to establish
 the stated triangular decomposition with these counts.
 

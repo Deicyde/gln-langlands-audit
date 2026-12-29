@@ -2,7 +2,7 @@
 
 **[Counterexample to the symmetric-power draft](COUNTEREXAMPLE.md).** The full proposition in [the contributor’s fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126) fails for the constant GL₃ eigenform and its symmetric square. [Lean proves the negation](Counterexample.lean) independently of gln. The finite clause forces a central eigenvalue of $p^{-3}$ while the condition at infinity forces a root of unity. [Report to Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/pull/5629#issuecomment-8194783839).
 
-**[New proofs for the four remaining comparisons](PROGRESS.md).** Lean now proves the kernel bound for finite-length lower spaces, including infinite-dimensional ones. The general proof still needs a multiplicity bound for cyclic kernels. [Progress.lean](Progress.lean) combines this result with the derivative, geometric support and principal-series calculations. Its hypotheses remain explicit.
+**[Rank one and the all-rank comparisons](EIGENSPACES.md).** For every symmetric power of a rank-one FC eigenform, [Lean derives the corrected conclusion](RankOneConclusion.lean#L27-L32) from two gln statements. The [general theorem](Eigenspaces.lean) still needs higher-rank compact multiplicity and a global support theorem for certain noncuspidal families.
 
 **[Earlier comparisons](OBLIGATIONS.md).** The real-place comparison now holds in every rank. From the type of `Results.words`, every one-constituent isobaric object over a copy of ℚ is realized by a single FC eigenform with the prescribed finite and real parameters. The [full corrected statement](DraftStatement.lean#L50-L59) remains conditional.
 
@@ -60,8 +60,11 @@ See the [counterexample, correction and replay instructions](COUNTEREXAMPLE.md).
 | [The central character on a matched subquotient](RealAgreement.lean) | Proved directly from the local match and the real parameter data |
 | [Cuspidal realization and transfer](OBLIGATIONS.md#cuspidal-case) | Realization from `words`. Transfer also uses `functoriality_all_representations`. An FC output follows when the transfer is cuspidal. |
 | [Integral infinity type](OBLIGATIONS.md#integral-infinity-type) | The Galois clause supplies the finite comparison. Only a kernel bound remains for cuspidal inputs. |
-| [Kernel finiteness](KernelHecke.lean) | Proved for finite-length lower spaces from `words`. Reduced in general to [compact multiplicity in cyclic kernels](PROGRESS.md#kernel-finiteness). |
-| [General corrected FC eigenform statement](Progress.lean) | [Two conditional proofs](PROGRESS.md#exact-assumptions-and-verification) with all additional assumptions listed |
+| [Every symmetric power in rank one](RankOneConclusion.lean) | Derived from `words` and `functoriality_all_representations` |
+| [First derivative growth](Bernstein.lean#L751-L769) | Proved in every rank with standard Lean axioms |
+| [Compact multiplicity](CyclicCenter.lean) | Proved [in rank one](LineMultiplicity.lean#L155-L192). Ordinary joint eigenspace finiteness suffices in higher ranks. |
+| [Intermediate Satake coefficients](Eigenspaces.lean#L19-L23) | Derived from `words` using the [Hecke coset counts](HeckeCells.lean) and [principal series generation](SatakeGeneration.lean) |
+| [General corrected FC eigenform statement](Eigenspaces.lean) | [Explicit remaining hypotheses](EIGENSPACES.md#the-general-implications) |
 
 [Draft verification record](draft-checks.txt) · [Proof on the original definitions](Counterexample.lean) · [Independent replay](scripts/verify_native.py)
 

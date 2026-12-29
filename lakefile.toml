@@ -1,5 +1,5 @@
 name = "gln_langlands_audit"
-defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations", "Progress"]
+defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations", "Progress", "Eigenspaces"]
 weakLeanArgs = ["-j2"]
 
 [[require]]
@@ -304,3 +304,60 @@ name = "SatakePrincipal"
 
 [[lean_lib]]
 name = "SatakeTransform"
+
+[[lean_lib]]
+name = "Bernstein"
+
+[[lean_lib]]
+name = "CyclicCenter"
+
+[[lean_lib]]
+name = "EigenMultiplicity"
+
+[[lean_lib]]
+name = "Eigenspaces"
+
+[[lean_lib]]
+name = "FamilySupport"
+
+[[lean_lib]]
+name = "GraphLift"
+
+[[lean_lib]]
+name = "HeckeCells"
+
+[[lean_lib]]
+name = "LineMultiplicity"
+
+[[lean_lib]]
+name = "LocalLattice"
+
+[[lean_lib]]
+name = "OnePower"
+
+[[lean_lib]]
+name = "RankOneConclusion"
+
+[[lean_lib]]
+name = "RationalUnits"
+
+[[lean_lib]]
+name = "ResidueCells"
+
+[[lean_lib]]
+name = "ResidueMap"
+
+[[lean_lib]]
+name = "SatakeGeneration"
+
+[[lean_lib]]
+name = "SatakeLine"
+
+[[lean_lib]]
+name = "SatakeSpace"
+
+[[lean_lib]]
+name = "SatakeSpan"
+
+[[lean_lib]]
+name = "SatakeUnramified"

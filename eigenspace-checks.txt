@@ -1,0 +1,70 @@
+Lean 4.34.1, pinned Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+The declarations below include explicit hypotheses. See EIGENSPACES.md.
+
+[propext, Classical.choice, Quot.sound] (24 declarations)
+
+  Bernstein.lean  GlnChallenge.Draft.JointCenter.Bernstein.interior_estimate
+  Bernstein.lean  GlnChallenge.Draft.JointCenter.laplaceEstimate
+  Bernstein.lean  GlnChallenge.Draft.JointCenter.firstGrowth
+  CyclicCenter.lean  GlnChallenge.Draft.Rational.CentralOrbit.orbit_finite
+  CyclicCenter.lean  GlnChallenge.Draft.Rational.CentralOrbit.propagate
+  CyclicCenter.lean  GlnChallenge.Draft.Rational.CentralOrbit.multiplicity
+  CyclicCenter.lean  GlnChallenge.Draft.Rational.multiplicityAt
+  CyclicCenter.lean  GlnChallenge.Draft.Rational.cyclic_of_exact
+  EigenMultiplicity.lean  GlnChallenge.Draft.Multiplicity.finite_of_eigen
+  Eigenspaces.lean  GlnChallenge.Draft.Lattice.lift
+  LineMultiplicity.lean  GlnChallenge.Draft.Rational.Line.decompose
+  LineMultiplicity.lean  GlnChallenge.Draft.Rational.Line.vanishing
+  LineMultiplicity.lean  GlnChallenge.Draft.Rational.exact_one
+  LineMultiplicity.lean  GlnChallenge.Draft.Rational.multiplicity_one
+  LineMultiplicity.lean  GlnChallenge.Draft.Rational.cyclic_of_higher
+  LocalLattice.lean  GlnChallenge.Draft.Lattice.point_eq
+  LocalLattice.lean  GlnChallenge.Draft.Lattice.classify
+  RankOneConclusion.lean  GlnChallenge.Draft.Rational.rankOneMultiplicity
+  RationalUnits.lean  GlnChallenge.Draft.Rational.rational_rescale
+  ResidueCells.lean  GlnChallenge.Draft.Residue.graph_onto
+  ResidueCells.lean  GlnChallenge.Draft.Residue.enumerate
+  ResidueCells.lean  GlnChallenge.Draft.Residue.span_column
+  ResidueMap.lean  GlnChallenge.Draft.Lattice.residueMap
+  SatakeSpan.lean  GlnChallenge.Draft.PrincipalGeneration.generated
+
+[propext, sorryAx, Classical.choice, Quot.sound] (26 declarations)
+
+  SatakeTransform.lean  GlnChallenge.Draft.sphericalOfTransform
+  SatakeTransform.lean  GlnChallenge.Draft.intermediateOfTransform
+  Eigenspaces.lean  GlnChallenge.Draft.powerGeneration
+  Eigenspaces.lean  GlnChallenge.Draft.intermediateSatake
+  Eigenspaces.lean  GlnChallenge.Draft.Rational.correctedOfMultiplicityAndSupport
+  Eigenspaces.lean  GlnChallenge.Draft.Rational.correctedOfEigenspaces
+  FamilySupport.lean  GlnChallenge.Draft.Rational.RankOne.formal
+  FamilySupport.lean  GlnChallenge.Draft.Rational.Realized.sum
+  FamilySupport.lean  GlnChallenge.Draft.Rational.Realized.twist
+  FamilySupport.lean  GlnChallenge.Draft.Rational.near_of_indecomposable
+  HeckeCells.lean  GlnChallenge.Draft.integralCells
+  HeckeCells.lean  GlnChallenge.Draft.triangularCount
+  HeckeCells.lean  GlnChallenge.Draft.intermediateOfQuotients
+  OnePower.lean  GlnChallenge.Draft.Rational.RankOne.corrected
+  RankOneConclusion.lean  GlnChallenge.Draft.Rational.correctedRankOne
+  RankOneConclusion.lean  GlnChallenge.Draft.Rational.supportOfIndecomposable
+  SatakeGeneration.lean  GlnChallenge.Draft.PrincipalGeneration.principalGenerated
+  SatakeGeneration.lean  GlnChallenge.Draft.powerGenerationOfLine
+  SatakeLine.lean  GlnChallenge.Draft.PrincipalGeneration.spaceOfPower
+  SatakeSpace.lean  GlnChallenge.Draft.PrincipalGeneration.integral
+  SatakeUnramified.lean  GlnChallenge.Draft.principalOfUnramified
+  SatakeUnramified.lean  GlnChallenge.Draft.quotientOfGeneration
+  SatakeUnramified.lean  GlnChallenge.Draft.intermediateOfGeneration
+  SatakeUnramified.lean  GlnChallenge.Draft.localTriangularization
+  SatakeUnramified.lean  GlnChallenge.Draft.countOfCells
+  SatakeUnramified.lean  GlnChallenge.Draft.intermediateOfCells
+
+Compiled local dependency check
+
+Checking 102 audit modules
+#[Eigenspaces, SatakeGeneration, SatakeSpan, SatakeSpace, SatakeUnramified, SatakeCosets, SatakeTransform, SatakePrincipal, SatakeFrobenius, SatakeAgreement, ProductHecke, HeckeCoordinates, CorrectedReduction, CentralHecke, DraftStatement, NormalizationFix, Normalization, IsobaricWitnesses, StrongTransfer, RationalInput, TraceTransport, HCTrace, KFiniteLie, JointExtraction, SliceHecke, JointCenter, FiniteTransport, OrbitSum, Criteria, PacketLift, QuotientEigenline, HCCharacter, ConstantWeight, HCWeights, VermaModel, HCMoments, AdelicQuotient, CyclicQuotient, ArchComparison, ArchUniqueness, GlnBridge, LocalProjection, SatakeLine, HeckeCells, ResidueMap, KernelLength, Obligations, CapelliWeight, Capelli, SliceEstimate, DerivativeGrowth, MixedReal, RationalPrime, SplitGL, CenterGrowth, CentralConjugation, AllSatake, ReturnForm, ReturnGrowth, StableWindow, WindowOrbit, AdelicCommutation, IntegralTranspose, GelfandHecke, FiniteTopology, FiniteAdeles, SmoothSection, ReturnLevel, Regularity, RationalCoordinates, RationalOutput, HCWeyl, HCLines, HCIntegral, HCTensor, HCStrings, RealAgreement, PrincipalStability, PrincipalDerivative, OrderedWeights, RationalWindow, HeckeWindow, CentralIntertwiner, PrincipalSeries, PrincipalCharacter, HCRight, CentralTransport, GraphLift, ResidueCells, LocalLattice, Bernstein, DerivativeFlows, ArchCenter, RankOneConclusion, LineMultiplicity, RationalUnits, CyclicCenter, EigenMultiplicity, KernelHecke, OnePower, FamilySupport, GeometricSupport]
+Checked 2498 declarations. No local axioms or direct references to sorryAx or Results.*.
+
+Selected kernel replay
+
+Replaying 21 audit modules with Lean.Kernel.Environment.replay
+#[SatakeUnramified, SatakeCosets, SatakeTransform, SatakeSpan, SatakeSpace, SatakeLine, SatakeGeneration, ResidueMap, ResidueCells, RationalUnits, RankOneConclusion, LineMultiplicity, CyclicCenter, EigenMultiplicity, OnePower, FamilySupport, LocalLattice, HeckeCells, GraphLift, Eigenspaces, Bernstein]
+Kernel replay succeeded for 694 declarations.

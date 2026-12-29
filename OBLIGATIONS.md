@@ -15,7 +15,7 @@
 
 ## Remaining hypotheses
 
-[The follow-up proofs](PROGRESS.md) address all four hypotheses below. In particular, the kernel argument now covers finite-length lower spaces and reduces the general case to a compact multiplicity problem.
+The [first follow-up](PROGRESS.md) treated finite-length kernels. The [current theorems](EIGENSPACES.md) discharge the derivative and intermediate Satake comparisons, prove the rank-one conclusion and reduce the remaining assumptions on higher-rank kernels and noncuspidal support. The list below records the inputs of `correctedOfBounds`.
 
 The [earlier proof](COMPARISON.md) reduced the problem to four comparisons. The new proof derives those comparisons from the following more specific statements. Each is an explicit argument in Lean. No independence claim is made.
 
