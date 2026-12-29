@@ -1,6 +1,6 @@
 # How far does the comparison go?
 
-**The corrected symmetric-power conjecture is still conditional.** The theorem [`Rational.correctedOverRat`](RationalCoordinates.lean#L187-L193) assumes `Results.words`, `Results.functoriality_all_representations` and four additional hypotheses. Each additional hypothesis concerns a single rank. The proof uses the actual FC eigenform predicate throughout and concludes [`Corrected`](DraftStatement.lean#L53-L59) with all its quantifiers.
+**The corrected symmetric-power conjecture is still conditional.** See the [follow-up proofs and remaining assumptions](OBLIGATIONS.md) for the current status. This page describes the initial reduction. The theorem [`Rational.correctedOverRat`](RationalCoordinates.lean#L187-L193) assumes `Results.words`, `Results.functoriality_all_representations` and four additional hypotheses. Each additional hypothesis concerns a single rank. The proof uses the actual FC eigenform predicate throughout and concludes [`Corrected`](DraftStatement.lean#L53-L59) with all its quantifiers.
 
 The result addresses the [symmetric-power draft in the contributor's fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126). The [refutation of the original normalization](COUNTEREXAMPLE.md) is unchanged.
 
@@ -28,22 +28,22 @@ At infinity [`archMatch_iff`](ArchComparison.lean) proves that the multiset of f
 
 On the FC side [`existsUnique`](HCCharacter.lean) constructs the unique central character attached to every **given tuple**. [HCWeights.lean](HCWeights.lean) recovers its unordered weights from the traces of powers of the matrix of Lie generators. [HCWeyl.lean](HCWeyl.lean) proves invariance under every permutation, using singular vectors and polynomial interpolation. All ranks and repeated weights are allowed. These statements leave open whether every abstract central character arises from a tuple.
 
-Consequently [`parameterComparison`](RationalOutput.lean#L102-L109) proves the two parameter tests equivalent when the character is chosen from a matching ordering of the exponents. Identifying the actual central action of an automorphic representation is an additional step.
+Consequently [`parameterComparison`](RationalOutput.lean#L113-L120) proves the two parameter tests equivalent when the character is chosen from a matching ordering of the exponents. Identifying the actual central action of an automorphic representation is an additional step.
 
 ## Which rational places are used?
 
 [`RationalPrime.lean`](RationalPrime.lean) identifies the rational prime with the corresponding height-one prime of the ring of integers of ℚ. Its norm is $p$, and $p$ itself is a uniformizer. [FiniteAdeles.lean](FiniteAdeles.lean) identifies the two restricted products by projecting to each $p$-adic field and reconstructing from families integral almost everywhere. [SplitGL.lean](SplitGL.lean) separates the finite and real factors. [RationalCoordinates.lean](RationalCoordinates.lean) checks the embeddings of the local groups and the right cosets for all choices of uniformizer.
 
-## What is left
+## The initial four hypotheses
 
-The original [reduction](GlnBridge.lean) used `Spectrum.Recognizes` and `Spectrum.Realizes`. The new proofs give sufficient conditions for these two comparisons. The [input proof](RationalInput.lean#L88-L109) needs the first two conditions and the [output proof](RationalOutput.lean#L111-L127) needs the last two. Both use `Results.words`. The four conditions remain open in this project. Another proof could avoid them.
+The original [reduction](GlnBridge.lean) used `Spectrum.Recognizes` and `Spectrum.Realizes`. The new proofs give sufficient conditions for these two comparisons. The [input proof](RationalInput.lean#L88-L109) needs the first two conditions and the [output proof](RationalOutput.lean#L122-L137) needs the last two. Both use `Results.words`. The [follow-up](OBLIGATIONS.md) proves substantial parts of each condition and gives narrower sufficient hypotheses.
 
 | Hypothesis | What remains to prove |
 | --- | --- |
 | [`Regular`](RationalInput.lean#L66-L70) | Put the transported central derivatives of FC forms in a stable space of gln automorphic functions. This requires comparing the two regularity and growth conditions, including closure under Lie derivatives. |
 | [`WeakSupport`](RationalInput.lean#L74-L87) | Match a general irreducible automorphic subquotient over ℚ to an isobaric sum at almost every prime and on the real power traces. No identification at bad primes is required. |
 | [`FiniteWindows`](RationalOutput.lean#L34-L38) | For **every** representative outside the lower space, find a finite-dimensional stable space of FC forms containing that exact function after transport. All forms in it must be unramified outside a common finite set. The good Hecke operators must commute, and the pullback of the lower space must be stable under them and the center. |
-| [`LocalAgreement`](RationalOutput.lean#L42-L51) | For a matched isobaric family, identify every Satake multiset at almost all primes. Identify the action of every central operator modulo the lower space on transported FC vectors in the upper space. |
+| [`LocalAgreement`](RationalOutput.lean#L42-L54) | For a matched isobaric family, identify every Satake multiset at almost all primes. Identify the action of every central operator modulo the lower space on transported FC vectors in the upper space. |
 
 ### Input
 
@@ -53,7 +53,7 @@ The original [reduction](GlnBridge.lean) used `Spectrum.Recognizes` and `Spectru
 
 ### Output
 
-[QuotientEigenline.lean](QuotientEigenline.lean) proves that for a commuting family, even an infinite one, a joint eigencharacter on one nonzero class occurs on an eigenline upstairs in finite dimension. The eigenline can be in the kernel. [PacketLift.lean](PacketLift.lean) proves the result for the actual FC operators, including the commutation of the center with every good Hecke operator. With `Results.words`, `FiniteWindows` and `LocalAgreement`, [`realization`](RationalOutput.lean#L110-L126) uses this to produce one eigenform for all the required places and all orderings.
+[QuotientEigenline.lean](QuotientEigenline.lean) proves that for a commuting family, even an infinite one, a joint eigencharacter on one nonzero class occurs on an eigenline upstairs in finite dimension. The eigenline can be in the kernel. [PacketLift.lean](PacketLift.lean) proves the result for the actual FC operators, including the commutation of the center with every good Hecke operator. With `Results.words`, `FiniteWindows` and `LocalAgreement`, [`realization`](RationalOutput.lean#L122-L137) uses this to produce one eigenform for all the required places and all orderings.
 
 Why keep the finiteness assumption? The [gln admissibility condition](Challenge.lean#L9220-L9226) bounds dimensions modulo the lower space. [InfiniteLift.lean](InfiniteLift.lean) gives a precise obstruction to using only the dimension of the quotient. Multiplication by $X$ on $\mathbb C[X]$ has no eigenvectors, while the one-dimensional quotient by $(X-a)$ has eigenvalue $a$ for each $a$. This example refutes an abstract lifting argument. It says nothing against the truth of the corrected conjecture.
 

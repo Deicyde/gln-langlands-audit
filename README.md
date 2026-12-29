@@ -1,6 +1,8 @@
 # A Lean audit of the GLₙ challenge
 
-**[Counterexample to the symmetric-power draft](COUNTEREXAMPLE.md).** The full proposition in [the contributor’s fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126) fails for the constant GL₃ eigenform and its symmetric square. [Lean proves the negation](Counterexample.lean) independently of gln. The finite clause forces a central eigenvalue of $p^{-3}$ while the condition at infinity forces a root of unity. The [corrected statement](DraftStatement.lean#L50-L59) remains conditional. [The comparison audit](COMPARISON.md) proves the parameter dictionary, analyzes the passage through subquotients and lists the open hypotheses.
+**[Counterexample to the symmetric-power draft](COUNTEREXAMPLE.md).** The full proposition in [the contributor’s fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126) fails for the constant GL₃ eigenform and its symmetric square. [Lean proves the negation](Counterexample.lean) independently of gln. The finite clause forces a central eigenvalue of $p^{-3}$ while the condition at infinity forces a root of unity. [Report to Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/pull/5629#issuecomment-8194783839).
+
+**[Progress on the corrected statement](OBLIGATIONS.md).** The real-place comparison now holds in every rank. From the type of `Results.words`, every one-constituent isobaric object over a copy of ℚ is realized by a single FC eigenform with the prescribed finite and real parameters. The [full corrected statement](DraftStatement.lean#L50-L59) remains conditional.
 
 **What follows if the statements in [constantterm/gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean) hold?** Corollary E alone implies Mathlib's Riemann hypothesis, the primitive Dirichlet GRH formulation in Formal Conjectures, and its Dedekind ERH formulation. Corollary D implies an almost-everywhere transfer of finite Satake parameters for bounded cuspidal Hecke eigenfunctions.
 
@@ -53,8 +55,10 @@ See the [counterexample, correction and replay instructions](COUNTEREXAMPLE.md).
 | [Correction of the root scale](NormalizationFix.lean) | Analytic parameters recovered in all ranks |
 | [Corrected draft for degrees zero and one](SmallPowers.lean) | Proved directly |
 | [One isobaric output at finite places and infinity](StrongTransfer.lean) | Derived from gln statements |
-| [Input and output comparisons](COMPARISON.md) | Reduced to four explicit hypotheses about forms and representations of the same rank |
-| [General corrected FC eigenform statement](RationalCoordinates.lean) | Conditional on `Results.words`, `Results.functoriality_all_representations` and those four hypotheses |
+| [The central character on a matched subquotient](RealAgreement.lean) | Proved directly from the local match and the real parameter data |
+| [Cuspidal realization and transfer](OBLIGATIONS.md#cuspidal-case) | Realization from `words`. Transfer also uses `functoriality_all_representations`. An FC output follows when the transfer is cuspidal. |
+| [Integral infinity type](OBLIGATIONS.md#integral-infinity-type) | The Galois clause supplies the finite comparison. Only a kernel bound remains for cuspidal inputs. |
+| [General corrected FC eigenform statement](Obligations.lean) | Conditional on two gln statements and [four narrower hypotheses](OBLIGATIONS.md#remaining-hypotheses) |
 
 [Draft verification record](draft-checks.txt) · [Proof on the original definitions](Counterexample.lean) · [Independent replay](scripts/verify_native.py)
 

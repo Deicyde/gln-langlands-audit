@@ -85,17 +85,20 @@ private lemma entry (Y : Slices n) (k : ℕ) (a b : Fin n) :
     funext g
     simp only [Finset.sum_apply, realize, Function.comp_apply, map_sum]
 
+theorem trace_apply (Y : Slices n) (k : ℕ) :
+    powerTrace j k (realize e Y) = realize e ((HC.traceCentral n k) • Y) := by
+  change _ = realize e (act (∑ i : Fin n, HC.entry k i i) Y)
+  rw [act_sum, powerTrace]
+  simp_rw [entry e j he]
+  funext g
+  simp only [realize, Function.comp_apply, map_sum, Finset.sum_apply]
+
 theorem trace (Y : Slices n) (χ : Center n →ₐ[ℂ] ℂ)
     (hχ : ∀ z : Center n, z • Y = χ z • Y) (k : ℕ) :
     powerTrace j k (realize e Y) = χ (HC.traceCentral n k) • realize e Y := by
-  have h : act (∑ i : Fin n, HC.entry k i i) Y = χ (HC.traceCentral n k) • Y :=
-    hχ (HC.traceCentral n k)
-  rw [act_sum] at h
-  rw [powerTrace]
-  simp_rw [entry e j he]
+  rw [trace_apply e j he, hχ]
   funext g
-  simpa only [realize, Function.comp_apply, map_smul, map_sum, Finset.sum_apply, Pi.smul_apply]
-    using congrArg (fun Z => flatten n Z (e g)) h
+  simp only [realize, Function.comp_apply, map_smul, Pi.smul_apply]
 
 end GlnChallenge.Draft.Transport
 end

@@ -39,8 +39,8 @@ def FiniteWindows (C : ∀ n, Coordinates n) : Prop :=
 
 /-- Parameter identification in isobaric subquotients. At infinity it
 suffices to check a single ordering of the exponents. -/
-def LocalAgreement (C : ∀ n, Coordinates n) : Prop :=
-  ∀ (n : ℕ), 0 < n → ∀ (A : Isob k) (μ : Fin n → ℂ),
+def AgreementAt (C : ∀ n, Coordinates n) (n : ℕ) (A : Isob k) : Prop :=
+  ∀ μ : Fin n → ℂ,
     Finset.univ.val.map μ = LocalLanglandsTheory.isobaricInfinityType₂ A w.embedding →
     ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec →
     ∀ (ψ : Fam ℚ n) (π : Rep ℚ n), Model.Has σ ψ A → π.Rec rec ψ → π.Admissible →
@@ -50,15 +50,18 @@ def LocalAgreement (C : ∀ n, Coordinates n) : Prop :=
         ∀ z : Center n, realize (C n).e (z • archSlices f) -
           HC.Character.character (μ - rho n) z • realize (C n).e (archSlices f) ∈ π.W
 
-theorem outputPacket (h : type_of% Results.words) (C : ∀ n, Coordinates n)
-    (win : FiniteWindows C) (loc : LocalAgreement σ w C)
-    (A : Isob k) (hn : 0 < AutomorphicTensorProduct.rank A) :
+def LocalAgreement (C : ∀ n, Coordinates n) : Prop :=
+  ∀ n, 0 < n → ∀ A, AgreementAt σ w C n A
+
+theorem outputPacketAt (h : type_of% Results.words) (C : ∀ n, Coordinates n)
+    (win : FiniteWindows C) (A : Isob k)
+    (loc : AgreementAt σ w C (AutomorphicTensorProduct.rank A) A) (hn : 0 < AutomorphicTensorProduct.rank A) :
     ∃ μ : Fin (AutomorphicTensorProduct.rank A) → ℂ, ArchMatch A w μ ∧
       Nonempty (Packet (fun p => satI A (indexing σ p))
         (HC.Character.character (μ - rho _))) := by
   obtain ⟨μ, hμ, hh⟩ := archWitness h A w
   obtain ⟨a, ε, rec, hrec, ψ, π, _, hm, hπ, hadm, _⟩ := productModel h σ A
-  obtain ⟨hf, hz⟩ := loc _ hn A μ hh a ε rec hrec ψ π hm hπ hadm
+  obtain ⟨hf, hz⟩ := loc μ hh a ε rec hrec ψ π hm hπ hadm
   obtain ⟨φ, hv, hw, _, _, hφ⟩ := repSatake h π
   have hall := eventually_cofinite.mp (hf.and (rationalPlace.injective.tendsto_cofinite.eventually hφ))
   obtain ⟨P, hS, he, hW⟩ := win _ hn π hadm φ hv hw hall.toFinset
@@ -96,6 +99,14 @@ theorem outputPacket (h : type_of% Results.words) (C : ∀ n, Coordinates n)
     apply pull
     rw [ht, ← he]
     exact hz P.v.val hmem z
+
+theorem outputPacket (h : type_of% Results.words) (C : ∀ n, Coordinates n)
+    (win : FiniteWindows C) (loc : LocalAgreement σ w C)
+    (A : Isob k) (hn : 0 < AutomorphicTensorProduct.rank A) :
+    ∃ μ : Fin (AutomorphicTensorProduct.rank A) → ℂ, ArchMatch A w μ ∧
+      Nonempty (Packet (fun p => satI A (indexing σ p))
+        (HC.Character.character (μ - rho _))) :=
+  outputPacketAt σ w h C win A (loc _ hn A) hn
 
 /-- For the central character selected by one ordering, the FC and
 gln parameter tests agree on every other tuple. -/
@@ -144,3 +155,5 @@ end
 #print axioms GlnChallenge.Draft.outputPacket
 #print axioms GlnChallenge.Draft.realization
 #print axioms GlnChallenge.Draft.correctedViaSubquotients
+
+#print axioms GlnChallenge.Draft.outputPacketAt

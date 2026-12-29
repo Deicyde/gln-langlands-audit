@@ -2,6 +2,8 @@
 
 Lean proves the negation of the full [symmetric-power proposition in the bwangpj fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126). The result concerns this exact combination of finite and infinite normalizations. It leaves the finite-only variant and the usual Langlands conjecture open.
 
+[Report to Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/pull/5629#issuecomment-8194783839) on the Hecke and Satake pull request. The affected conjecture is in the contributor’s draft. The arithmetic polynomial itself can be retained.
+
 **Witness.** Take the function $f=1$ on $\mathrm{GL}_3$ and the symmetric square. The draft allows noncuspidal inputs. Its conclusion demands one $\mathrm{GL}_6$ eigenform $g$ satisfying both parameter identities.
 
 * [DraftStatement.lean](DraftStatement.lean) defines `Original` and checks the expanded quantifiers by `Iff.rfl`.

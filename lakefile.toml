@@ -1,5 +1,5 @@
 name = "gln_langlands_audit"
-defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates"]
+defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations"]
 weakLeanArgs = ["-j2"]
 
 [[require]]
@@ -184,3 +184,99 @@ name = "FiniteAdeles"
 
 [[lean_lib]]
 name = "RationalCoordinates"
+
+[[lean_lib]]
+name = "AdelicCommutation"
+
+[[lean_lib]]
+name = "AllSatake"
+
+[[lean_lib]]
+name = "Capelli"
+
+[[lean_lib]]
+name = "CapelliWeight"
+
+[[lean_lib]]
+name = "CentralConjugation"
+
+[[lean_lib]]
+name = "CentralIntertwiner"
+
+[[lean_lib]]
+name = "CentralTransport"
+
+[[lean_lib]]
+name = "DerivativeGrowth"
+
+[[lean_lib]]
+name = "FiniteTopology"
+
+[[lean_lib]]
+name = "GelfandHecke"
+
+[[lean_lib]]
+name = "HCRight"
+
+[[lean_lib]]
+name = "HeckeWindow"
+
+[[lean_lib]]
+name = "IntegralTranspose"
+
+[[lean_lib]]
+name = "LocalProjection"
+
+[[lean_lib]]
+name = "MixedReal"
+
+[[lean_lib]]
+name = "Obligations"
+
+[[lean_lib]]
+name = "OrderedWeights"
+
+[[lean_lib]]
+name = "PrincipalCharacter"
+
+[[lean_lib]]
+name = "PrincipalDerivative"
+
+[[lean_lib]]
+name = "PrincipalSeries"
+
+[[lean_lib]]
+name = "PrincipalStability"
+
+[[lean_lib]]
+name = "RationalWindow"
+
+[[lean_lib]]
+name = "RealAgreement"
+
+[[lean_lib]]
+name = "Regularity"
+
+[[lean_lib]]
+name = "ReturnForm"
+
+[[lean_lib]]
+name = "ReturnGrowth"
+
+[[lean_lib]]
+name = "ReturnLevel"
+
+[[lean_lib]]
+name = "SatakeAgreement"
+
+[[lean_lib]]
+name = "SatakeFrobenius"
+
+[[lean_lib]]
+name = "SliceEstimate"
+
+[[lean_lib]]
+name = "SmoothSection"
+
+[[lean_lib]]
+name = "StableWindow"
