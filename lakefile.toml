@@ -1,5 +1,5 @@
 name = "gln_langlands_audit"
-defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge"]
+defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates"]
 weakLeanArgs = ["-j2"]
 
 [[require]]
@@ -76,3 +76,111 @@ name = "GlnBridge"
 
 [[lean_lib]]
 name = "NormalizationFix"
+
+[[lean_lib]]
+name = "CyclicQuotient"
+
+[[lean_lib]]
+name = "AdelicQuotient"
+
+[[lean_lib]]
+name = "QuotientEigenline"
+
+[[lean_lib]]
+name = "InfiniteLift"
+
+[[lean_lib]]
+name = "HeckeCoordinates"
+
+[[lean_lib]]
+name = "JointCenter"
+
+[[lean_lib]]
+name = "SliceHecke"
+
+[[lean_lib]]
+name = "JointExtraction"
+
+[[lean_lib]]
+name = "KFiniteLie"
+
+[[lean_lib]]
+name = "CenterGrowth"
+
+[[lean_lib]]
+name = "HCTrace"
+
+[[lean_lib]]
+name = "HCMoments"
+
+[[lean_lib]]
+name = "HCWeights"
+
+[[lean_lib]]
+name = "HCCharacter"
+
+[[lean_lib]]
+name = "HCLines"
+
+[[lean_lib]]
+name = "HCTensor"
+
+[[lean_lib]]
+name = "HCStrings"
+
+[[lean_lib]]
+name = "HCIntegral"
+
+[[lean_lib]]
+name = "HCWeyl"
+
+[[lean_lib]]
+name = "IsobaricWitnesses"
+
+[[lean_lib]]
+name = "ProductHecke"
+
+[[lean_lib]]
+name = "CuspDictionary"
+
+[[lean_lib]]
+name = "ArchUniqueness"
+
+[[lean_lib]]
+name = "ArchComparison"
+
+[[lean_lib]]
+name = "PacketLift"
+
+[[lean_lib]]
+name = "Criteria"
+
+[[lean_lib]]
+name = "OrbitSum"
+
+[[lean_lib]]
+name = "FiniteTransport"
+
+[[lean_lib]]
+name = "TraceTransport"
+
+[[lean_lib]]
+name = "RationalInput"
+
+[[lean_lib]]
+name = "WindowOrbit"
+
+[[lean_lib]]
+name = "RationalOutput"
+
+[[lean_lib]]
+name = "RationalPrime"
+
+[[lean_lib]]
+name = "SplitGL"
+
+[[lean_lib]]
+name = "FiniteAdeles"
+
+[[lean_lib]]
+name = "RationalCoordinates"

@@ -47,7 +47,7 @@ These arguments supply the needed facts directly. The refutation has no hypothes
 
 The second result uses [AlgebraicLifts](Challenge.lean#L24688-L24692), [Examples](Challenge.lean#L24602) and [Eigenvalues](Challenge.lean#L25049-L25052). The same output $Y$ works for the finite parameters and the exponents of the restricted archimedean representation. Multiplication of characters adds their exponents. This step covers general isobaric sums.
 
-The two additional hypotheses in the third result are ordinary statements about identifying two mathematical models. Neither mentions symmetric powers. See [CorrectedReduction.lean](CorrectedReduction.lean#L79-L138).
+The [comparison audit](COMPARISON.md) gives a more detailed reduction of the two additional hypotheses in the third result. Neither mentions symmetric powers. See [CorrectedReduction.lean](CorrectedReduction.lean#L79-L138).
 
 * `Recognizes` asks for an isobaric object matching an arbitrary FC eigenform's normalized Hecke data and any Harish-Chandra parameters it has.
 * `Realizes` asks for one FC eigenform realizing each positive-rank isobaric object, including its parameters at infinity.
