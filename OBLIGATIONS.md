@@ -45,6 +45,12 @@ With the pinned toolchain and dependencies, run
 lake exe cache get
 lake build Obligations
 lake env lean Obligations.lean
+lake env lean --run scripts/CheckAudit.lean Obligations
+lake env leanchecker -v Obligations
 ```
+
+All 34 new or modified proof modules compiled with the pinned Lean toolchain. Lean’s `leanchecker -v Obligations` also replayed the final module successfully against its compiled imports. A separate attempt to replay the entire local dependency graph together was stopped after 20 minutes during definitional equality checking. The successful kernel replay claim here is limited to the final module.
+
+[The reference check](scripts/CheckAudit.lean) followed the compiled imports from `Obligations` through 75 local audit modules, covering 1,604 declarations. It found no local axioms, direct references to `sorryAx`, or direct uses of `Results.*`. The check stops at external and vendored imports and examines references in the compiled terms. Its scope differs from kernel replay and from transitive axiom reporting.
 
 [The axiom report](obligation-checks.txt) records the printed dependency lists for 100 declarations. Sixty use only `propext`, `Classical.choice` and `Quot.sound`. Forty also depend on `sorryAx`. Lean's `#print axioms` leaves theorem arguments in force. The vendored gln definitions and instances carry placeholder dependencies into the comparison, including through the types of the result statements. The comparison proofs take those statements as arguments using `type_of%`. They contain no new proof holes. The [independent counterexample](COUNTEREXAMPLE.md) has only Lean's three standard axioms.
