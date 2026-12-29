@@ -1,0 +1,35 @@
+name = "gln_langlands_audit"
+defaultTargets = ["Solutions", "Comparison"]
+weakLeanArgs = ["-j2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "NewChallenge"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "DirichletBoundary"
+
+[[lean_lib]]
+name = "Cyclotomic"
+
+[[lean_lib]]
+name = "ZetaEuler"
+
+[[lean_lib]]
+name = "Universe"
+
+[[lean_lib]]
+name = "Normalization"
+
+[[lean_lib]]
+name = "Solutions"
+
+[[lean_lib]]
+name = "Comparison"
