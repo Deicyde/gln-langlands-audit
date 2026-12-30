@@ -1,0 +1,6 @@
+Reached 2995 local declarations and 488 direct upstream dependencies.
+  Upstream declaration containing a direct placeholder: LocalCorrespondence.instNumberFieldF
+  Upstream declaration containing a direct placeholder: WeilDeligneTheory.Pt.instNumberFieldSubtypeQbMemFldK
+All direct placeholder dependencies are covered by scripts/FieldInstances.lean.
+'GlnChallenge.Audit.localField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlnChallenge.Audit.pointField' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,5 @@
 name = "gln_langlands_audit"
-defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations", "Progress", "Eigenspaces", "RealComparison", "SupportComparison"]
+defaultTargets = ["Solutions", "Comparison", "Counterexample", "SmallPowers", "NormalizationFix", "GlnBridge", "CenterGrowth", "InfiniteLift", "CuspDictionary", "RationalCoordinates", "Obligations", "Progress", "Eigenspaces", "RealComparison", "SupportComparison", "FullComparison"]
 weakLeanArgs = ["-j2"]
 
 [[require]]
@@ -514,3 +514,84 @@ name = "TermEigen"
 
 [[lean_lib]]
 name = "SupportComparison"
+
+[[lean_lib]]
+name = "BlockHecke"
+
+[[lean_lib]]
+name = "CuspAverage"
+
+[[lean_lib]]
+name = "CuspBound"
+
+[[lean_lib]]
+name = "CuspIntegral"
+
+[[lean_lib]]
+name = "CuspNorm"
+
+[[lean_lib]]
+name = "CuspNormLocal"
+
+[[lean_lib]]
+name = "CuspidalCompletion"
+
+[[lean_lib]]
+name = "ExactCenter"
+
+[[lean_lib]]
+name = "ExactInduction"
+
+[[lean_lib]]
+name = "ExactOperators"
+
+[[lean_lib]]
+name = "ExactPolynomial"
+
+[[lean_lib]]
+name = "ExactSpectrum"
+
+[[lean_lib]]
+name = "ExactSum"
+
+[[lean_lib]]
+name = "FullComparison"
+
+[[lean_lib]]
+name = "HeckeSeries"
+
+[[lean_lib]]
+name = "JointSeries"
+
+[[lean_lib]]
+name = "NormTwist"
+
+[[lean_lib]]
+name = "NormTwistArch"
+
+[[lean_lib]]
+name = "NormTwistReal"
+
+[[lean_lib]]
+name = "Separate"
+
+[[lean_lib]]
+name = "SliceAut"
+
+[[lean_lib]]
+name = "SliceAutBlocks"
+
+[[lean_lib]]
+name = "SliceBlocks"
+
+[[lean_lib]]
+name = "SliceEquation"
+
+[[lean_lib]]
+name = "SliceRank"
+
+[[lean_lib]]
+name = "TermRegular"
+
+[[lean_lib]]
+name = "TermRestriction"

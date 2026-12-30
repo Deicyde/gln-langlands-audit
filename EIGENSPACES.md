@@ -1,8 +1,8 @@
 # Symmetric powers after the local comparisons
 
-> **Update.** [REAL.md](REAL.md) proves the higher-rank multiplicity hypothesis used below and describes the remaining support question. This page records the earlier reduction.
+> [FULL.md](FULL.md) proves the corrected implication for all FC eigenforms. [REAL.md](REAL.md) proves the higher-rank multiplicity hypothesis used below. This page records the earlier reduction.
 
-**The general corrected FC statement is still conditional.** The target is
+**This reduction uses extra comparison hypotheses.** The target is
 [`Corrected`](DraftStatement.lean#L46-L59). It uses the analytic normalization
 of the Satake roots and requires a single FC eigenform satisfying the finite
 and infinite conditions. The [counterexample](COUNTEREXAMPLE.md) concerns

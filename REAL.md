@@ -1,5 +1,7 @@
 # Compact multiplicity and the remaining support problem
 
+> The [full proof](FULL.md) now recognizes arbitrary FC input eigenforms by induction. It uses compact multiplicity and bypasses the stronger support problem discussed below.
+
 The [previous reduction](Eigenspaces.lean#L35-L41) had two extra hypotheses.
 **Lean proves `HigherMultiplicity` in this revision.** The second hypothesis,
 `IndecomposableSupport`, is still open. The [corrected draft](DraftStatement.lean#L34-L59)
@@ -110,7 +112,7 @@ of a window with the lower space W. The proof permits infinite-dimensional W.
 
 ## What remains
 
-The missing implication concerns **input** recognition. For an
+This earlier route to **input** recognition asks for the following stronger comparison. For an
 irreducible automorphic subquotient V/W over ℚ, the gln
 [Flath statement](Challenge.lean#L30877) supplies local components.
 The [isobaric dictionary](Challenge.lean#L23583-L23600) identifies
@@ -158,8 +160,8 @@ support assertion to two sufficient inputs.
    sesquilinear form on ordinary cyclic spaces with vanishing constant
    terms and nonzero lower space. It must be definite on W and satisfy
    the [compact, finite-translation and Lie derivative identities](CuspidalPairing.lean#L67-L79).
-   The construction of such a form, including the integrability and
-   central normalization needed for an integral construction, is open here.
+   [CuspidalCompletion.lean](CuspidalCompletion.lean) now constructs it
+   using an invariant measure supplied by the gln cusp-forms statement.
 2. [LeviDescent](SupportComparison.lean#L61-L69) asks to pass from a nonzero
    [SpectralTerm](SupportComparison.lean#L34-L42) in the remaining cases to
    [ProperReduction](FamilySupport.lean#L552-L556). This means smaller
@@ -170,9 +172,9 @@ support assertion to two sufficient inputs.
    Identifying the lower-rank representations and comparing their
    normalized parameters is still needed.
 
-These are sufficient conditions for this proof. There is no independence
-claim. In particular, the corrected draft for arbitrary FC eigenforms has
-not been derived from the gln statements alone.
+These are sufficient conditions for the subquotient approach. The
+[proof for arbitrary FC eigenforms](FullComparison.lean) uses a different
+induction on exact eigenfunctions.
 
 ## Verification
 

@@ -37,7 +37,7 @@ The draft describes highest weights using an ideal in the universal enveloping a
 
 These arguments supply the needed facts directly. The refutation has no hypothesis asserting a Harish-Chandra isomorphism or the existence of a Verma module.
 
-## A corrected statement and the remaining gap
+## A corrected statement and its proof
 
 [Corrected](DraftStatement.lean#L53-L60) keeps every quantifier and the entire condition at infinity. In rank $m$ it divides each polynomial root by $(\sqrt p)^{m-1}$ before applying the symmetric power. Both input and output use their own ranks. [NormalizationFix.lean](NormalizationFix.lean) proves that this change recovers the analytic parameters from the gln Hecke scalars. Now the product of the roots is exactly the central eigenvalue. In the example, the new condition gives $b_6=a_3^4=1$. This removes the contradiction.
 
@@ -46,6 +46,7 @@ These arguments supply the needed facts directly. The refutation has no hypothes
 | [The full corrected statement for degrees 0 and 1](SmallPowers.lean) | None beyond the input conditions |
 | [Simultaneous transfer of finite and archimedean parameters for isobaric objects](StrongTransfer.lean#L24-L100) | Three clauses of the gln functoriality statement |
 | [The corrected statement for actual FC eigenforms](GlnBridge.lean#L38-L50) | The gln functoriality statement **plus** two comparison hypotheses |
+| [The full corrected draft](FullComparison.lean) | [Three gln statement types](FULL.md), with both comparisons proved |
 
 The second result uses [AlgebraicLifts](Challenge.lean#L24688-L24692), [Examples](Challenge.lean#L24602) and [Eigenvalues](Challenge.lean#L25049-L25052). The same output $Y$ works for the finite parameters and the exponents of the restricted archimedean representation. Multiplication of characters adds their exponents. This step covers general isobaric sums.
 
@@ -54,7 +55,7 @@ The [comparison audit](COMPARISON.md) gives a more detailed reduction of the two
 * `Recognizes` asks for an isobaric object matching an arbitrary FC eigenform's normalized Hecke data and any Harish-Chandra parameters it has.
 * `Realizes` asks for one FC eigenform realizing each positive-rank isobaric object, including its parameters at infinity.
 
-These are substantial open obligations in this formalization. The [gln Borel–Jacquet comparison](Challenge.lean#L33113-L33117) addresses unitary cuspidal objects and sums of parameter families. The [gln representation type](Challenge.lean#L8633-L8643) permits subquotients. An eigenvector in a quotient does not by itself give a simultaneous eigenfunction in the original space. The proof therefore does **not** derive the full corrected FC assertion from gln alone.
+[Recognition](ExactSpectrum.lean) now follows by [induction on exact eigenfunctions](ExactInduction.lean). [Realization](RealComparison.lean#L54-L60) uses compact multiplicity and a finite-dimensional space of representatives. The [final theorem](FullComparison.lean#L75-L79) combines them with transfer.
 
 The [generic reduction](CorrectedReduction.lean#L113-L144) uses only standard Lean axioms. The gln-specific instantiation imports the original challenge. Its statement types already depend on `sorryAx`. For example, [satI](Challenge.lean#L6036-L6040) uses [Cusp.loc](Challenge.lean#L691-L696), whose default nonemptiness instance is a placeholder. This dependency is recorded separately. No gln proof is needed for the counterexample.
 

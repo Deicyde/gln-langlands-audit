@@ -1,6 +1,6 @@
 # How far does the comparison go?
 
-**The corrected symmetric-power conjecture is still conditional.** See the [follow-up proofs and remaining assumptions](EIGENSPACES.md) for the current status. This page describes the initial reduction. The theorem [`Rational.correctedOverRat`](RationalCoordinates.lean#L187-L193) assumes `Results.words`, `Results.functoriality_all_representations` and four additional hypotheses. Each additional hypothesis concerns a single rank. The proof uses the actual FC eigenform predicate throughout and concludes [`Corrected`](DraftStatement.lean#L53-L59) with all its quantifiers.
+The [full corrected implication](FULL.md) now follows from three gln statement types. This page describes the initial reduction. The theorem [`Rational.correctedOverRat`](RationalCoordinates.lean#L187-L193) assumes `Results.words`, `Results.functoriality_all_representations` and four additional hypotheses. Each additional hypothesis concerns a single rank. The proof uses the actual FC eigenform predicate throughout and concludes [`Corrected`](DraftStatement.lean#L53-L59) with all its quantifiers.
 
 The result addresses the [symmetric-power draft in the contributor's fork](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126). The [refutation of the original normalization](COUNTEREXAMPLE.md) is unchanged.
 

@@ -1,6 +1,6 @@
 # The corrected symmetric-power statement
 
-**The full implication from gln alone remains open here.** The target is [`Corrected`](DraftStatement.lean#L53-L59). It uses the FC eigenform predicate, divides the arithmetic roots in rank $n$ by $p^{(n-1)/2}$, and requires the same output eigenform to meet both the finite and archimedean tests. The [counterexample to the original normalization](COUNTEREXAMPLE.md) was [reported to Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/pull/5629#issuecomment-8194783839). The conjecture being tested is on a contributor branch.
+This page records an earlier reduction. The [full implication](FULL.md) now follows from three gln statements. The target is [`Corrected`](DraftStatement.lean#L53-L59). It uses the FC eigenform predicate, divides the arithmetic roots in rank $n$ by $p^{(n-1)/2}$, and requires the same output eigenform to meet both the finite and archimedean tests. The [counterexample to the original normalization](COUNTEREXAMPLE.md) was [reported to Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/pull/5629#issuecomment-8194783839). The conjecture being tested is on a contributor branch.
 
 [Obligations.lean](Obligations.lean) contains the new comparison theorems, in namespace `GlnChallenge.Draft.Rational`. In the table below, `words`, `transfer` and `galois` abbreviate the types of [three gln result declarations](Challenge.lean#L37619-L37663). Their proofs are assumed.
 

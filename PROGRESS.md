@@ -1,7 +1,7 @@
 # Four comparisons for corrected symmetric powers
 
-**This page records an earlier stage.** See [the current comparison](EIGENSPACES.md)
-for the general theorem and the completed rank-one case. The table below
+**This page records an earlier stage.** See [the full proof](FULL.md)
+for the general theorem. The table below
 describes the hypotheses at the time of [Progress.lean](Progress.lean).
 The target is [`Corrected`](DraftStatement.lean#L50-L59) for the
 [contributor draft](COUNTEREXAMPLE.md) with adjusted Satake normalization.

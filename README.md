@@ -4,7 +4,7 @@
 
 **[Compact multiplicity in all ranks](REAL.md).** Lean proves [`HigherMultiplicity` and `CyclicMultiplicity`](RealComparison.lean#L25-L31) with only standard axioms. Given the gln statements `words` and `functoriality_all_representations`, [every positive-rank isobaric output](RealComparison.lean#L54-L60) is realized by one FC eigenform. This gives [the corrected symmetric-power conclusion](RealComparison.lean#L62-L83) for every nonzero FC vector in a gln cuspidal representation, including transfers with several constituents.
 
-**[General inputs](REAL.md#what-remains).** The [corrected draft](DraftStatement.lean#L46-L59) quantifies over all FC eigenforms. The outstanding comparison is global support for certain noncuspidal subquotients. Earlier steps are documented in [EIGENSPACES.md](EIGENSPACES.md) and [OBLIGATIONS.md](OBLIGATIONS.md).
+**[All FC eigenforms](FULL.md).** [`correctedFromChallenge`](FullComparison.lean#L75-L79) proves the corrected symmetric-power statement for every positive input rank and every degree. It takes the types of `Results.words`, `Results.functoriality_all_representations`, and `Results.cusp_forms_equiv_irreducible_representations`. [The expanded theorem](FullComparison.lean#L84-L104) checks both root scales and the complete condition at infinity.
 
 **What follows if the statements in [constantterm/gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean) hold?** Corollary E alone implies Mathlib's Riemann hypothesis, the primitive Dirichlet GRH formulation in Formal Conjectures, and its Dedekind ERH formulation. Corollary D implies an almost-everywhere transfer of finite Satake parameters for bounded cuspidal Hecke eigenfunctions.
 
@@ -64,7 +64,7 @@ See the [counterexample, correction and replay instructions](COUNTEREXAMPLE.md).
 | [First derivative growth](Bernstein.lean#L751-L769) | Proved in every rank with standard Lean axioms |
 | [Compact multiplicity](CyclicCenter.lean) | [Proved in every positive rank](RealComparison.lean) with standard Lean axioms. |
 | [Intermediate Satake coefficients](Eigenspaces.lean#L19-L23) | Derived from `words` using the [Hecke coset counts](HeckeCells.lean) and [principal series generation](SatakeGeneration.lean) |
-| [General corrected FC eigenform statement](SupportComparison.lean) | [Conditional on global support](REAL.md#what-remains) |
+| [General corrected FC eigenform statement](FullComparison.lean) | [Derived from three gln statement types](FULL.md) without further comparison hypotheses |
 
 [Draft verification record](draft-checks.txt) · [Proof on the original definitions](Counterexample.lean) · [Independent replay](scripts/verify_native.py)
 
@@ -81,6 +81,8 @@ lake build
 ```
 
 To work on the targets alone, stop after `lake build NewChallenge`. For only the refutation use `lake build Counterexample`. The full build includes the large upstream specification and can take substantially longer. Warnings about placeholders in the vendored file are expected. The toolchain is Lean 4.34.1 and Mathlib is pinned to [d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612).
+
+For the corrected FC implication alone, run `lake build FullComparison`. The [proof guide](FULL.md#verification) includes the compiled reference check, upstream dependency trace, and kernel replay commands.
 
 The [axiom report](checks.txt) records the `#print axioms` output. After building, use `lake env lean Solutions.lean` to rerun the main checks.
 
