@@ -1,0 +1,86 @@
+Lean 4.34.1, FullComparison, local audit modules only
+180 distinct modules in three disjoint batches.
+4,599 declarations scanned, 8 partial compiler helpers excluded by Lean.Replay.
+4,591 distinct declarations eligible for kernel replay.
+4,594 successful replay checks total. These generated lemmas each occur in two batches.
+  GlnChallenge.Draft.HC.Capelli.det.eq_1
+  GlnChallenge.Draft.HC.Capelli.shift.eq_1
+  GlnChallenge.Draft.JointCenter.System.shift.eq_1
+CheckAudit --details also compares the types and values of repeated declarations.
+The union of the module lists matches full-scan.txt.
+The external libraries and Challenge remain in the imported base.
+
+Reproduction commands after lake build FullComparison, with recorded output.
+The second batch uses the module system's exported imports. All three
+batches replay full target declarations in Lean.Kernel.Environment.replay.
+
+lake env lean --run scripts/CheckAudit.lean --details FullComparison
+
+Repeated declaration in CorrectedReduction and NormalizationFix: GlnChallenge.Draft.analyticRoots.eq_1
+Repeated declaration in CapelliWeight and Regularity: GlnChallenge.Draft.HC.Capelli.det.eq_1
+Repeated declaration in CapelliWeight and Regularity: GlnChallenge.Draft.HC.Capelli.shift.eq_1
+Repeated declaration in FiniteTopology and RationalUnits: GlnChallenge.Draft.Rational.project.congr_simp
+Repeated declaration in Regularity and CapelliSplit: GlnChallenge.Draft.HC.Capelli.det.eq_1
+Repeated declaration in Regularity and CapelliSplit: GlnChallenge.Draft.HC.Capelli.shift.eq_1
+Repeated declaration in CapelliSplit and QuadraticCapelli: GlnChallenge.Draft.HC.Capelli.det.eq_1
+Repeated declaration in CapelliSplit and QuadraticCapelli: GlnChallenge.Draft.HC.Capelli.shift.eq_1
+Repeated declaration in CanonicalMean and RealMultiplicity: GlnChallenge.Draft.JointCenter.System.shift.eq_1
+Repeated declaration in SatakeUnramified and NormTwist: RamanujanSelberg.q.eq_1
+Checking 180 audit modules
+#[FullComparison, SliceEquation, ExactOperators, SupportComparison, TermEigen, Eigenspaces, SatakeGeneration, SatakeSpan, SatakeSpace, SatakeUnramified, SatakeCosets, SatakeTransform, SatakePrincipal, SatakeFrobenius, SatakeAgreement, ProductHecke, HeckeCoordinates, CorrectedReduction, CentralHecke, DraftStatement, NormalizationFix, Normalization, IsobaricWitnesses, StrongTransfer, RationalInput, TraceTransport, HCTrace, KFiniteLie, JointExtraction, SliceHecke, JointCenter, FiniteTransport, OrbitSum, Criteria, PacketLift, QuotientEigenline, HCCharacter, ConstantWeight, HCWeights, VermaModel, HCMoments, AdelicQuotient, CyclicQuotient, ArchComparison, ArchUniqueness, GlnBridge, LocalProjection, SatakeLine, HeckeCells, ResidueMap, KernelLength, Obligations, CapelliWeight, Capelli, SliceEstimate, DerivativeGrowth, MixedReal, RationalPrime, SplitGL, CenterGrowth, CentralConjugation, AllSatake, ReturnForm, ReturnGrowth, StableWindow, WindowOrbit, AdelicCommutation, IntegralTranspose, GelfandHecke, FiniteTopology, FiniteAdeles, SmoothSection, ReturnLevel, Regularity, RationalCoordinates, RationalOutput, HCWeyl, HCLines, HCIntegral, HCTensor, HCStrings, RealAgreement, PrincipalStability, PrincipalDerivative, OrderedWeights, RationalWindow, HeckeWindow, CentralIntertwiner, PrincipalSeries, PrincipalCharacter, HCRight, CentralTransport, GraphLift, ResidueCells, LocalLattice, Bernstein, DerivativeFlows, ArchCenter, RankOneConclusion, LineMultiplicity, RationalUnits, CyclicCenter, EigenMultiplicity, KernelHecke, OnePower, FamilySupport, GeometricSupport, LeviTerm, CapelliLevi, BlockExponential, LeviBlocks, RealParabolic, SiegelData, CuspSampling, CompactSampling, CapelliSplit, UnipotentCell, RationalCell, CuspidalSpan, CuspidalOrdinary, CuspidalPairing, RealComparison, AllRanks, BlockOrbit, FactorOrbit, BlockCharacter, DetProduct, FactorEquation, MonicDivisor, DetPolynomial, RealInduction, RealSpectrum, SiegelReduction, SiegelShortest, ReducedSets, ArithmeticCover, ScalarSystem, CompactSystem, QuadraticCapelli, BoundarySystem, SiegelSampling, BlockIdeal, LeviBridge, LeviMean, SmoothMean, CanonicalMean, FiniteSlices, BlockAlgebra, BlockGrowth, RegularSlices, BlockOrthogonal, RealMultiplicity, RealSystem, ArithmeticRestriction, RationalDecomposition, AdelicReduction, SliceRank, TermRegular, CuspBound, SliceBlocks, SliceAut, SliceAutBlocks, JointSeries, Separate, HeckeSeries, BlockHecke, ExactSum, NormTwist, NormTwistArch, NormTwistReal, CuspNorm, CuspNormLocal, ExactSpectrum, CuspidalCompletion, CuspIntegral, CuspAverage, ExactCenter, ExactPolynomial, ExactInduction, TermRestriction]
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.JointCenter.System.Column.terms._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.HC.chain._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.HC.entry._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.Transport.power._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.JointCenter.Bernstein.iter._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.JointCenter.Bernstein.Ladder.q._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.HC.moment._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): _private.QuadraticCapelli.0.GlnChallenge.Draft.HC.Capelli.rev._unsafe_rec
+4591 distinct declarations are eligible for Lean kernel replay.
+Checked 4599 declarations. No local axioms or direct references to sorryAx or Results.*.
+
+lake env lean --run scripts/ReplaySelected.lean AdelicCommutation AdelicQuotient AllSatake \
+  ArchCenter ArchComparison ArchUniqueness Capelli CapelliSplit CapelliWeight CenterGrowth \
+  CentralConjugation CentralHecke ConstantWeight CorrectedReduction Criteria CyclicQuotient \
+  DraftStatement EigenMultiplicity FactorEquation FiniteTransport GelfandHecke GlnBridge \
+  HCCharacter HCIntegral HCLines HCMoments HCRight HCStrings HCTensor HCTrace HCWeights HCWeyl \
+  HeckeCoordinates IntegralTranspose IsobaricWitnesses JointCenter JointExtraction KFiniteLie \
+  LocalProjection MonicDivisor Normalization NormalizationFix OrbitSum OrderedWeights PacketLift \
+  PrincipalCharacter PrincipalDerivative PrincipalStability ProductHecke QuadraticCapelli \
+  QuotientEigenline RationalInput RationalOutput RationalPrime ResidueCells Separate \
+  SiegelReduction SiegelShortest SliceHecke SplitGL StrongTransfer TraceTransport VermaModel \
+  WindowOrbit SatakeAgreement
+
+Replaying 65 audit modules with Lean.Kernel.Environment.replay
+#[SatakeAgreement, ProductHecke, HeckeCoordinates, CorrectedReduction, CentralHecke, DraftStatement, NormalizationFix, Normalization, IsobaricWitnesses, StrongTransfer, RationalInput, TraceTransport, HCTrace, KFiniteLie, JointExtraction, SliceHecke, JointCenter, FiniteTransport, OrbitSum, Criteria, PacketLift, QuotientEigenline, HCCharacter, ConstantWeight, HCWeights, VermaModel, HCMoments, AdelicQuotient, CyclicQuotient, ArchComparison, ArchUniqueness, GlnBridge, LocalProjection, WindowOrbit, SplitGL, SiegelShortest, SiegelReduction, Separate, ResidueCells, RationalPrime, RationalOutput, HCWeyl, HCLines, HCIntegral, HCTensor, HCStrings, QuadraticCapelli, Capelli, PrincipalStability, PrincipalDerivative, PrincipalCharacter, CentralConjugation, HCRight, OrderedWeights, MonicDivisor, IntegralTranspose, GelfandHecke, FactorEquation, EigenMultiplicity, CenterGrowth, CapelliWeight, CapelliSplit, ArchCenter, AllSatake, AdelicCommutation]
+Kernel replay succeeded for 1420 declarations.
+
+lake env lean --run scripts/ReplaySelected.lean --exported AdelicReduction AllRanks \
+  ArithmeticCover Bernstein BlockAlgebra BlockCharacter BlockExponential BlockGrowth BlockIdeal \
+  BlockOrbit BlockOrthogonal BoundarySystem CanonicalMean CapelliLevi CentralIntertwiner \
+  CentralTransport CompactSampling CompactSystem CuspNormLocal CuspSampling DerivativeFlows \
+  DerivativeGrowth DetPolynomial DetProduct FactorOrbit FiniteAdeles FiniteSlices FiniteTopology \
+  HeckeWindow LeviBlocks LeviBridge LeviMean MixedReal NormTwistReal PrincipalSeries \
+  RationalCell RationalUnits RealInduction RealParabolic RealSpectrum ReducedSets RegularSlices \
+  ReturnGrowth ReturnLevel ScalarSystem SiegelData SiegelSampling SliceAutBlocks SliceEstimate \
+  SmoothMean SmoothSection StableWindow
+
+Replaying 52 audit modules with Lean.Kernel.Environment.replay
+#[StableWindow, SmoothSection, MixedReal, SmoothMean, CanonicalMean, BoundarySystem, SiegelSampling, SiegelData, CuspSampling, CompactSampling, Bernstein, DerivativeFlows, SliceEstimate, DerivativeGrowth, ArithmeticCover, ScalarSystem, CompactSystem, RealSpectrum, ReducedSets, SliceAutBlocks, LeviBlocks, RealParabolic, ReturnLevel, FiniteTopology, FiniteAdeles, ReturnGrowth, RegularSlices, BlockOrthogonal, CentralTransport, LeviBridge, LeviMean, FiniteSlices, RealInduction, CapelliLevi, BlockExponential, RationalUnits, RationalCell, PrincipalSeries, NormTwistReal, HeckeWindow, FactorOrbit, BlockCharacter, DetProduct, DetPolynomial, CuspNormLocal, CentralIntertwiner, BlockOrbit, BlockIdeal, BlockAlgebra, BlockGrowth, AllRanks, AdelicReduction]
+Kernel replay succeeded for 1406 declarations.
+
+lake env lean --run scripts/ReplaySelected.lean ArithmeticRestriction BlockHecke CuspAverage \
+  CuspBound CuspIntegral CuspNorm CuspidalCompletion CuspidalOrdinary CuspidalPairing \
+  CuspidalSpan CyclicCenter Eigenspaces ExactCenter ExactInduction ExactOperators \
+  ExactPolynomial ExactSpectrum ExactSum FamilySupport FullComparison GeometricSupport GraphLift \
+  HeckeCells HeckeSeries JointSeries KernelHecke KernelLength LeviTerm LineMultiplicity \
+  LocalLattice NormTwist NormTwistArch Obligations OnePower RankOneConclusion \
+  RationalCoordinates RationalDecomposition RationalWindow RealAgreement RealComparison \
+  RealMultiplicity RealSystem Regularity ResidueMap ReturnForm SatakeCosets SatakeFrobenius \
+  SatakeGeneration SatakeLine SatakePrincipal SatakeSpace SatakeSpan SatakeTransform \
+  SatakeUnramified SliceAut SliceBlocks SliceEquation SliceRank SupportComparison TermEigen \
+  TermRegular TermRestriction UnipotentCell
+
+Replaying 63 audit modules with Lean.Kernel.Environment.replay
+#[UnipotentCell, CuspidalSpan, FamilySupport, KernelHecke, KernelLength, Obligations, SatakeFrobenius, ReturnForm, Regularity, RationalCoordinates, RealAgreement, RationalWindow, GeometricSupport, TermRestriction, SliceRank, TermRegular, CuspBound, SupportComparison, TermEigen, Eigenspaces, SatakeGeneration, SatakeSpan, SatakeSpace, SatakeUnramified, SatakeCosets, SatakeTransform, SatakePrincipal, SatakeLine, HeckeCells, ResidueMap, GraphLift, LocalLattice, RankOneConclusion, LineMultiplicity, CyclicCenter, OnePower, LeviTerm, CuspidalOrdinary, CuspidalPairing, RealComparison, RealMultiplicity, RealSystem, ArithmeticRestriction, RationalDecomposition, SliceBlocks, SliceEquation, ExactOperators, SliceAut, NormTwistArch, CuspNorm, NormTwist, JointSeries, HeckeSeries, BlockHecke, FullComparison, ExactSum, ExactSpectrum, CuspidalCompletion, CuspIntegral, CuspAverage, ExactCenter, ExactPolynomial, ExactInduction]
+Kernel replay succeeded for 1768 declarations.

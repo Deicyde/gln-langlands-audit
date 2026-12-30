@@ -8,6 +8,9 @@ After building, run from the project root with
 The requested modules are replayed together against their other imports.
 The selection must contain every module on a dependency path between two targets.
 The vendored Challenge and FC libraries remain in the imported base.
+For targets that use the module system, pass --exported before their
+names to import the base at the compiler's exported visibility level.
+All target declarations are still read from the full module data.
 -/
 import Lean.Replay
 import Lean.Util.FoldConsts
@@ -16,7 +19,8 @@ open Lean
 
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let targets := args.map String.toName
+  let exported := args.head? == some "--exported"
+  let targets := (if exported then args.drop 1 else args).map String.toName
   let mut todo := targets.toArray
   let mut seen : NameSet := {}
   let mut base : Array Import := #[]
@@ -39,6 +43,8 @@ def main (args : List String) : IO Unit := do
       if ← extra.pathExists then files := files.push extra
     let parts ← readModuleDataParts files
     let some (data, _) := parts.back? | throw (IO.userError s!"Missing module data for {m}")
+    if exported && !data.isModule then
+      throw (IO.userError s!"Expected a module-system target with --exported: {m}")
     for imp in data.imports do
       todo := todo.push imp.module
     for name in data.constNames, ci in data.constants do
@@ -48,7 +54,7 @@ def main (args : List String) : IO Unit := do
     throw (IO.userError "Expected a finite graph rooted at a local audit module")
   IO.println s!"Replaying {checked.size} audit modules with Lean.Kernel.Environment.replay"
   IO.println checked
-  let env ← importModules base {}
+  let env ← importModules base {} (level := if exported then .exported else .private)
   for m in checked do
     if env.header.moduleNames.contains m then
       throw (IO.userError s!"Audit module {m} is already in the imported environment")

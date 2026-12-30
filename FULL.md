@@ -119,9 +119,23 @@ standard Lean axioms. The remaining 18 also report `sorryAx`.
   [`LF`](Challenge.lean#L8004-L8012) and
   [`Pt`](Challenge.lean#L1284-L1294). They leave the vendored declarations
   in place, so the printed axiom list for the implication is unchanged.
-* **Does the compiled proof replay?** [The kernel replay](full-replay.txt)
-  rechecked 695 declarations in the 27 new modules against their
-  imports. The upstream file stayed unchanged.
+* **Does the compiled proof replay?** [The initial kernel replay](full-replay.txt)
+  rechecked 695 declarations in the 27 new modules. The
+  [full replay record](full-graph-replay.txt) covers all 180 local audit
+  modules. Lean rechecked all 4,591 distinct eligible declarations. Its
+  replay procedure skips eight compiler-generated partial recursion
+  helpers. Three generated lemmas occur in two groups each, giving
+  4,594 successful checks. The detailed scan compared the types and
+  values of every repeated declaration.
+
+The single combined replay ran into memory pressure. The successful run
+split the 180 modules into groups of 65, 52 and 63. Each group replays
+against its imports. The middle group uses Lean's module system, so the
+`--exported` option loads its dependencies with the visibility used during
+compilation. The checker still reads the full declarations of the targets,
+including private proof terms. The vendored challenge and external
+libraries remain imported throughout. The [record](full-graph-replay.txt)
+includes all three reproduction commands.
 
 Reproduce the checks after fetching the [pinned dependencies](README.md#checking-the-result).
 
