@@ -15,13 +15,17 @@ symmetric-power conditions at almost every prime and at infinity.
 
 ## Verification
 
-The default build passes on Lean 4.34.1. The corrected target and
-counterexample use only standard Lean axioms. The conditional proof
-inherits `sorryAx` from the supplied gln specification. Its proof adds
-no placeholder dependencies beyond those already in its statement.
+**[The independent proof comparison passed](.internal/Checks/comparison.log).**
+In verified mode, con-leche checked the final application against
+[Andrew Sutherland’s export of the gln proofs](https://math.mit.edu/~drew/gln/).
+All 260 placeholders were justified by the solution. They consist of the
+three named results and the 257 dependencies already in their types.
 
-The full project resolves the real upstream modules and builds the
-shared challenge. The entire upstream source build has not been run here.
+The [default Lean build and kernel replay](.internal/Checks/default.log)
+passed. The challenge and counterexample use only standard Lean axioms.
+The conditional build retains the specification’s `sorryAx` dependencies.
+The separate full project built the shared challenge. We have not rebuilt
+the entire upstream library from source.
 
 ## What changed in the statement?
 

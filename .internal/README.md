@@ -86,6 +86,20 @@ about more general subquotients and local families.
 
 ## Verification record
 
+[The verified comparison](Checks/comparison.log) checked
+`GlnChallenge.Draft.corrected` against the exported gln solution. The
+checker accepted 107,377 declarations in the local application export
+and 2,314,919 in the solution. Its 260 justified holes match the set of
+257 declarations in the [dependency trace](Checks/default.log) plus
+exactly the three named `Results` theorems. No local proof was justified
+as a hole. A separate run on `not_original` accepted 66,890 declarations
+without a solution export.
+
+The recorded run used [source snapshot 600615e](https://github.com/Deicyde/gln-langlands-audit/tree/600615e3eccfdaa903129677abc00f7194670c44).
+The verification machine and the checked-in sources had identical SHA-256
+hashes for all four entry points, the 181 proof modules and the original
+gln specification.
+
 [Default build and kernel replay](Checks/default.log) cover 184 local
 modules. Of 5,080 distinct declarations, Lean replayed all 5,072 eligible
 ones. The remaining eight are compiler-generated partial recursion helpers.
@@ -161,7 +175,7 @@ curl -fL https://math.mit.edu/~drew/gln/exports/Results-solution.ndjson.zst \
   -o .lake/Results-solution.ndjson.zst
 zstd -d .lake/Results-solution.ndjson.zst
 elan toolchain install leanprover/lean4:v4.37.0-rc2
-CON_LECHE="$(lean +leanprover/lean4:v4.37.0-rc2 --print-prefix)/bin/con-leche" \
+JOBS=32 CON_LECHE="$(lean +leanprover/lean4:v4.37.0-rc2 --print-prefix)/bin/con-leche" \
   .internal/Checks/compare.sh .lake/Applied.ndjson .lake/Results-solution.ndjson
 ```
 
