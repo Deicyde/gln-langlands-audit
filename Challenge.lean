@@ -18,76 +18,58 @@ module
 public import Mathlib
 
 /-!
-# Symmetric-power functoriality for automorphic eigenforms over ℚ
+# Langlands symmetric-power functoriality for GLₘ over ℚ
 
-The challenge is to prove `GlnChallenge.Draft.Corrected` at the end of this file.
-For every positive input rank and every symmetric power, a single output
-eigenform must satisfy both the finite and archimedean conditions.
-The finite condition uses analytic Satake roots on both sides.
+**The result.** Fix any rank `m ≥ 1`, degree `k ≥ 0` and automorphic Hecke eigenform
+`f` on GLₘ. Write `N = (m + k - 1).choose k`. There is a **single** automorphic
+Hecke eigenform `g` on GL(N) satisfying both comparisons below.
+Neither form is required to be cuspidal or algebraic.
 
-## Source
+* At all but finitely many primes `p`, divide the arithmetic Hecke roots in
+  each rank `d` by `(√p)^(d-1)`. The resulting Satake parameters of `g` are
+  the degree-`k` monomials in those of `f`, counted with multiplicity.
+* At infinity, for every infinitesimal character of `f` with Harish-Chandra
+  parameter `ν`, the form `g` has an infinitesimal character whose parameter
+  consists of the sums of `k` entries of `ν`, counted with multiplicity.
 
-Adapted from `bwangpj/formal-conjectures` at `4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad`,
-`FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean`, lines 113–126.
-The ten supporting modules from `FormalConjecturesForMathlib/NumberTheory` are
-included below so this statement can be checked with Mathlib alone.
-The port of `Hecke/HeckePair.lean` to Lean 4.34.1 updates proofs for relative
-index, conjugation and cancellation of subgroup actions. The port also uses
-current names for the dependent and ordinary conditional rewrite lemmas.
+Both rules use unordered tuples of indices with repetition. For the symmetric
+square of GL₂, roots `[a, b]` give `[a², ab, b²]` and a parameter `[u, v]` gives
+`[2u, u + v, 2v]`. Degree zero gives the single root `1` and parameter `[0]`.
+
+**Scope.** This is the eigenform formulation of the symmetric-power case of
+Langlands functoriality over ℚ. It specifies no data at the exceptional primes.
+The real clause concerns the infinitesimal character and is conditional on
+the input having such a parameter. Full local Langlands parameters, general
+homomorphisms of L-groups and other base fields are outside this statement.
+
+**Where to read the proof.** The final `#print axioms` here checks the proposition
+`Corrected`. Its proof is the theorem `GlnChallenge.Draft.corrected` (lowercase)
+in `Unconditional.lean`. See `Conditional.lean` for the three upstream results
+used and `.internal/Checks/comparison.log` for the independent check against
+the gln proof export.
+
+## Definitions and sources
+
+The only import is Mathlib. Sections 1–4 define the automorphic forms, 5–9
+give the finite Hecke action and eigenforms, and 10 treats the real place.
+Section 11 states the transfer. The definitions are adapted from the ten
+indicated modules of `FormalConjecturesForMathlib/NumberTheory` and from
+the [symmetric-power draft](https://github.com/bwangpj/formal-conjectures/blob/4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L113-L126).
+The port updates proof lemmas for Lean 4.34.1 and omits unrelated transfers.
+The change to the draft is the normalization in `analyticRoots`, independently
+on each side. `Counterexample.lean` explains why the raw roots fail.
+
+* R. P. Langlands, [Problems in the theory of automorphic forms](https://publications.ias.edu/sites/default/files/problems-in-the-theory-of-automorphic-forms.pdf),
+  Question 5 (1970), for the general functoriality problem.
+* A. Borel and H. Jacquet, *Automorphic forms and automorphic representations*,
+  Proc. Sympos. Pure Math. 33 (1979), part 1, §4, for the definition of a form.
+* J. R. Getz and H. Hahn, *An Introduction to Automorphic Representations*, GTM 300 (2024), §§6.2–6.3.
 -/
 
 -- AutomorphicForm/BorelJacquet/LieDeriv.lean
 @[expose] public section
 
-/-!
-# Lie derivatives of smooth functions on `GL n ℝ`
-
-The `C^∞` functions on `GL n ℝ` and the action on them of `𝔤𝔩 n ℝ` and of its
-complexification `𝔤𝔩 n ℂ` by left invariant differential operators. This is the analytic
-machinery behind condition (c) in the Borel-Jacquet definition of an automorphic form; see
-`FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet` for that definition,
-and Borel and Jacquet's Corvallis article, the reference below, for its source.
-
-## Main declarations
-
-All in the namespace `Matrix.GeneralLinearGroup` unless qualified otherwise:
-
-* `AutomorphicForm.LieDerivAux.fderiv_rightDeriv_apply` and `…_sub_comm`: the product rule and
-  bracket identity for the operator `F ↦ fun M => fderiv ℝ F M (M * X)` over an abstract
-  normed algebra.
-* `IsSmoothOnGL` and `smoothGL`: the `C^∞` functions on `GL n ℝ`, as a predicate and as a
-  `ℂ`-submodule.
-* `expGL` and `lieDerivFun`: the matrix exponential as an element of `GL n ℝ`, and the left
-  invariant derivative `(X • φ) y = d/dt φ (y * exp (t • X)) |_{t = 0}`.
-* `lieDeriv` and `lieDerivC`: the actions on `smoothGL n` of `𝔤𝔩 n ℝ` and of its
-  complexification `𝔤𝔩 n ℂ`, with their bracket identities `lieDeriv_bracket` and
-  `lieDerivC_bracket`.
-
-## Implementation notes
-
-Smoothness on `GL n ℝ` is phrased as the existence of a `C^∞` extension to the open set of
-invertible matrices (`IsSmoothOnGL`), rather than through a manifold structure: the normed
-ring instances on `Matrix n n ℝ` that would give `GL n ℝ` a chart are scoped, and conflict
-with the product topology that `GL n ℝ` already carries.
-
-`X ∈ 𝔤𝔩 n ℝ` acts by differentiating along the one-parameter subgroup,
-`(X • φ) y = d/dt φ (y * exp (t • X)) |_{t = 0}`; this equals `fderiv ℝ F y (y * X)` for any
-`C^∞` extension `F` of `φ` (`lieDerivFun_eq_fderiv`), through which every algebraic property
-is proved. The bracket identity is the product rule plus symmetry of the second derivative.
-
-The product rule is proved over an abstract finite-dimensional normed `ℝ`-algebra and
-instantiated at `Matrix n n ℝ`. That is forced: Mathlib's norms on `Matrix n n ℝ` are scoped
-instances while its topology is global, so instance search cannot assemble
-`SeminormedAddCommGroup (Matrix n n ℝ →L[ℝ] ℂ)` for the written-out type even though the
-instance term typechecks, and the second-derivative lemmas behind the product rule need that
-instance as an argument. Instantiating an abstract lemma supplies its instance arguments
-instead of searching for them.
-
-*References:*
-- A. Borel and H. Jacquet, *Automorphic forms and automorphic representations*, in Automorphic
-  Forms, Representations and L-functions (Corvallis), Proc. Sympos. Pure Math. 33, Part 1,
-  Amer. Math. Soc. (1979), 189–207; §4.
--/
+/-! ## 1. Differentiating a smooth function on the real group -/
 
 open scoped ContDiff
 
@@ -97,8 +79,8 @@ open scoped ContDiff
 In a group of units, left translation is the restriction of a linear map, so the left
 invariant vector field with value `X` at `1` has value `M * X` at `M`, and the first-order
 operator is `F ↦ fun M => fderiv ℝ F M (M * X)` — no manifold structure needed. This section
-proves its product rule and bracket identity over an abstract algebra `A`; see the
-implementation notes for why `A` cannot simply be `Matrix n n ℝ`.
+proves the product rule and the bracket identity in the more general setting
+of an abstract algebra `A`.
 -/
 
 namespace AutomorphicForm.LieDerivAux
@@ -251,8 +233,8 @@ lemma hasDerivAt_lieDerivFun {φ : GL n ℝ → ℂ} (hφ : IsSmoothOnGL φ) (X 
     (y : GL n ℝ) :
     HasDerivAt (fun t : ℝ => φ (y * expGL (t • X)))
       (fderiv ℝ (extendGL φ) (y : Matrix n n ℝ) ((y : Matrix n n ℝ) * X)) 0 := by
-  -- The instance arguments on `Matrix n n ℝ` are deliberately never written out here: see the
-  -- implementation notes. Every one of them arrives by unification from a Mathlib lemma.
+  -- Mathlib infers the matrix instances by unification.
+  -- Different explicit choices of norms can lead to incompatible instances.
   have hexp := (hasDerivAt_exp_smul_const X (0 : ℝ)).const_mul (y : Matrix n n ℝ)
   simp only [zero_smul, NormedSpace.exp_zero, one_mul] at hexp
   have hfun : (fun t : ℝ => φ (y * expGL (t • X)))
@@ -504,33 +486,7 @@ end
 -- AutomorphicForm/BorelJacquet/CenterAction.lean
 @[expose] public section
 
-/-!
-# The enveloping algebra of `𝔤𝔩 n ℂ`, its centre, and their action
-
-The universal enveloping algebra `U(𝔤𝔩 n ℂ)` of the complexified Lie algebra of `GL n ℝ` and
-the action of its centre on the complex-valued `C^∞` functions on `GL n ℝ` by left invariant
-differential operators. This is the action that condition (c) in the Borel-Jacquet definition
-of an automorphic form refers to; see
-`FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet` for that definition,
-and Borel and Jacquet's Corvallis article, the reference below, for its source.
-
-## Main declarations
-
-All in the namespace `Matrix.GeneralLinearGroup`:
-
-* `universalEnveloping` and `centerUniversalEnveloping`: `U(𝔤𝔩 n ℂ)` and its centre.
-* `lieDerivHom`, `envelopingAction`, `centerAction`: the action of `𝔤𝔩 n ℂ` on `smoothGL n`
-  as a homomorphism of Lie algebras, its extension to `U(𝔤𝔩 n ℂ)` by the universal property,
-  and the restriction to the centre, which also makes `smoothGL n` a module over the centre.
-* `constantsCharacter`: the character by which the centre acts on the line of constant
-  functions; its kernel is an ideal of finite codimension annihilating the constants, which
-  gives condition (c) for constant automorphic forms.
-
-*References:*
-- A. Borel and H. Jacquet, *Automorphic forms and automorphic representations*, in Automorphic
-  Forms, Representations and L-functions (Corvallis), Proc. Sympos. Pure Math. 33, Part 1,
-  Amer. Math. Soc. (1979), 189–207; §4.
--/
+/-! ## 2. The centre of the enveloping algebra and its action -/
 
 namespace Matrix.GeneralLinearGroup
 
@@ -664,39 +620,7 @@ end
 -- AutomorphicForm/BorelJacquet/Subgroups.lean
 @[expose] public section
 
-/-!
-# The subgroups in the Borel-Jacquet definition of an automorphic form
-
-The subgroups of `G(𝔸) = G(𝔸_f) × G(ℝ)`, for `G = GL n / ℚ`, that the Borel-Jacquet
-definition of an automorphic form quantifies over; see
-`FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet` for that definition,
-and Borel and Jacquet's Corvallis article, the reference below, for its source.
-
-## Main declarations
-
-All in the namespace `Matrix.GeneralLinearGroup`:
-
-* `diagonalEmbedding` and `ratDiagonal`: the diagonal copy of the rational points
-  `Γ = G(ℚ) = GL n ℚ` in `G(𝔸_f) × G(ℝ)`, the subgroup of condition (a).
-* `orthogonalSubgroup`: the orthogonal group `K = O n ℝ` inside `GL n ℝ`, the maximal compact
-  subgroup of condition (b2) — mathlib's `Matrix.orthogonalGroup n ℝ`, a submonoid of
-  `Matrix n n ℝ`, transported along the coercion to a subgroup of `GL n ℝ`.
-* `integralAdeles` and `integralAdelicSubgroup`: the integral adeles `Ẑ` and the compact open
-  subgroup `GL n Ẑ` of `G(𝔸_f)` (`isOpen_integralAdelicSubgroup`,
-  `isCompact_integralAdelicSubgroup`), which witnesses condition (b1) for constant automorphic
-  forms.
-
-## Implementation notes
-
-Compactness of `orthogonalSubgroup n` and its maximality (Cartan-Iwasawa-Malcev, which also
-makes it unique up to conjugacy) are asserted in its docstring but not formalised; of
-compactness, the boundedness half is proved (`abs_coe_le_one_of_mem_orthogonalSubgroup`).
-
-*References:*
-- A. Borel and H. Jacquet, *Automorphic forms and automorphic representations*, in Automorphic
-  Forms, Representations and L-functions (Corvallis), Proc. Sympos. Pure Math. 33, Part 1,
-  Amer. Math. Soc. (1979), 189–207; §4.
--/
+/-! ## 3. Rational, orthogonal and integral subgroups -/
 
 namespace Matrix.GeneralLinearGroup
 
@@ -748,25 +672,6 @@ lemma mem_orthogonalSubgroup {y : GL n ℝ} :
 lemma mem_orthogonalSubgroup_iff_mul_transpose {y : GL n ℝ} :
     y ∈ orthogonalSubgroup n ↔ (y : Matrix n n ℝ) * (y : Matrix n n ℝ)ᵀ = 1 :=
   mem_orthogonalSubgroup.trans (Matrix.mem_orthogonalGroup_iff n ℝ)
-
-lemma mem_orthogonalSubgroup_iff_transpose_eq_coe_inv {y : GL n ℝ} :
-    y ∈ orthogonalSubgroup n ↔ (y : Matrix n n ℝ)ᵀ = (↑y⁻¹ : Matrix n n ℝ) := by
-  rw [mem_orthogonalSubgroup_iff_mul_transpose]
-  refine ⟨fun h => ?_, fun h => ?_⟩
-  · rw [← Matrix.inv_eq_right_inv h, Matrix.GeneralLinearGroup.coe_inv]
-  · rw [h]; exact y.mul_inv
-
-/-- The entries of an orthogonal matrix are bounded by `1`: each row is a unit vector. This is
-the boundedness half of the compactness of `orthogonalSubgroup n`; see the implementation notes
-on what is and is not formalised about that. -/
-lemma abs_coe_le_one_of_mem_orthogonalSubgroup {y : GL n ℝ} (hy : y ∈ orthogonalSubgroup n)
-    (i j : n) : |(y : Matrix n n ℝ) i j| ≤ 1 := by
-  set M := (y : Matrix n n ℝ) with hM
-  have hd : ∑ k, M i k * M i k = 1 := by
-    simpa [Matrix.mul_apply, Matrix.one_apply] using congrArg (fun A => A i i)
-      (mem_orthogonalSubgroup_iff_mul_transpose.mp hy)
-  exact abs_le_one_iff_mul_self_le_one.mpr (hd ▸ Finset.single_le_sum
-    (f := fun k => M i k * M i k) (fun k _ => mul_self_nonneg _) (Finset.mem_univ j))
 
 /-! ### The compact open subgroup `GL n Ẑ`: condition (b1) -/
 
@@ -876,92 +781,7 @@ end
 -- AutomorphicForm/BorelJacquet.lean
 @[expose] public section
 
-/-!
-# Automorphic forms in the sense of Borel-Jacquet
-
-*Borel-Jacquet* means the definition of an automorphic form given by Armand Borel and Hervé
-Jacquet in their article in the Corvallis proceedings (the first reference below) — the
-standard adelic definition. It is formalised here for `G = GL n / ℚ` with maximal compact
-subgroup `K = O n ℝ`, in the shape Buzzard states it for `GL₂`.
-
-Writing `G(𝔸) = G(𝔸_f) × G(ℝ)`, where `G(𝔸_f) = GL n 𝔸ᶠ[ℤ, ℚ]` is the points of
-`GL n` in the finite adeles of `ℚ`, an automorphic form is a smooth `f : G(𝔸) → ℂ` such that
-
-* (a) `f (γ x) = f x` for all `γ ∈ G(ℚ)`, embedded diagonally;
-* (b1) `f (x u) = f x` for all `u` in some compact open subgroup of `G(𝔸_f)`;
-* (b2) the `ℂ`-span of the right translates `x ↦ f (x k)`, for `k ∈ K`, is
-  finite-dimensional;
-* (c) `f` is annihilated by an ideal of finite codimension of the centre of the universal
-  enveloping algebra of the complexified Lie algebra of `G(ℝ)`, acting by left invariant
-  differential operators;
-* (d) for each `x ∈ G(𝔸_f)`, the function `y ↦ f (x, y)` on `G(ℝ)` is slowly increasing.
-
-Smooth means continuous, locally constant in the finite variable and `C^∞` in the archimedean
-one. The further condition (e) cutting out cusp forms, that the constant term along every
-unipotent radical vanishes, is not formalised here: it needs Haar integration over
-`N(ℚ) \ N(𝔸)`.
-
-## Main declarations
-
-All in the namespace `Matrix.GeneralLinearGroup` unless qualified otherwise:
-
-* `AutomorphicForm.IsKFinite` and `AutomorphicForm.IsZFinite`: the finiteness conditions (b2)
-  and (c), for an abstract group and module respectively.
-* `gnorm` and `IsSlowlyIncreasing`: the norm `‖y‖ = max (|y|, |y⁻¹|)` on `GL n ℝ` and
-  condition (d), slow increase.
-* `IsSmoothAdelic` and `IsAutomorphicForm`: smoothness on `G(𝔸)`, and the definition itself.
-* `isAutomorphicForm_one`: the constant function `1` is an automorphic form — a sanity check
-  exercising every condition; condition (c) holds through `constantsCharacter`, the character
-  by which the centre acts on constants.
-* `automorphicForms` and `rightTranslation`: the automorphic forms as a `ℂ`-submodule of the
-  functions on `G(𝔸)`, with the right translation representation of `G(𝔸_f)` on it.
-
-The remaining ingredients of the definition are developed in the `BorelJacquet` subdirectory:
-
-* `BorelJacquet.LieDeriv`: the `C^∞` functions on `GL n ℝ` (`IsSmoothOnGL`, `smoothGL`) and
-  the action on them of `𝔤𝔩 n ℝ` and its complexification (`lieDeriv`, `lieDerivC`).
-* `BorelJacquet.CenterAction`: the enveloping algebra `universalEnveloping`, its centre
-  `centerUniversalEnveloping`, their action (`envelopingAction`, `centerAction`) — the action
-  of condition (c) — and the character `constantsCharacter`.
-* `BorelJacquet.Subgroups`: the subgroups `ratDiagonal` (condition (a)), `orthogonalSubgroup`
-  (condition (b2)) and `integralAdelicSubgroup` (the compact open subgroup witnessing condition
-  (b1)).
-
-## Relation to the literature
-
-Buzzard states (b2) through a finite-dimensional representation `σ` of `K`; for compact `K`
-that formulation is equivalent to the one used here, since the span of the translates is a
-continuous, hence semisimple, finite-dimensional representation of `K`. Conditions (b1) and
-(b2) together are the `K`-finiteness of Getz-Hahn's Definition 6.5 for `K = K_∞ K^∞` with
-`K^∞ ≤ G(𝔸_f)` compact open.
-
-Condition (d) follows Buzzard in letting the constants depend on the finite variable.
-Getz-Hahn's Definition 6.4 instead imposes one global bound `|f g| ≤ c * H g ^ r` for their
-adelic height `H`; for `GL n` that height factors as `H (x, y) = H_f x * gnorm y`, so the
-global bound implies (d). Only these implications are asserted; no equivalence with
-Getz-Hahn's full definition is claimed.
-
-## Implementation notes
-
-The action of condition (c) is constructed, not assumed; see
-`FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv` and
-`FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction` for the
-construction. The action lives on `smoothGL n`, not on all of `G(𝔸) → ℂ` — a differential
-operator has nothing to act on at a non-differentiable function — so condition (c) asks for
-one ideal annihilating every slice `y ↦ f (x, y)` at once, the finite variable being a
-spectator.
-
-*References:*
-- A. Borel and H. Jacquet, *Automorphic forms and automorphic representations*, in Automorphic
-  Forms, Representations and L-functions (Corvallis), Proc. Sympos. Pure Math. 33, Part 1,
-  Amer. Math. Soc. (1979), 189–207; §4.
-- K. Buzzard, *Automorphic forms for GL2 over Q*, §1.
-  https://www.ma.imperial.ac.uk/~buzzard/maths/research/notes/automorphic_forms_for_gl2_over_Q.pdf
-- J. R. Getz and H. Hahn, *An Introduction to Automorphic Representations*, GTM 300, Springer
-  (2024), §6.2 and §6.3; in the numbering of that text, Definitions 6.1 (moderate growth),
-  6.2 (`Z(𝔤)`-finiteness), 6.4 (adelic moderate growth) and 6.5 (adelic automorphic form).
-  https://sites.duke.edu/jgetz/files/2022/04/Graduate_Text.pdf
--/
+/-! ## 4. Automorphic forms in the sense of Borel–Jacquet -/
 
 namespace AutomorphicForm
 
@@ -989,10 +809,6 @@ lemma isKFinite_of_rightInvariant (h : ∀ (x : G) (u : K), f (x * (u : G)) = f 
     IsKFinite K k f :=
   FiniteDimensional.span_of_finite k <| (Set.finite_singleton f).subset <|
     Set.range_subset_iff.mpr fun u => funext fun x => h x u
-
-/-- If `K` is finite then every function is `K`-finite. -/
-lemma isKFinite_of_finite [Finite K] : IsKFinite K k f :=
-  FiniteDimensional.span_of_finite k (Set.finite_range _)
 
 /-- `K`-finiteness is closed under addition: the translate span of `f + g` sits inside the sum
 of the translate spans. -/
@@ -1027,8 +843,6 @@ def IsZFinite (m : M) : Prop :=
   ∃ I : Ideal Z, FiniteDimensional k (Z ⧸ I) ∧ ∀ z ∈ I, z • m = 0
 
 variable {k Z}
-
-lemma isZFinite_zero : IsZFinite k Z (0 : M) := ⟨⊤, inferInstance, fun z _ => smul_zero z⟩
 
 /-- `Z`-finiteness is closed under addition: the intersection of the two annihilating ideals
 works, since `Z ⧸ (I ⊓ J)` embeds in `(Z ⧸ I) × (Z ⧸ J)`. -/
@@ -1240,7 +1054,7 @@ structure IsAutomorphicForm (f : GL n 𝔸ᶠ[ℤ, ℚ] × GL n ℝ → ℂ) : P
   finite-adelic slice at once. -/
   zFinite : IsZFinite ℂ ↥(centerUniversalEnveloping n)
     (fun x : GL n 𝔸ᶠ[ℤ, ℚ] => (⟨fun y => f (x, y), smooth.smoothOnGL x⟩ : smoothGL n))
-  /-- (d) `y ↦ f (x, y)` is slowly increasing for each `x ∈ G(𝔸_f)`. -/
+  /-- (d) The polynomial growth bound for `y ↦ f (x, y)` may depend on `x ∈ G(𝔸_f)`. -/
   slowlyIncreasing : ∀ x : GL n 𝔸ᶠ[ℤ, ℚ], IsSlowlyIncreasing fun y => f (x, y)
 
 /-! ### The submodule of automorphic forms and the right translation action -/
@@ -1373,47 +1187,7 @@ end
 -- Hecke/HeckePair.lean
 @[expose] public section
 
-/-!
-# Hecke pairs and their operators
-
-A *Hecke pair* is a group `G` together with a subgroup `K` commensurable with all of its
-conjugates. This is exactly the condition under which the double cosets `K \ G / K` act on
-the `K`-invariants of any representation of `G`: for a Hecke pair each double coset `K g K`
-is a *finite* union of left cosets `x K`, so the operator summing a representation over those
-cosets is well defined. No topology and no Haar measure are involved: the operators are
-defined by counting cosets, following Shimura, rather than by integrating against a Haar
-measure on a locally profinite group.
-
-The motivating example is `G = GL n F` for `F` a nonarchimedean local field and
-`K = GL n 𝒪` its maximal compact; there the resulting operators generate the spherical Hecke
-algebra whose Satake parameters describe unramified representations.
-
-## Main declarations
-
-* `Subgroup.IsHeckePair`: every conjugate of `K` is commensurable with `K`; equivalently the
-  commensurator of `K` is all of `G`.
-* `Subgroup.IsHeckePair.finite_image_mk`: a right coset `K g` meets only finitely many left
-  cosets, so `K g K` is a finite union of left cosets.
-* `Representation.heckeOperator`: the operator of the double coset `K g K` on the
-  `K`-invariants of a representation, sending `v` to the sum of `ρ x v` over the left cosets
-  `x K` contained in `K g K`.
-
-## Relation to the FLT project
-
-The FLT project has abstract Hecke operators in
-`FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean`: for `U V : Subgroup G`
-acting on the `U`-invariants of a module, `AbstractHeckeOperator.heckeOperator` is the
-operator attached to a double coset, taking the finiteness
-`(QuotientGroup.mk '' (U * {g}) : Set (G ⧸ V)).Finite`
-as a *hypothesis* on each operator. This file supplies that hypothesis rather than assuming
-it: `finite_image_mk` is stated in exactly the above form and derived from commensurability,
-so for a Hecke pair every Hecke operator exists unconditionally.
-
-*References:*
- - G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Chapter 3
- - [The FLT project](https://github.com/ImperialCollegeLondon/FLT),
-   `FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean`
--/
+/-! ## 5. Hecke pairs and double-coset operators -/
 
 open scoped Pointwise
 
@@ -1448,12 +1222,6 @@ theorem isHeckePair_of_relIndex {K : Subgroup G}
   rw [key, ← map_inv]
   exact hrel g⁻¹
 
-/-- A normal subgroup is a Hecke subgroup: it is its own conjugates. -/
-theorem isHeckePair_of_normal (K : Subgroup G) [K.Normal] : IsHeckePair K :=
-  isHeckePair_of_commensurable fun g => by
-    rw [(‹K.Normal›).conjAct (ConjAct.toConjAct g)]
-
-
 namespace IsHeckePair
 
 variable {K : Subgroup G}
@@ -1483,12 +1251,8 @@ theorem image_mk_eq_orbit (g : G) :
   · rintro ⟨⟨k, hk⟩, rfl⟩
     exact ⟨k, hk, rfl⟩
 
-/-- **The finiteness underlying the Hecke algebra.** For a Hecke pair, the right coset `K g`
-meets only finitely many left cosets of `K`; equivalently `K g K` is a finite union of left
-cosets.
-
-This is stated in the form in which the FLT project's `AbstractHeckeOperator.heckeOperator`
-takes it as a hypothesis, so that for a Hecke pair that hypothesis is always available. -/
+/-- For a Hecke pair, the right coset `K g` meets only finitely many left
+cosets of `K`. Equivalently, `K g K` is a finite union of left cosets. -/
 theorem finite_image_mk (hK : IsHeckePair K) (g : G) :
     ((QuotientGroup.mk : G → G ⧸ K) '' ((K : Set G) * {g})).Finite := by
   have himg := image_mk_eq_orbit (K := K) g
@@ -1510,8 +1274,7 @@ end Subgroup
 
 For a Hecke pair `(G, K)` and a representation `ρ` of `G`, the Hecke operator attached to
 `g : G` sends a `K`-invariant vector `v` to the sum of `ρ x v` over the finitely many left
-cosets `x K` contained in the double coset `K g K`. Unlike the corresponding construction in
-the FLT project, no finiteness hypothesis is carried: it is supplied by
+cosets `x K` contained in the double coset `K g K`. Finiteness follows from
 `Subgroup.IsHeckePair.finite_image_mk`. -/
 
 namespace Representation
@@ -1619,34 +1382,7 @@ end
 -- Hecke/GeneralLinearGroup.lean
 @[expose] public section
 
-/-!
-# `GL n` of an integral domain is a Hecke subgroup of `GL n` of its fraction field
-
-The bridge between the abstract theory of Hecke pairs and the group whose Hecke algebra carries
-the Satake parameters. The two instances in mind, both proved at the end of this file, are
-`GL n ℤ ≤ GL n ℚ`, the classical Hecke pair of modular forms, and `GL n ℤ_[p] ≤ GL n ℚ_[p]`,
-in which the spherical Hecke algebra at `p` and its Satake parameters live.
-
-The proof is by congruence subgroups. Given `g` in `GL n F`, clearing denominators in the
-entries of `g` and of `g⁻¹` produces `a ≠ 0` in `R` with `a • g` and `a • g⁻¹` integral, and
-then conjugation by `g` carries the principal congruence subgroup of level `a ^ 2` into
-`GL n R`. That congruence subgroup has finite index as soon as the residue ring `R ⧸ (a ^ 2)`
-is finite, which is the one arithmetic hypothesis needed; it fails, and so does the conclusion,
-for a ring like `k[[t]]` with `k` infinite. For `ℤ` the residue rings are finite outright; for
-`ℤ_[p]`, a discrete valuation ring, every nonzero `a` is associated to a power of `p`, and
-`ℤ_[p] ⧸ (p ^ n) ≃ ZMod (p ^ n)` is finite.
-
-## Main declarations
-
-* `Matrix.GeneralLinearGroup.congruenceSubgroup`: the principal congruence subgroup of level
-  an ideal.
-* `Matrix.GeneralLinearGroup.finiteIndex_congruenceSubgroup`: it has finite index when the
-  residue ring is finite.
-* `Matrix.GeneralLinearGroup.isHeckePair_integralSubgroup`: `GL n R` is a Hecke subgroup of
-  `GL n F` when every nonzero residue ring of `R` is finite.
-* `Matrix.GeneralLinearGroup.isHeckePair_integralSubgroup_int` and
-  `Matrix.GeneralLinearGroup.isHeckePair_integralSubgroup_padic`: the two instances.
--/
+/-! ## 6. The integral subgroup as a Hecke subgroup -/
 
 open scoped Pointwise
 
@@ -1683,17 +1419,6 @@ instance finiteIndex_congruenceSubgroup (I : Ideal R) [Finite (R ⧸ I)] :
       (Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I)))
   exact ⟨Subgroup.index_ne_zero_of_finite⟩
 
-/-! ### A concrete instance
-
-The classical principal congruence subgroup `Γ(N) ≤ GL n ℤ` has finite index. This is the
-`R = ℤ` case, and checks that the `Finite (R ⧸ I)` hypothesis is one that real examples meet. -/
-
-example (N : ℕ) [NeZero N] :
-    (congruenceSubgroup (n := Fin 2) (Ideal.span {(N : ℤ)})).FiniteIndex := by
-  have : Finite (ℤ ⧸ Ideal.span {(N : ℤ)}) :=
-    Finite.of_equiv _ (Int.quotientSpanNatEquivZMod N).symm.toEquiv
-  infer_instance
-
 section Integral
 
 variable {S : Type*} [CommRing S]
@@ -1714,11 +1439,6 @@ def integralSubgroup : Subgroup (GL n F) :=
   (Matrix.GeneralLinearGroup.map (algebraMap R F)).range
 
 variable {n R F}
-
-theorem mem_integralSubgroup_iff {g : GL n F} :
-    g ∈ integralSubgroup n R F ↔
-      ∃ u : GL n R, Matrix.GeneralLinearGroup.map (algebraMap R F) u = g :=
-  Iff.rfl
 
 /-- A matrix over `F` all of whose entries come from `R`. -/
 def HasIntegralEntries (M : Matrix n n F) : Prop :=
@@ -1887,25 +1607,13 @@ theorem isHeckePair_integralSubgroup
   intro hzero
   exact hne (Nat.eq_zero_of_zero_dvd (hzero ▸ hdvd))
 
-/-- The classical Hecke pair: `GL n ℤ` inside `GL n ℚ`. -/
-theorem isHeckePair_integralSubgroup_int :
-    Subgroup.IsHeckePair (integralSubgroup n ℤ ℚ) :=
-  isHeckePair_integralSubgroup fun a ha => by
-    have : NeZero a := ⟨ha⟩
-    infer_instance
-
 end HeckePair
 
 end Integral
 
 end Matrix.GeneralLinearGroup
 
-/-! ### The `p`-adic Hecke pair
-
-`GL n ℤ_[p]` is a Hecke subgroup of `GL n ℚ_[p]`. This is the instance of
-`Matrix.GeneralLinearGroup.isHeckePair_integralSubgroup` in which the spherical Hecke algebra
-and its Satake parameters live, so it is what makes those definitions concrete rather than
-hypothetical. The one thing to check is that the residue rings of `ℤ_[p]` are finite. -/
+/-! ### The p-adic Hecke pair -/
 
 namespace PadicInt
 
@@ -1942,117 +1650,23 @@ end
 -- Hecke/Satake.lean
 @[expose] public section
 
-/-!
-# Spherical Hecke operators and Satake parameters
-
-The spherical Hecke operators of `GL n` are the operators `T (p, i)` attached to the double
-cosets of the diagonal matrices `diag (ϖ, …, ϖ, 1, …, 1)` with `i` entries `ϖ`; since
-`GL n R` is a Hecke subgroup of `GL n F` by
-`Matrix.GeneralLinearGroup.isHeckePair_integralSubgroup`, they exist with no extra
-hypotheses. The Satake parameters of a simultaneous eigenvector, with eigensystem `a`
-normalised so that `a 0 = 1`, are the multiset of roots of its Hecke polynomial
-
-`∑ i, (-1) ^ i * p ^ (i.choose 2) * a i * X ^ (n - i)`.
-
-The first half of this file is the eigenvalue combinatorics — the Hecke polynomial, its
-roots, and the functorial transfers on them — and needs no Hecke theory at all; the second
-half constructs the operators and their eigenvectors, whose eigensystems instantiate it.
-
-Defining the parameters this way — as the roots of the Hecke polynomial — rather than through
-the Satake isomorphism `ℋ (GL n F, GL n 𝒪) ≃ ℂ[X₁^±, …, Xₙ^±] ^ (Sₙ)` is deliberate. The
-isomorphism is a theorem about a general reductive group, and stating it needs the dual group
-and root datum, none of which Mathlib has; the roots of the Hecke polynomial are elementary and
-are exactly what the local factor
-
-`L (s, π, p) ⁻¹ = ∏ j, (1 - α j * p ^ (-s))`
-
-of an automorphic `L`-function is built from, which is all that is needed to state the global
-Langlands correspondence. The Satake isomorphism is then the statement that this parametrisation
-is a bijection onto unramified representations, which is a theorem for later rather than part of
-the definition.
-
-## Main declarations
-
-* `Satake.heckePolynomial`: the Hecke polynomial of an eigensystem.
-* `Satake.satakeParameters`: its roots, with multiplicity, nonzero by
-  `zero_notMem_satakeParameters` and so a semisimple conjugacy class in `GL n ℂ`.
-* `Satake.tensorTransfer`, `Satake.symPowTransfer`, `Satake.extPowTransfer`: the effect on
-  Satake parameters of the tensor product, the symmetric power and the exterior power, three
-  instances of the transfer in the fifth question of Langlands.
-* `Matrix.GeneralLinearGroup.T`: the spherical Hecke operator `T (ϖ, i)` on the
-  `GL n R`-invariants of a representation of `GL n F`.
-* `Matrix.GeneralLinearGroup.IsSphericalEigenvector`: a simultaneous eigenvector of the
-  `T (ϖ, i)`, whose eigensystem is normalised (`eigenvalue_zero`) and so has exactly `n`
-  Satake parameters (`card_satakeParameters`).
-
-## Functoriality
-
-Question 5 of Langlands asks, for quasi-split `G` and `G'` over a global field and a complex
-analytic homomorphism of `L`-groups over the Galois group, whether an automorphic `π'` on `G'`
-transfers to an automorphic `π` on `G` whose local components correspond under the induced local
-homomorphisms. For general linear groups the transfer is visible entirely on Satake parameters:
-the dual group of `GL n` is `GL n ℂ`, in which a semisimple conjugacy class is exactly an
-unordered tuple of nonzero complex numbers, so an `L`-homomorphism acts as a map of multisets
-and no `L`-group need be constructed. `tensorTransfer`, `symPowTransfer` and `extPowTransfer` are three standard
-instances.
-
-Langlands notes there that the case `G' = {1}`, `G = GL(1)` of the fourth and fifth questions is
-the Artin reciprocity law, so reciprocity is a special case of Question 5 rather than a separate
-conjecture.
-
-*References:*
- - R. P. Langlands, *Problems in the theory of automorphic forms*, in Lectures in Modern
-   Analysis and Applications III, Lecture Notes in Math. 170, Springer (1970), 18-61;
-   Question 5 is global functoriality.
-   https://publications.ias.edu/sites/default/files/problems-in-the-theory-of-automorphic-forms.pdf
- - I. Satake, *Theory of spherical functions on reductive algebraic groups over p-adic fields*,
-   Publ. Math. IHÉS 18 (1963), 5-69
- - [J. R. Getz and H. Hahn, *An Introduction to Automorphic Representations*, GTM 300
-   (2024)](https://sites.duke.edu/jgetz/files/2022/04/Graduate_Text.pdf), §7
--/
+/-! ## 7. Arithmetic Hecke roots and symmetric powers -/
 
 open Polynomial
 
 open scoped Pointwise
 
-/-! ### The Hecke polynomial, its roots, and their transfers
-
-Nothing in this half of the file involves a group: an eigensystem is any tuple
-`a : Fin (n + 1) → ℂ`, and everything is multiset combinatorics over `ℂ`. -/
+/-! ### The Hecke polynomial and its roots -/
 
 namespace Satake
 
 variable {n : ℕ}
 
-/-- The **Hecke polynomial** of an eigensystem `a` at `p`: the degree `n` polynomial whose
-coefficients are the Hecke eigenvalues, normalised by the powers of `p` that make its roots the
-Satake parameters. -/
+/-- The arithmetic Hecke polynomial. For an eigensystem, `a 0 = 1` and its
+roots have product `p^(n.choose 2) * a (Fin.last n)`. -/
+
 noncomputable def heckePolynomial (p : ℕ) (a : Fin (n + 1) → ℂ) : ℂ[X] :=
   ∑ i : Fin (n + 1), C ((-1) ^ (i : ℕ) * (p : ℂ) ^ (i : ℕ).choose 2 * a i) * X ^ (n - (i : ℕ))
-
-/-- The Hecke polynomial of an eigensystem over an arbitrary commutative ring, with `q` the
-residue cardinality.
-
-Every power of `q` appearing here is a nonnegative integer power, so this is the *arithmetic*
-normalisation of Clozel and Gross rather than the one induced by the Satake isomorphism itself,
-which is twisted by half the sum of the positive roots and so involves a square root of `q`.
-Being integral, it transports along an arbitrary ring homomorphism
-(`heckePolynomialOver_map`), which is what comparing Hecke eigenvalues with Frobenius
-characteristic polynomials over a `p`-adic field requires. -/
-noncomputable def heckePolynomialOver {R : Type*} [CommRing R] (q : ℕ) (a : Fin (n + 1) → R) :
-    R[X] :=
-  ∑ i : Fin (n + 1), C ((-1) ^ (i : ℕ) * (q : R) ^ (i : ℕ).choose 2 * a i) * X ^ (n - (i : ℕ))
-
-/-- Over `ℂ` the two agree, so the exponents of `heckePolynomial` are exactly the arithmetic
-ones. -/
-theorem heckePolynomial_eq_heckePolynomialOver (p : ℕ) (a : Fin (n + 1) → ℂ) :
-    heckePolynomial p a = heckePolynomialOver p a := rfl
-
-/-- The arithmetically normalised Hecke polynomial transports along a ring homomorphism. -/
-theorem heckePolynomialOver_map {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (q : ℕ)
-    (a : Fin (n + 1) → R) :
-    (heckePolynomialOver q a).map φ = heckePolynomialOver q (fun i => φ (a i)) := by
-  simp [heckePolynomialOver, Polynomial.map_sum]
 
 theorem natDegree_heckePolynomial_le (p : ℕ) (a : Fin (n + 1) → ℂ) :
     (heckePolynomial p a).natDegree ≤ n :=
@@ -2085,8 +1699,8 @@ theorem natDegree_heckePolynomial {p : ℕ} {a : Fin (n + 1) → ℂ} (ha : a 0 
     (le_natDegree_of_ne_zero (by
       rw [coeff_heckePolynomial_natDegree, ha]; exact one_ne_zero))
 
-/-- The **Satake parameters** of an eigensystem: the roots of its Hecke polynomial, with
-multiplicity. -/
+/-- Arithmetic roots with multiplicity. Section 11 normalizes them before transfer. -/
+
 noncomputable def satakeParameters (p : ℕ) (a : Fin (n + 1) → ℂ) : Multiset ℂ :=
   (heckePolynomial p a).roots
 
@@ -2125,85 +1739,11 @@ theorem zero_notMem_satakeParameters {p : ℕ} {a : Fin (n + 1) → ℂ} (ha : a
     · exact absurd h' (pow_ne_zero _ hp)
   · exact hlast h
 
-/-! ### Transfer of Satake parameters
+/-! ### The symmetric power of a semisimple conjugacy class -/
 
-For `GL n` the dual group is `GL n ℂ`, and a semisimple conjugacy class in `GL n ℂ` is exactly
-an unordered `n`-tuple of nonzero complex numbers, which is exactly a multiset of Satake
-parameters. So an `L`-homomorphism between general linear groups acts on Satake parameters as
-an explicit operation on multisets, and the fifth question of Langlands can be stated for these
-groups without constructing `L`-groups at all. -/
+/-- Degree-`k` monomials in the eigenvalues. Each unordered tuple of indices
+contributes once, even when distinct tuples give equal products. -/
 
-/-- Transfer of Satake parameters along the tensor product `GL n ℂ × GL m ℂ → GL (n * m) ℂ`:
-the Rankin-Selberg case. -/
-def tensorTransfer (α β : Multiset ℂ) : Multiset ℂ := α.bind fun x => β.map (x * ·)
-
-@[simp]
-theorem card_tensorTransfer (α β : Multiset ℂ) :
-    Multiset.card (tensorTransfer α β) = Multiset.card α * Multiset.card β := by
-  simp [tensorTransfer, Multiset.card_bind]
-
-theorem zero_notMem_tensorTransfer {α β : Multiset ℂ} (hα : (0 : ℂ) ∉ α) (hβ : (0 : ℂ) ∉ β) :
-    (0 : ℂ) ∉ tensorTransfer α β := by
-  intro hmem
-  rw [tensorTransfer, Multiset.mem_bind] at hmem
-  obtain ⟨x, hx, hmem'⟩ := hmem
-  rw [Multiset.mem_map] at hmem'
-  obtain ⟨y, hy, hxy⟩ := hmem'
-  rcases mul_eq_zero.mp hxy with h | h
-  · exact hα (h ▸ hx)
-  · exact hβ (h ▸ hy)
-
-/-- Transfer of Satake parameters along the `k`-th symmetric power `GL 2 ℂ → GL (k + 1) ℂ`. -/
-def symPowTransfer (k : ℕ) (α β : ℂ) : Multiset ℂ :=
-  (Multiset.range (k + 1)).map fun i => α ^ i * β ^ (k - i)
-
-@[simp]
-theorem card_symPowTransfer (k : ℕ) (α β : ℂ) :
-    Multiset.card (symPowTransfer k α β) = k + 1 := by
-  simp [symPowTransfer]
-
-theorem zero_notMem_symPowTransfer {k : ℕ} {α β : ℂ} (hα : α ≠ 0) (hβ : β ≠ 0) :
-    (0 : ℂ) ∉ symPowTransfer k α β := by
-  intro hmem
-  rw [symPowTransfer, Multiset.mem_map] at hmem
-  obtain ⟨i, -, hi⟩ := hmem
-  rcases mul_eq_zero.mp hi with h | h
-  · exact absurd h (pow_ne_zero _ hα)
-  · exact absurd h (pow_ne_zero _ hβ)
-
-/-- Reflecting `{0, …, n}` about its midpoint permutes it. -/
-theorem _root_.Multiset.range_map_sub (n : ℕ) :
-    (Multiset.range (n + 1)).map (fun i => n - i) = Multiset.range (n + 1) := by
-  have h : (List.range (n + 1)).map (fun i => n - i) = (List.range (n + 1)).reverse := by
-    rw [List.range_eq_range', List.reverse_range', ← List.range_eq_range']
-    congr 1
-    funext i
-    omega
-  calc (Multiset.range (n + 1)).map (fun i => n - i)
-      = ↑((List.range (n + 1)).map fun i => n - i) := by rw [Multiset.range, Multiset.map_coe]
-    _ = ↑((List.range (n + 1)).reverse) := by rw [h]
-    _ = Multiset.range (n + 1) := Multiset.coe_reverse _
-
-/-- The symmetric power transfer does not depend on the ordering of the two parameters:
-reindexing `i ↦ k - i` swaps the roles of `α` and `β`. So it is well defined on the
-*unordered* pair of Satake parameters of an eigenform on `GL 2`, as a transfer of semisimple
-conjugacy classes should be. -/
-theorem symPowTransfer_comm (k : ℕ) (α β : ℂ) :
-    symPowTransfer k α β = symPowTransfer k β α := by
-  rw [symPowTransfer, symPowTransfer]
-  conv_rhs => rw [← Multiset.range_map_sub k, Multiset.map_map]
-  refine Multiset.map_congr rfl fun i hi => ?_
-  rw [Multiset.mem_range] at hi
-  have hki : k - (k - i) = i := by omega
-  simp only [Function.comp_apply, hki]
-  ring
-
-/-- Transfer of Satake parameters along the `k`-th symmetric power
-`GL m ℂ → GL ((m + k - 1).choose k) ℂ`, the parameters given as an indexed family
-`α : Fin m → ℂ`: the monomials of degree `k` in the parameters, one for each unordered
-`k`-tuple of indices. By `symPowTransferFamily_comp_perm` the result depends only on the
-multiset of parameters, so this is well defined on semisimple conjugacy classes; for `m = 2`
-it is the transfer of `symPowTransfer`. -/
 noncomputable def symPowTransferFamily {m : ℕ} (k : ℕ) (α : Fin m → ℂ) : Multiset ℂ :=
   (Finset.univ : Finset (Sym (Fin m) k)).val.map fun s : Sym (Fin m) k =>
     ((s : Multiset (Fin m)).map α).prod
@@ -2215,17 +1755,6 @@ theorem card_symPowTransferFamily {m : ℕ} (k : ℕ) (α : Fin m → ℂ) :
     Multiset.card (symPowTransferFamily k α) = (m + k - 1).choose k := by
   rw [symPowTransferFamily, Multiset.card_map, ← Finset.card_def, Finset.card_univ,
     Sym.card_sym_eq_choose, Fintype.card_fin]
-
-theorem zero_notMem_symPowTransferFamily {m k : ℕ} {α : Fin m → ℂ} (hα : ∀ j, α j ≠ 0) :
-    (0 : ℂ) ∉ symPowTransferFamily k α := by
-  intro hmem
-  rw [symPowTransferFamily, Multiset.mem_map] at hmem
-  obtain ⟨s, -, hs⟩ := hmem
-  refine Multiset.prod_ne_zero ?_ hs
-  intro h0
-  rw [Multiset.mem_map] at h0
-  obtain ⟨j, -, hj⟩ := h0
-  exact hα j hj
 
 /-- The symmetric power transfer depends only on the *multiset* of parameters: reindexing
 the family by a permutation leaves it unchanged, since it just permutes the monomials. -/
@@ -2243,38 +1772,13 @@ theorem symPowTransferFamily_comp_perm {m k : ℕ} (α : Fin m → ℂ) (σ : Eq
     = (((Sym.map σ s : Sym (Fin m) k) : Multiset (Fin m)).map α).prod
   rw [Sym.coe_map, Multiset.map_map]
 
-/-- Transfer of Satake parameters along the `k`-th exterior power
-`GL n ℂ → GL (n.choose k) ℂ`: the products of the parameters over the `k`-element
-sub-multisets. -/
-def extPowTransfer (k : ℕ) (α : Multiset ℂ) : Multiset ℂ :=
-  (α.powersetCard k).map Multiset.prod
-
-@[simp]
-theorem card_extPowTransfer (k : ℕ) (α : Multiset ℂ) :
-    Multiset.card (extPowTransfer k α) = (Multiset.card α).choose k := by
-  simp [extPowTransfer]
-
-theorem zero_notMem_extPowTransfer {k : ℕ} {α : Multiset ℂ} (hα : (0 : ℂ) ∉ α) :
-    (0 : ℂ) ∉ extPowTransfer k α := by
-  intro hmem
-  rw [extPowTransfer, Multiset.mem_map] at hmem
-  obtain ⟨s, hs, hprod⟩ := hmem
-  have hsub : s ≤ α := (Multiset.mem_powersetCard.mp hs).1
-  exact Multiset.prod_ne_zero (fun h => hα (Multiset.mem_of_le hsub h)) hprod
-
-/-- The top exterior power is the determinant: `Λ ^ n` of an `n`-tuple of parameters is the
-single product of them all. -/
-theorem extPowTransfer_card (α : Multiset ℂ) :
-    extPowTransfer (Multiset.card α) α = {α.prod} := by
-  rw [extPowTransfer, Multiset.powersetCard_self, Multiset.map_singleton]
-
 end Satake
 
 /-! ### The spherical Hecke operators `T i`
 
 The Hecke operators of `GL n` attached to the double cosets of the diagonal matrices
-`diag (ϖ, …, ϖ, 1, …, 1)`. Their eigenvalues on a spherical vector are the coefficients of
-the Hecke polynomial above, whose roots are the Satake parameters. -/
+`diag (ϖ, …, ϖ, 1, …, 1)`. For eigenvalues `a i`, the coefficient of `X^(n-i)`
+in the arithmetic Hecke polynomial is `(-1)^i p^(i.choose 2) aᵢ`. -/
 
 namespace Matrix.GeneralLinearGroup
 
@@ -2321,9 +1825,7 @@ end Operators
 
 section Eigenvectors
 
-/-! ### Spherical eigenvectors and their Satake parameters
-
-Indexing the operators needs an order on the coordinates, so this section fixes `n = Fin m`. -/
+/-! ### Spherical eigenvectors in rank `m` -/
 
 variable {m : ℕ} {R F : Type*} [CommRing R] [IsDomain R] [Field F] [Algebra R F]
   [IsFractionRing R F] {V : Type*} [AddCommGroup V] [Module ℂ V]
@@ -2375,22 +1877,6 @@ theorem IsSphericalEigenvector.eigenvalue_zero
   · linear_combination (norm := ring_nf) -(sub_eq_zero.mp h1)
   · exact absurd h1 h.ne_zero
 
-/-- The **Satake parameters** of a spherical Hecke eigenvector: the roots of the Hecke
-polynomial built from its eigenvalues. There are exactly `m` of them, with multiplicity, by
-`Satake.card_satakeParameters` together with `IsSphericalEigenvector.eigenvalue_zero`. -/
-noncomputable def IsSphericalEigenvector.satakeParameters (p : ℕ)
-    {hfin : ∀ a : R, a ≠ 0 → Finite (R ⧸ Ideal.span {a})} {ϖ : Fˣ}
-    {v : ρ.subgroupInvariants (integralSubgroup (Fin m) R F)} {a : Fin (m + 1) → ℂ}
-    (_h : IsSphericalEigenvector ρ hfin ϖ v a) : Multiset ℂ :=
-  Satake.satakeParameters p a
-
-theorem IsSphericalEigenvector.card_satakeParameters (p : ℕ)
-    {hfin : ∀ a : R, a ≠ 0 → Finite (R ⧸ Ideal.span {a})} {ϖ : Fˣ}
-    {v : ρ.subgroupInvariants (integralSubgroup (Fin m) R F)} {a : Fin (m + 1) → ℂ}
-    (h : IsSphericalEigenvector ρ hfin ϖ v a) :
-    Multiset.card (h.satakeParameters p) = m :=
-  Satake.card_satakeParameters h.eigenvalue_zero
-
 end Eigenvectors
 
 end Matrix.GeneralLinearGroup
@@ -2400,37 +1886,7 @@ end
 -- Hecke/AdelicAction.lean
 @[expose] public section
 
-/-!
-# The spherical Hecke operators at `p` acting on automorphic forms
-
-The local-to-global layer: the embedding `GL n K_v →* GL n 𝔸ᶠ` placing a local matrix at the
-place `v` and the identity matrix at every other place, its specialisation
-`GL n ℚ_[p] →* GL n 𝔸ᶠ[ℤ, ℚ]`, and the action of the spherical Hecke algebra at `p` on
-automorphic forms obtained by pulling back right translation along it. Since `GL n ℤ_[p]` is
-a Hecke pair (`Matrix.GeneralLinearGroup.isHeckePair_integralSubgroup_padic`), the spherical
-Hecke operators of `FormalConjecturesForMathlib.NumberTheory.Hecke.Satake` then act on the
-`GL n ℤ_[p]`-invariant automorphic forms directly, and no Hecke pair inside `GL n 𝔸ᶠ` is
-needed.
-
-The embedding is not induced by a ring homomorphism `K_v → 𝔸ᶠ`: placing an element at one
-place and zero elsewhere does not preserve `1`. It is multiplicative on matrices because the
-off-`v` components are all the identity matrix, whose products are again the identity.
-
-## Main declarations
-
-* `IsDedekindDomain.FiniteAdeleRing.localGL`: the group homomorphism
-  `GL n K_v →* GL n 𝔸ᶠ[R, K]` at a place `v` of a Dedekind domain, built from the matrix
-  `IsDedekindDomain.FiniteAdeleRing.localMatrix`.
-* `Matrix.GeneralLinearGroup.padicToFiniteAdeles`: its specialisation
-  `GL n ℚ_[p] →* GL n 𝔸ᶠ[ℤ, ℚ]`, through Mathlib's identification of `ℚ_[p]` with the
-  completion of `ℚ` at the height-one prime `(p)` of `ℤ` (`Padic.adicCompletionEquiv`).
-* `Matrix.GeneralLinearGroup.localRepresentation` and
-  `Matrix.GeneralLinearGroup.IsUnramifiedAt`: right translation on the automorphic forms
-  restricted to `GL n ℚ_[p]`, and invariance under (the image of) `GL n ℤ_[p]`.
-* `Matrix.GeneralLinearGroup.adelicHeckeT p i`: the spherical Hecke operator `T_{p,i}`, at
-  the double coset of `diag (p, …, p, 1, …, 1)` with `i` entries `p`, acting on the
-  unramified-at-`p` automorphic forms.
--/
+/-! ## 8. The action at a prime on adelic forms -/
 
 /-! ### The local embedding `GL n K_v →* GL n 𝔸ᶠ` at one place -/
 
@@ -2644,29 +2100,7 @@ end
 -- AutomorphicForm/Eigenform.lean
 @[expose] public section
 
-/-!
-# Automorphic eigenforms
-
-An **automorphic eigenform** for `GL m / ℚ`: an automorphic form in the sense of
-Borel-Jacquet which, for all but finitely many primes `p`, is unramified at `p` and a
-simultaneous eigenvector of the spherical Hecke operators `T_{p,i}` for all `i`.
-
-This is a deliberately ad hoc definition, made at the level of a single form rather than of
-an automorphic representation: no multiplicity one, no decomposition into local components,
-and no admissibility enter. What it retains is exactly the data needed to state Langlands
-functoriality for general linear groups on Satake parameters: at each unramified prime the
-eigensystem `a : Fin (m + 1) → ℂ`, unique for a given form (`HasHeckeEigensystemAt.unique`),
-whose Hecke polynomial has the `m` Satake parameters as roots.
-
-## Main declarations
-
-* `HasHeckeEigensystemAt`: the form is unramified at `p` and an eigenvector of every
-  `T_{p,i}`, with eigenvalue system `a`.
-* `IsAutomorphicEigenform`: the form has a Hecke eigensystem at all but finitely many `p`.
-* `HasHeckeEigensystemAt.unique`: the eigensystem at `p` is unique.
-* `HasHeckeEigensystemAt.card_satakeParameters`: at an unramified prime an eigenform has
-  exactly `m` Satake parameters, counted with multiplicity.
--/
+/-! ## 9. Automorphic Hecke eigenforms -/
 
 namespace Matrix.GeneralLinearGroup
 
@@ -2684,10 +2118,9 @@ def HasHeckeEigensystemAt (p : Nat.Primes) (f : automorphicForms (Fin m))
     IsSphericalEigenvector (localRepresentation p)
       (fun _ ha => PadicInt.finite_quotient_span_singleton ha) (padicUnit p) ⟨f, hf⟩ a
 
-/-- **Automorphic eigenform** (ad hoc): an automorphic form which, for all but finitely many
-primes `p`, is unramified at `p` and a simultaneous eigenvector of the spherical Hecke
-operators `T_{p,i}` for all `i`. The form is automatically nonzero, an eigenvector being
-nonzero by definition. -/
+/-- Outside a finite set of primes, `f` has a simultaneous spherical Hecke
+eigensystem. Each such system requires the vector to be nonzero. -/
+
 def IsAutomorphicEigenform (f : automorphicForms (Fin m)) : Prop :=
   ∃ S : Finset Nat.Primes, ∀ p ∉ S, ∃ a : Fin (m + 1) → ℂ, HasHeckeEigensystemAt p f a
 
@@ -2728,8 +2161,8 @@ theorem eigenvalue_zero (h : HasHeckeEigensystemAt p f a) : a 0 = 1 := by
   obtain ⟨hf, he⟩ := h
   exact he.eigenvalue_zero
 
-/-- At an unramified prime an eigenform has exactly `m` Satake parameters, counted with
-multiplicity: the roots of the Hecke polynomial of its eigensystem. -/
+/-- At a prime where the form has a Hecke eigensystem, its arithmetic Hecke
+polynomial has exactly `m` roots counted with multiplicity. -/
 theorem card_satakeParameters (h : HasHeckeEigensystemAt p f a) :
     Multiset.card (Satake.satakeParameters p a) = m :=
   Satake.card_satakeParameters h.eigenvalue_zero
@@ -2743,81 +2176,7 @@ end
 -- AutomorphicForm/Algebraic.lean
 @[expose] public section
 
-/-!
-# Algebraic automorphic forms
-
-Clozel's notion of an **algebraic** automorphic form for `GL m / ℚ`, at the level of a single
-form rather than of an automorphic representation. An automorphic form in the sense of
-Borel-Jacquet satisfies condition (c), that the centre `Z(𝔤)` of the universal enveloping
-algebra of `𝔤𝔩 m ℂ` annihilates it through an ideal of finite codimension. Here we ask for the
-stronger condition that `Z(𝔤)` act by a *character* `χ`, the **infinitesimal character** of
-the form, and then that `χ` be one of the characters cut out by an integral weight.
-
-## The algebraicity condition
-
-Clozel's condition is that the infinitesimal character be integral. Rather than parametrise
-characters of `Z(𝔤)` through the Harish-Chandra isomorphism, which needs the
-Poincaré-Birkhoff-Witt theorem and is not available in Mathlib, we use the equivalent
-formulation: `χ` is the character by which `Z(𝔤)` acts on the highest weight vector `v_λ` of
-the Verma module `M(λ)` of integral highest weight `λ`. Since `v_λ` generates `M(λ)` and `z`
-is central, that is the single condition
-
-`z - χ z ∈ Ann (v_λ) = U(𝔤) 𝔫⁺ + ∑_h U(𝔤) (h - λ h)`,
-
-which is `vermaAnnihilator` below. This is literally Clozel's definition, extended to singular
-weights, so weight `0` Maass forms are covered. Nothing has to be proved to state it; what PBW
-would buy is the agreement of this parametrisation with the usual one.
-
-## Main declarations
-
-All in the namespace `Matrix.GeneralLinearGroup`:
-
-* `IsStrictlyUpper` and `diagWeight`: the raising subalgebra `𝔫⁺` of `𝔤𝔩 m ℂ`, and the linear
-  functional on the diagonal Cartan subalgebra `𝔥` attached to a weight.
-* `vermaAnnihilator`: the left ideal of `U(𝔤𝔩 m ℂ)` annihilating the highest weight vector of
-  the Verma module of highest weight `lam`.
-* `HasHighestWeight` and `HasHarishChandraParameter`: a character of the centre is the one
-  attached to the weight `lam`, respectively to the shifted weight `ν = lam + ρ`. Neither
-  determines the weight: only its orbit under the Weyl group `S m`.
-* `symPowWeightFamily`: the effect of the `k`-th symmetric power on a Harish-Chandra
-  parameter, the additive analogue of `Satake.symPowTransferFamily`. This is the archimedean
-  half of Langlands functoriality; see
-  `FormalConjectures.Langlands.SymmetricPowerFunctoriality`.
-* `archSlices`: the family of archimedean slices `y ↦ f (x, y)` of an automorphic form, the
-  object that `Z(𝔤)` acts on in condition (c).
-* `HasInfinitesimalCharacter`: `Z(𝔤)` acts on every archimedean slice by the scalar `χ z`. It
-  is unique for a nonzero form (`HasInfinitesimalCharacter.unique`) and it implies condition
-  (c) (`HasInfinitesimalCharacter.isZFinite`).
-* `IsCAlgebraic` and `IsLAlgebraic`: the form has an infinitesimal character whose highest
-  weight, respectively whose Harish-Chandra parameter, is integral. The two differ by the
-  shift `ρ`, so they agree for `GL 1` (`isCAlgebraic_iff_isLAlgebraic_one`) and in general are
-  exchanged by a twist; `isCAlgebraic_iff` and `isLAlgebraic_iff` state each in the other's
-  parametrisation.
-
-## Implementation notes
-
-`IsCAlgebraic` is not exercised on an example here. The natural sanity check, that the constant
-function `1` is C-algebraic with `lam = 0`, amounts to identifying `constantsCharacter` with
-the character of the trivial representation, and that identification is exactly the
-Harish-Chandra computation which needs PBW. The two properties of `HasInfinitesimalCharacter`
-that are proved, uniqueness and condition (c), are what pin the definition down without it.
-
-Both algebraicity conditions are defined, and neither is proved to be exchanged by the twist
-`f ↦ f * |det| ^ ((m - 1) / 2)`: that twist is an operation on automorphic forms which is not
-formalised, so the relation between `IsCAlgebraic` and `IsLAlgebraic` is recorded only through
-their weight parametrisations. For the algebraicity conjecture the distinction does not matter,
-its conclusion being insensitive to the normalisation; for reciprocity it does, and there
-`IsLAlgebraic` is the right hypothesis. See
-`FormalConjectures.Langlands.ClozelAlgebraicity`.
-
-*References:*
- - L. Clozel, *Motifs et formes automorphes: applications du principe de fonctorialité*, in
-   Automorphic Forms, Shimura Varieties, and `L`-functions I, Perspect. Math. 10 (1990),
-   77-159; Définition 1.8 and Conjecture 2.1.
- - K. Buzzard and T. Gee, *The conjectural connections between automorphic representations and
-   Galois representations*, in Automorphic Forms and Galois Representations I, LMS Lecture Note
-   Series 414 (2014), 135-187. https://arxiv.org/abs/1009.0785
--/
+/-! ## 10. Infinitesimal characters and Harish-Chandra parameters -/
 
 namespace Matrix.GeneralLinearGroup
 
@@ -2825,8 +2184,7 @@ open AutomorphicForm
 
 open scoped IsDedekindDomain.FiniteAdeleRing
 
--- `Matrix (Fin m) (Fin m) ℂ` is a Lie ring under the commutator; Mathlib keeps this instance
--- local, as in `BorelJacquet.CenterAction`, so each file that needs it enables it itself.
+-- As in §2, enable the commutator Lie ring instance on matrices locally.
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {m : ℕ}
@@ -2864,13 +2222,9 @@ noncomputable def cartanShiftSet (lam : Fin m → ℂ) : Set (universalEnvelopin
   {u | ∃ d : Fin m → ℂ, u = UniversalEnvelopingAlgebra.ι ℂ (Matrix.diagonal d)
     - algebraMap ℂ (universalEnveloping (Fin m)) (diagWeight lam d)}
 
-/-- The left ideal `U(𝔤) 𝔫⁺ + ∑_h U(𝔤) (h - lam h)` of `U(𝔤𝔩 m ℂ)`, the annihilator of the
-highest weight vector `v_lam` of the Verma module `M (lam)` of highest weight `lam`.
+/-- The annihilator of the highest weight vector in the Verma module of
+weight `lam`. It is the left ideal generated by the raising and Cartan relations. -/
 
-An element `z` of the centre acts on `v_lam` by a scalar `c` exactly when `z - c` lies in this
-left ideal, and then, `v_lam` generating `M (lam)` and `z` being central, `z` acts by `c` on
-all of `M (lam)`. This is how `IsCAlgebraic` names a character of the centre without the
-Harish-Chandra isomorphism. -/
 noncomputable def vermaAnnihilator (lam : Fin m → ℂ) :
     Submodule ℂ (universalEnveloping (Fin m)) :=
   Submodule.span ℂ
@@ -2916,36 +2270,14 @@ def HasHighestWeight (χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] �
 half-integers for `m` even. -/
 noncomputable def rho (m : ℕ) : Fin m → ℂ := fun i => ((m : ℂ) - 1) / 2 - ((i : ℕ) : ℂ)
 
-/-- `χ` is the infinitesimal character whose **Harish-Chandra parameter** is `ν`, that is the
-character of highest weight `ν - ρ`.
+/-- The Harish-Chandra parameter is the highest weight shifted by `ρ`.
+It is the shifted entries that add under symmetric powers. -/
 
-The Harish-Chandra parameter is the shifted weight, and it is the parameter on which
-functoriality acts additively: an `L`-homomorphism multiplies Satake parameters and adds
-Harish-Chandra parameters, the latter being exponents of the former. Like the highest weight
-it is determined only up to the Weyl group. -/
 def HasHarishChandraParameter
     (χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ) (ν : Fin m → ℂ) : Prop :=
   HasHighestWeight χ (ν - rho m)
 
-/-- The Harish-Chandra parameter of the character of highest weight `lam` is `lam + ρ`. -/
-theorem hasHarishChandraParameter_add_rho
-    {χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ} {lam : Fin m → ℂ} :
-    HasHarishChandraParameter χ (lam + rho m) ↔ HasHighestWeight χ lam := by
-  have h : lam + rho m - rho m = lam := add_sub_cancel_right lam (rho m)
-  unfold HasHarishChandraParameter
-  rw [h]
-
-/-! ### The archimedean symmetric power transfer
-
-The effect of the `k`-th symmetric power on Harish-Chandra parameters. It is the additive
-analogue of `Satake.symPowTransferFamily`, which is the same construction with products in
-place of sums: an `L`-homomorphism acts on Satake parameters by multiplying them and on
-archimedean parameters by adding them, the archimedean parameters being the exponents.
-
-The two land in the same rank, `(m + k - 1).choose k`, indexed the same way by the unordered
-`k`-tuples `Sym (Fin m) k`, which is the consistency check that they describe one and the same
-transfer `GL m → GL ((m + k - 1).choose k)`.
--/
+/-! ### Symmetric powers at the real place -/
 
 /-- Transfer of Harish-Chandra parameters along the `k`-th symmetric power
 `GL m ℂ → GL ((m + k - 1).choose k) ℂ`, the parameter given as an indexed family
@@ -2996,14 +2328,9 @@ lemma archSlices_apply_apply (f : automorphicForms (Fin m)) (x : GL (Fin m) 𝔸
     ((archSlices f x : smoothGL (Fin m)) : GL (Fin m) ℝ → ℂ) y =
       (f : GL (Fin m) 𝔸ᶠ[ℤ, ℚ] × GL (Fin m) ℝ → ℂ) (x, y) := rfl
 
-/-- `f` has **infinitesimal character `χ`**: the centre of the universal enveloping algebra of
-`𝔤𝔩 m ℂ` acts on the archimedean slices of `f`, by left invariant differential operators,
-through the character `χ`.
+/-- Every central differential operator acts on every real slice of `f`
+by the scalar given by `χ`. This strengthens the finiteness condition on the centre. -/
 
-This is a strengthening of condition (c) in the Borel-Jacquet definition of an automorphic
-form, which only asks that some ideal of finite codimension annihilate `f`
-(`HasInfinitesimalCharacter.isZFinite`). Every automorphic representation contains vectors
-with an infinitesimal character, so nothing of interest is excluded by asking for one. -/
 def HasInfinitesimalCharacter (f : automorphicForms (Fin m))
     (χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ) : Prop :=
   ∀ z : ↥(centerUniversalEnveloping (Fin m)), z • archSlices f = χ z • archSlices f
@@ -3013,14 +2340,8 @@ namespace HasInfinitesimalCharacter
 variable {f : automorphicForms (Fin m)}
   {χ χ' : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ}
 
-/-- Having an infinitesimal character implies condition (c): the kernel of the character is an
-ideal of finite codimension annihilating the form. -/
-theorem isZFinite (h : HasInfinitesimalCharacter f χ) :
-    IsZFinite ℂ ↥(centerUniversalEnveloping (Fin m)) (archSlices f) :=
-  IsZFinite.of_forall_smul_eq_algHom_smul χ h
+/-- The infinitesimal character of a nonzero form is unique. -/
 
-/-- The infinitesimal character of a nonzero form is unique. This is what makes the
-algebraicity condition `IsCAlgebraic` a condition on the form. -/
 theorem unique (hf : f ≠ 0) (h : HasInfinitesimalCharacter f χ)
     (h' : HasInfinitesimalCharacter f χ') : χ = χ' := by
   have hval : (f : GL (Fin m) 𝔸ᶠ[ℤ, ℚ] × GL (Fin m) ℝ → ℂ) ≠ 0 :=
@@ -3037,76 +2358,22 @@ theorem unique (hf : f ≠ 0) (h : HasInfinitesimalCharacter f χ)
 
 end HasInfinitesimalCharacter
 
-/-! ### C-algebraic forms -/
+/-- The integral-parameter case used in the auxiliary comparison for
+L-algebraic forms. The symmetric-power theorem does not assume this condition. -/
 
-/-- `f` is **C-algebraic** in the sense of Clozel: it has an infinitesimal character `χ`, and
-`χ` is the character by which the centre acts on the highest weight vector of the Verma module
-of some *integral* highest weight `lam : Fin m → ℤ`.
-
-Integrality of the weight is the whole content; the Verma module formulation is a way of naming
-the character attached to `lam` without the Harish-Chandra isomorphism. Singular weights are
-allowed, so this covers weight `0` Maass forms. -/
-def IsCAlgebraic (f : automorphicForms (Fin m)) : Prop :=
-  ∃ χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ, HasInfinitesimalCharacter f χ ∧
-    ∃ lam : Fin m → ℤ, HasHighestWeight χ (fun i => (lam i : ℂ))
-
-/-- A C-algebraic form has an infinitesimal character, hence satisfies condition (c). -/
-theorem IsCAlgebraic.isZFinite {f : automorphicForms (Fin m)} (h : IsCAlgebraic f) :
-    IsZFinite ℂ ↥(centerUniversalEnveloping (Fin m)) (archSlices f) := by
-  obtain ⟨χ, hχ, -⟩ := h
-  exact hχ.isZFinite
-
-/-- `f` is **C-algebraic** exactly when its Harish-Chandra parameter lies in `ρ + ℤ ^ m`. This
-is the shifted form of the condition, and the one to compare with `IsLAlgebraic`. -/
-theorem isCAlgebraic_iff {f : automorphicForms (Fin m)} :
-    IsCAlgebraic f ↔ ∃ χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ,
-      HasInfinitesimalCharacter f χ ∧ ∃ lam : Fin m → ℤ,
-        HasHarishChandraParameter χ ((fun i => (lam i : ℂ)) + rho m) := by
-  refine exists_congr fun χ => and_congr_right fun _ => exists_congr fun lam => ?_
-  exact hasHarishChandraParameter_add_rho.symm
-
-/-- `f` is **L-algebraic** in the sense of Buzzard-Gee: it has an infinitesimal character whose
-Harish-Chandra parameter is *integral*.
-
-Equivalently the highest weight lies in `-ρ + ℤ ^ m`, so for `m` even an L-algebraic form is
-never C-algebraic and conversely, while for `m` odd both conditions can hold of the same form,
-consistently, since the twist relating them exists in both directions. L-algebraic is the
-condition under which the Satake parameters should match Frobenius characteristic polynomials
-without a further twist, which is why it, rather than `IsCAlgebraic`, is the hypothesis of the
-reciprocity conjecture. The two are related by `f ↦ f * |det| ^ ((m - 1) / 2)`. -/
 def IsLAlgebraic (f : automorphicForms (Fin m)) : Prop :=
   ∃ χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ, HasInfinitesimalCharacter f χ ∧
     ∃ ν : Fin m → ℤ, HasHarishChandraParameter χ (fun i => (ν i : ℂ))
-
-/-- An L-algebraic form has an infinitesimal character, hence satisfies condition (c). -/
-theorem IsLAlgebraic.isZFinite {f : automorphicForms (Fin m)} (h : IsLAlgebraic f) :
-    IsZFinite ℂ ↥(centerUniversalEnveloping (Fin m)) (archSlices f) := by
-  obtain ⟨χ, hχ, -⟩ := h
-  exact hχ.isZFinite
-
-/-- `f` is **L-algebraic** exactly when its highest weight lies in `-ρ + ℤ ^ m`. -/
-theorem isLAlgebraic_iff {f : automorphicForms (Fin m)} :
-    IsLAlgebraic f ↔ ∃ χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ,
-      HasInfinitesimalCharacter f χ ∧ ∃ ν : Fin m → ℤ,
-        HasHighestWeight χ ((fun i => (ν i : ℂ)) - rho m) := by
-  refine exists_congr fun χ => and_congr_right fun _ => exists_congr fun ν => ?_
-  rfl
-
-/-- For `GL 1` the two conditions agree: `ρ = 0`, so the shift relating them is trivial. -/
-theorem isCAlgebraic_iff_isLAlgebraic_one {f : automorphicForms (Fin 1)} :
-    IsCAlgebraic f ↔ IsLAlgebraic f := by
-  have hrho : rho 1 = 0 := by
-    funext i
-    simp [rho]
-  refine exists_congr fun χ => and_congr_right fun _ => exists_congr fun lam => ?_
-  rw [HasHarishChandraParameter, hrho, sub_zero]
 
 end Matrix.GeneralLinearGroup
 
 end
 
 /-!
-## The corrected challenge
+## 11. The transfer statement
+
+`Conclusion` puts the existential quantifier on `g` outside both local tests.
+The root rule is the only difference between the original draft and `Corrected`.
 -/
 @[expose] public section
 noncomputable section
@@ -3114,17 +2381,21 @@ namespace GlnChallenge.Draft
 open Matrix.GeneralLinearGroup
 set_option autoImplicit false
 
+/-- A rule for converting the `n + 1` eigenvalues at a prime to roots in rank `n`. -/
 abbrev RootRule := ∀ {n : ℕ}, ℕ → (Fin (n + 1) → ℂ) → Multiset ℂ
 
 /-- The common conclusion, with both finite and infinite conditions on one form. -/
 def Conclusion (roots : RootRule) (k m N : ℕ) (f : automorphicForms (Fin m)) : Prop :=
     ∃ g : automorphicForms (Fin N), IsAutomorphicEigenform g ∧
+      -- For an eigenform input, both forms have eigensystems off finite sets.
+      -- Enlarge S by those sets to compare at every remaining prime.
       (∃ S : Finset Nat.Primes, ∀ p ∉ S, ∀ (a : Fin (m + 1) → ℂ)
         (b : Fin (N + 1) → ℂ),
         HasHeckeEigensystemAt p f a → HasHeckeEigensystemAt p g b →
           ∃ α : Fin m → ℂ,
             roots (p : ℕ) a = Finset.univ.val.map α ∧
               roots (p : ℕ) b = Satake.symPowTransferFamily k α) ∧
+      -- The same g works for every parameter of f at infinity.
       ∀ (χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ) (ν : Fin m → ℂ),
         HasInfinitesimalCharacter f χ → HasHarishChandraParameter χ ν →
           ∃ (χ' : ↥(centerUniversalEnveloping (Fin N)) →ₐ[ℂ] ℂ)
@@ -3132,15 +2403,22 @@ def Conclusion (roots : RootRule) (k m N : ℕ) (f : automorphicForms (Fin m)) :
             HasInfinitesimalCharacter g χ' ∧ HasHarishChandraParameter χ' ν' ∧
               Finset.univ.val.map ν' = symPowWeightFamily k ν
 
+/-- The output rank counts unordered degree-`k` monomials in `m` variables. -/
 def Statement (roots : RootRule) : Prop :=
   ∀ (k m : ℕ) [NeZero m] (f : automorphicForms (Fin m)), IsAutomorphicEigenform f →
     Conclusion roots k m ((m + k - 1).choose k) f
 
-/-- Divide every arithmetic Satake root by the rank-dependent local scale. -/
+/-- Divide each arithmetic root by `(√p)^(n-1)` in rank `n`.
+For `p > 0` and `a 0 = 1` the divisors have product `p^(n.choose 2)`. The normalized
+roots then multiply to the central eigenvalue `a (Fin.last n)`. See `analytic_product`
+in `.internal/Proof/NormalizationFix.lean`. -/
 def analyticRoots {n : ℕ} (p : ℕ) (a : Fin (n + 1) → ℂ) : Multiset ℂ :=
   (Satake.satakeParameters p a).map (fun z => z / (√(p : ℝ) : ℂ) ^ (n - 1))
 
-/-- The corrected symmetric-power conjecture for all FC automorphic eigenforms. -/
+/-- **Langlands symmetric-power functoriality for GLₘ eigenforms over ℚ.**
+For every positive rank and every degree, one output eigenform realizes
+the normalized products at almost all primes and the corresponding sums
+for each input Harish-Chandra parameter. Proved in `Unconditional.lean`. -/
 def Corrected : Prop := Statement (@analyticRoots)
 
 end GlnChallenge.Draft

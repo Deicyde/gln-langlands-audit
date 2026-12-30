@@ -1,8 +1,7 @@
 # Proof and verification
 
-The [challenge](../Challenge.lean#L3120-L3144) contains the only definition
-of `GlnChallenge.Draft.Corrected`. It includes the ten FC supporting modules
-needed by the proposition, ported to Lean 4.34.1. The
+The [challenge](../Challenge.lean#L2373-L2422) contains the only definition
+of `GlnChallenge.Draft.Corrected`. It includes the required definitions from ten FC modules, ported to Lean 4.34.1. The
 [counterexample](../Counterexample.lean) changes the root rule back to
 the arithmetic one and checks the expanded original by `Iff.rfl`.
 
@@ -127,6 +126,28 @@ appropriate import visibility for each group.
 
 ```sh
 .internal/Checks/audit.sh
+```
+
+### Statement agreement with Formal Conjectures
+
+The [statement check](Checks/fc-statement.sh) extracts the final definitions
+from `Challenge.lean` and, in original mode, the root rule from
+`Counterexample.lean`. It uses the FC checkout’s own supporting definitions
+on Lean 4.33.1. The equality proof compares the **type** of the FC declaration
+using `rfl`. It never uses its proof. The [log](Checks/statement.log) also
+records a byte comparison of the Lean 4.34.1 proposition export before
+and after the simplification. The two checks address different questions.
+
+Run the following with a fresh checkout. Each invocation builds only the
+FC symmetric-power module and its dependencies.
+
+```sh
+git clone --no-checkout https://github.com/Deicyde/formal-conjectures .lake/fc
+git -C .lake/fc checkout --detach f4dd59eef29ec975b86425834a13939daf9e9853
+(cd .lake/fc && lake exe cache get)
+.internal/Checks/fc-statement.sh .lake/fc original
+git -C .lake/fc checkout --detach 979ff22a14eab7a3252f8a1a022b07366029f8ea
+.internal/Checks/fc-statement.sh .lake/fc corrected
 ```
 
 ### Direct full-source build

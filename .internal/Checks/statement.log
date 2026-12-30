@@ -1,0 +1,24 @@
+Comparison of the corrected proposition before and after simplification
+Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+lean4export 076e8e57707e813375e8f9da8bf989799ace9680
+Original Challenge.lean at 8ba4f09bc48b6183d583549acd7200a7ccb1ed6e
+SHA-256 ace03816fcd6af1f97096230a9bac52c3ccc1b206e9549cf228366fbcc7d5618
+Shortened Challenge.lean
+SHA-256 cd464464140b4e7c7ac1e0f643c9e38bb10eb478b15192aaeb4e01d2dc0a332f
+lean4export Challenge -- GlnChallenge.Draft.Corrected
+0b6ec62c0cb034c5cffe89e5590dd8b334fac6cef88b86e03586b68a5ae3d286  before/stmt.ndjson
+0b6ec62c0cb034c5cffe89e5590dd8b334fac6cef88b86e03586b68a5ae3d286  stmt.ndjson
+cmp before/stmt.ndjson stmt.ndjson exited 0 (317903742 bytes each)
+
+Definitional agreement with the contributor's declarations on Lean 4.33.1
+Original at bwangpj/formal-conjectures f4dd59eef29ec975b86425834a13939daf9e9853
+.internal/Checks/fc-statement.sh FC_CHECKOUT original
+✔ [8910/8910] Built FormalConjectures.Langlands.SymmetricPowerFunctoriality (3.8s)
+Build completed successfully (8910 jobs).
+'agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Corrected at Deicyde/formal-conjectures 979ff22a14eab7a3252f8a1a022b07366029f8ea
+.internal/Checks/fc-statement.sh FC_CHECKOUT corrected
+✔ [8910/8910] Built FormalConjectures.Langlands.SymmetricPowerFunctoriality (3.7s)
+Build completed successfully (8910 jobs).
+'agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
