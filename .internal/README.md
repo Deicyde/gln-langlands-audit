@@ -1,7 +1,8 @@
 # Proof and verification
 
 The [challenge](../Challenge.lean#L2373-L2422) contains the only definition
-of `GlnChallenge.Draft.Corrected`. It includes the required definitions from ten FC modules, ported to Lean 4.34.1. The
+of `GlnChallenge.Draft.Corrected`. It includes the required definitions
+from ten FC modules, ported to Lean 4.34.1. The
 [counterexample](../Counterexample.lean) changes the root rule back to
 the arithmetic one and checks the expanded original by `Iff.rfl`.
 
@@ -91,16 +92,16 @@ checker accepted 107,377 declarations in the local application export
 and 2,314,919 in the solution. Its 260 justified holes match the set of
 257 declarations in the [dependency trace](Checks/default.log) plus
 exactly the three named `Results` theorems. No local proof was justified
-as a hole. A separate run on `not_original` accepted 66,890 declarations
+as a hole. A separate run on `not_original` accepted 66,889 declarations
 without a solution export.
 
-The recorded run used [source snapshot 600615e](https://github.com/Deicyde/gln-langlands-audit/tree/600615e3eccfdaa903129677abc00f7194670c44).
+The recorded run used [source snapshot db85ec7](https://github.com/Deicyde/gln-langlands-audit/tree/db85ec73b74d42d8075e7efc4aa7cfdc81bfa726).
 The verification machine and the checked-in sources had identical SHA-256
 hashes for all four entry points, the 181 proof modules and the original
 gln specification.
 
 [Default build and kernel replay](Checks/default.log) cover 184 local
-modules. Of 5,080 distinct declarations, Lean replayed all 5,072 eligible
+modules. Of 5,041 distinct declarations, Lean replayed all 5,033 eligible
 ones. The remaining eight are compiler-generated partial recursion helpers.
 Seven generated lemmas occur in both replay groups. The detailed scan
 compares their types and values before deduplicating them.
@@ -111,9 +112,9 @@ The proof adds zero such dependencies. As a negative control we removed
 only `import Results.All` from a temporary copy of the full entry file and
 built it in the default project. The axiom guard rejected `sorryAx`.
 
-The [full project](Full/lakefile.toml) resolved the pinned sources for the
-shared comparison and `Results.All`. The shared challenge was built
-in that project too. The full upstream source build remains untested.
+The [full project](Full/lakefile.toml) pins the sources for the shared
+comparison and `Results.All`. The independent check uses exported proof
+terms. The full upstream source build remains untested.
 
 ## Reproducing the checks
 
@@ -136,7 +137,8 @@ from `Challenge.lean` and, in original mode, the root rule from
 on Lean 4.33.1. The equality proof compares the **type** of the FC declaration
 using `rfl`. It never uses its proof. The [log](Checks/statement.log) also
 records a byte comparison of the Lean 4.34.1 proposition export before
-and after the simplification. The two checks address different questions.
+and after the simplification. As a negative control, the check failed
+when given the original root rule and the patched FC declaration.
 
 Run the following with a fresh checkout. Each invocation builds only the
 FC symmetric-power module and its dependencies.

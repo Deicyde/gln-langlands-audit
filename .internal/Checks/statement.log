@@ -22,3 +22,11 @@ Corrected at Deicyde/formal-conjectures 979ff22a14eab7a3252f8a1a022b07366029f8ea
 ✔ [8910/8910] Built FormalConjectures.Langlands.SymmetricPowerFunctoriality (3.7s)
 Build completed successfully (8910 jobs).
 'agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Negative control, original root rule against the patched declaration at 979ff22
+.internal/Checks/fc-statement.sh FC_CHECKOUT original
+Expected nonzero exit. Selected output, temporary directory omitted.
+Build completed successfully (8910 jobs).
+CheckTransfer.lean:53:0: error: Not a definitional equality: the left-hand side
+  GlnChallenge.Draft.Original
+is not definitionally equal to the right-hand side

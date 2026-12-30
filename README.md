@@ -45,8 +45,8 @@ three named results and the 257 dependencies already in their types.
 The [default Lean build and kernel replay](.internal/Checks/default.log)
 passed. The challenge and counterexample use only standard Lean axioms.
 The conditional build retains the specification’s `sorryAx` dependencies.
-The separate full project built the shared challenge. We have not rebuilt
-the entire upstream library from source.
+The full proof was checked using the published proof export. A build of
+the entire upstream library from source remains untested.
 
 ## What changed in the statement?
 
@@ -56,9 +56,13 @@ the input rank and the output rank. The condition at infinity is unchanged.
 
 For the constant $\mathrm{GL}_3$ eigenform and its symmetric square,
 the original finite condition forces a central eigenvalue of $p^{-3}$.
-The condition at infinity forces that eigenvalue to be a root of unity.
+Automorphy and the real condition force it to be a root of unity.
 This contradiction concerns the cited draft, which has not been merged
 into Formal Conjectures.
+
+## Formal Conjectures
+
+[Report to Google DeepMind](https://github.com/google-deepmind/formal-conjectures/issues/13187) · [Pull request on the contributor’s draft](https://github.com/bwangpj/formal-conjectures/pull/5)
 
 The [proposed normalization patch](https://github.com/Deicyde/formal-conjectures/blob/979ff22a14eab7a3252f8a1a022b07366029f8ea/FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean#L84-L110)
 uses the contributor’s definitions directly. Lean checked both the original and

@@ -1,5 +1,5 @@
 [Default Lake build, selected output]
-info: Challenge.lean:3150:0: 'GlnChallenge.Draft.Corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Challenge.lean:2428:0: 'GlnChallenge.Draft.Corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Counterexample.lean:84:0: 'GlnChallenge.Draft.noSymmetricSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Counterexample.lean:85:0: 'GlnChallenge.Draft.not_original' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Conditional.lean:24:0: 'GlnChallenge.Draft.Rational.correctedFromChallenge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
@@ -12,6 +12,7 @@ NegativeControl.lean:24:0: error: Unexpected axiom in the unconditional theorem:
 [Compiled reference scan, dependency trace and kernel replay]
 Repeated declaration in Proof.AdeleCenter and Proof.CentralHecke: GlnChallenge.Draft.instFactPrimeValNat_proof
 Repeated declaration in Proof.CorrectedReduction and Proof.NormalizationFix: GlnChallenge.Draft.analyticRoots.eq_1
+Repeated declaration in Proof.ArchCenter and Proof.HCWeights: Matrix.GeneralLinearGroup.rho.eq_1
 Repeated declaration in Proof.SatakeAgreement and Proof.StableWindow: GlnChallenge.Draft.instFactPrimeValNat_proof_3
 Repeated declaration in Proof.RationalInput and Proof.WindowOrbit: GlnChallenge.Draft.instFactPrimeValNat_proof_2
 Repeated declaration in Proof.CentralHecke and Proof.AdelicCommutation: GlnChallenge.Draft.instFactPrimeValNat_proof
@@ -37,8 +38,8 @@ Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.Joi
 Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.JointCenter.Bernstein.Ladder.q._unsafe_rec
 Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.HC.moment._unsafe_rec
 Excluded from kernel replay (unsafe=false, partial=true): _private.Proof.QuadraticCapelli.0.GlnChallenge.Draft.HC.Capelli.rev._unsafe_rec
-5072 distinct declarations are eligible for Lean kernel replay.
-Checked 5080 declarations. No local axioms or direct references to sorryAx or Results.*.
+5033 distinct declarations are eligible for Lean kernel replay.
+Checked 5041 declarations. No local axioms or direct references to sorryAx or Results.*.
 GlnChallenge.Draft.Rational.correctedFromChallenge
   Direct sorryAx users reachable from the statement (257)
   Additional direct sorryAx users in proof dependencies (0)
@@ -303,7 +304,7 @@ Combined statement dependencies that refer directly to sorryAx (257)
   GaussianFoundations.Galois.SubField.sInf_apply
 Replaying 107 audit modules with Lean.Kernel.Environment.replay
 #[Proof.WindowOrbit, Proof.FiniteTransport, Proof.OrbitSum, Proof.HeckeCoordinates, Proof.CorrectedReduction, Proof.CentralHecke, Challenge, Proof.NormalizationFix, Proof.Normalization, Proof.KFiniteLie, Proof.JointExtraction, Proof.SliceHecke, Proof.JointCenter, Proof.TraceTransport, Proof.HCTrace, Proof.PacketLift, Proof.QuotientEigenline, Proof.VermaNonzero, Proof.VermaModel, Proof.StableWindow, Proof.AdelicCommutation, Proof.IntegralTranspose, Proof.GelfandHecke, Proof.SplitGL, Proof.SmoothSection, Proof.MixedReal, Proof.RationalPrime, Proof.CenterGrowth, Proof.SmoothMean, Proof.CanonicalMean, Proof.BoundarySystem, Proof.SiegelSampling, Proof.SiegelData, Proof.CuspSampling, Proof.CompactSampling, Proof.Bernstein, Proof.DerivativeFlows, Proof.ArchCenter, Proof.SliceEstimate, Proof.DerivativeGrowth, Proof.CentralConjugation, Proof.ArithmeticCover, Proof.ScalarSystem, Proof.CompactSystem, Proof.QuadraticCapelli, Proof.Capelli, Proof.RealSpectrum, Proof.SiegelReduction, Proof.SiegelShortest, Proof.ReducedSets, Proof.SliceAutBlocks, Proof.LeviBlocks, Proof.RealParabolic, Proof.ReturnLevel, Proof.FiniteTopology, Proof.FiniteAdeles, Proof.ReturnGrowth, Proof.ResidueCells, Proof.RegularSlices, Proof.BlockOrthogonal, Proof.CentralTransport, Proof.PrincipalCharacter, Proof.HCRight, Proof.HCWeyl, Proof.HCLines, Proof.HCCharacter, Proof.ConstantWeight, Proof.HCWeights, Proof.HCMoments, Proof.HCIntegral, Proof.HCTensor, Proof.HCStrings, Proof.LeviBridge, Proof.LeviMean, Proof.FiniteSlices, Proof.RealInduction, Proof.EigenMultiplicity, Proof.CapelliLevi, Proof.BlockExponential, Proof.CapelliSplit, Proof.RationalUnits, Proof.RationalCell, Proof.PrincipalSeries, Proof.PrincipalDerivative, Proof.NormTwistReal, Proof.MonicDivisor, Proof.LocalProjection, Proof.HeckeWindow, Proof.FactorOrbit, Proof.BlockCharacter, Proof.DetProduct, Proof.FactorEquation, Proof.DetPolynomial, Proof.CyclicQuotient, Proof.CuspNormLocal, Proof.Criteria, Proof.CentralIntertwiner, Proof.CapelliWeight, Proof.BlockOrbit, Proof.BlockIdeal, Proof.BlockAlgebra, Proof.BlockGrowth, Proof.ArchUniqueness, Proof.AllRanks, Proof.AdelicReduction, Proof.AdeleCenter, Counterexample]
-Kernel replay succeeded for 3093 declarations.
+Kernel replay succeeded for 3054 declarations.
 Replaying 77 audit modules with Lean.Kernel.Environment.replay
 #[Proof.UnipotentCell, Proof.CuspidalSpan, Proof.FamilySupport, Proof.KernelHecke, Proof.KernelLength, Proof.Obligations, Proof.SatakeFrobenius, Proof.SatakeAgreement, Proof.ProductHecke, Proof.IsobaricWitnesses, Proof.StrongTransfer, Proof.RationalInput, Proof.AdelicQuotient, Proof.ArchComparison, Proof.GlnBridge, Proof.AllSatake, Proof.ReturnForm, Proof.Regularity, Proof.RationalCoordinates, Proof.RationalOutput, Proof.RealAgreement, Proof.PrincipalStability, Proof.OrderedWeights, Proof.RationalWindow, Proof.GeometricSupport, Proof.TermRestriction, Proof.SliceRank, Proof.TermRegular, Proof.CuspBound, Proof.SupportComparison, Proof.TermEigen, Proof.Eigenspaces, Proof.SatakeGeneration, Proof.SatakeSpan, Proof.SatakeSpace, Proof.SatakeUnramified, Proof.SatakeCosets, Proof.SatakeTransform, Proof.SatakePrincipal, Proof.SatakeLine, Proof.HeckeCells, Proof.ResidueMap, Proof.GraphLift, Proof.LocalLattice, Proof.RankOneConclusion, Proof.LineMultiplicity, Proof.CyclicCenter, Proof.OnePower, Proof.LeviTerm, Proof.CuspidalOrdinary, Proof.CuspidalPairing, Proof.RealComparison, Proof.RealMultiplicity, Proof.RealSystem, Proof.ArithmeticRestriction, Proof.RationalDecomposition, Proof.SliceBlocks, Proof.SliceEquation, Proof.ExactOperators, Proof.SliceAut, Proof.Separate, Proof.NormTwistArch, Proof.CuspNorm, Proof.NormTwist, Proof.JointSeries, Proof.HeckeSeries, Proof.BlockHecke, Proof.FullComparison, Proof.ExactSum, Proof.ExactSpectrum, Proof.CuspidalCompletion, Proof.CuspIntegral, Proof.CuspAverage, Proof.ExactCenter, Proof.ExactPolynomial, Proof.ExactInduction, Conditional]
 Kernel replay succeeded for 1986 declarations.

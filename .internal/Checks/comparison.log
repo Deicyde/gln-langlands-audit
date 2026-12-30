@@ -1,21 +1,20 @@
-Source snapshot 600615e3eccfdaa903129677abc00f7194670c44
+Source snapshot db85ec73b74d42d8075e7efc4aa7cfdc81bfa726
 Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
 lean4export 076e8e57707e813375e8f9da8bf989799ace9680
 con-leche from leanprover/lean4:v4.37.0-rc2
-Temporary paths shortened to basenames.
 
 [Independent counterexample check]
 lean4export Counterexample -- GlnChallenge.Draft.not_original
-SHA-256 62d940edc7f82ee601eb7de4647668dee06f232389a52c369468aab3776f4718
-con-leche --verified --jobs=10 temp-test.ndjson
+SHA-256 a1a05a5a5234a55aaac0ab34bdec9b79ffb24c1d953ce62a6e4fc477f4d70157
+con-leche --verified --jobs=10 final-counter.ndjson
 con-leche: stats: phases: parse 0.6s (index 0.0s), check 4.2s
-con-leche: stats: check pool: 4.237s wall, 10 workers, 66890 records, busy 42.146s (99.4%); tail 0.017s after the last start, 10 busy then, 0.021s worker-time in it (12.4%)
-con-leche: stats: peak RSS 0.79 GiB
-con-leche: accepted 66890 declarations (--verified)
+con-leche: stats: check pool: 4.236s wall, 10 workers, 66889 records, busy 42.158s (99.5%); tail 0.015s after the last start, 10 busy then, 0.019s worker-time in it (13.2%)
+con-leche: stats: peak RSS 0.77 GiB
+con-leche: accepted 66889 declarations (--verified)
 
 [Corrected proposition with the three upstream results applied]
 lean4export Applied -- GlnChallenge.Draft.corrected
-SHA-256 ba8625d921980e964f617b05b5d5fecbb63eedf696923c5f0e483d3a5b68a1d7
+SHA-256 7f3c3153adbb9bb14408ce831630aa804ffc809c5df60c4d9543e0a7621d10d5
 1064148069 bytes, 19580939 lines
 Upstream export https://math.mit.edu/~drew/gln/exports/Results-solution.ndjson.zst
 Upstream source 2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474
@@ -25,13 +24,13 @@ SHA-256 (decompressed) c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb5
 Results-solution.ndjson.zst: OK
 con-leche --verified --jobs=32 --compare applied.ndjson Results-solution.ndjson
 Results-solution.ndjson: OK
-con-leche: stats: phases: parse 390.5s (index 6.6s), check 300.9s
-con-leche: stats: check pool: 300.874s wall, 32 workers, 2314919 records, busy 9561.641s (99.3%); tail 1.900s after the last start, 32 busy then, 2.631s worker-time in it (4.3%)
-con-leche: stats: slowest checks: 115.866s theorem ArtinGaloisProofs.FactorSameGroup.fSame_core (#563379); 11.637s theorem FormsAsCovers.Summit.Prime.Term.Stand.exists_eventual_term_values (#1619450); 11.612s theorem FormsAsCovers.Summit.Main.Internal.decides_of_eventuallyHasRankFunctions (#1612102); 11.293s theorem FormsAsCovers.Summit.Prime.Term.Stand.exists_lifts (#1619406)
-con-leche: stats: peak RSS 69.63 GiB
-con-leche: stats: phases: parse 701.1s (index 1.8s), check 4.0s
-con-leche: stats: check pool: 4.046s wall, 32 workers, 107377 records, busy 114.055s (88.0%); tail 0.519s after the last start, 32 busy then, 1.365s worker-time in it (8.2%)
-con-leche: stats: peak RSS 69.63 GiB
+con-leche: stats: phases: parse 240.7s (index 6.4s), check 297.8s
+con-leche: stats: check pool: 297.772s wall, 32 workers, 2314919 records, busy 9466.174s (99.3%); tail 1.797s after the last start, 32 busy then, 2.541s worker-time in it (4.4%)
+con-leche: stats: slowest checks: 116.484s theorem ArtinGaloisProofs.FactorSameGroup.fSame_core (#563379); 11.514s theorem FormsAsCovers.Summit.Main.Internal.decides_of_eventuallyHasRankFunctions (#1612102); 11.068s theorem FormsAsCovers.Summit.Prime.Term.Stand.exists_eventual_term_values (#1619450); 11.025s theorem FormsAsCovers.Summit.Prime.Term.Stand.exists_lifts (#1619406)
+con-leche: stats: peak RSS 69.86 GiB
+con-leche: stats: phases: parse 548.2s (index 1.8s), check 4.0s
+con-leche: stats: check pool: 4.046s wall, 32 workers, 107377 records, busy 114.066s (88.0%); tail 0.518s after the last start, 32 busy then, 1.373s worker-time in it (8.2%)
+con-leche: stats: peak RSS 69.86 GiB
 con-leche: accepted 107377 declarations, 260 axioms justified by the solution Results-solution.ndjson (2314919 declarations accepted) (--verified)
 con-leche: theorem WeilDeligneTheory.Pt.instNumberFieldSubtypeQbMemFldK justified by the solution
 con-leche: theorem WeilDeligneTheory.isIrr_triv justified by the solution
