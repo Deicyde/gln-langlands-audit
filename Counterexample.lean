@@ -1,13 +1,13 @@
 /- Counterexample to the full symmetric-power draft at GL₃, k = 2.
 This module is independent of the gln specification. -/
 module
-public import DraftStatement
-public import VermaNonzero
-public import ConstantWeight
-public import ArchCenter
-public import CentralHecke
-public import AdeleCenter
-public import Normalization
+public import Challenge
+public import Proof.VermaNonzero
+public import Proof.ConstantWeight
+public import Proof.ArchCenter
+public import Proof.CentralHecke
+public import Proof.AdeleCenter
+public import Proof.Normalization
 public import Mathlib.Data.Nat.PrimeFin
 
 @[expose] public section
@@ -17,6 +17,28 @@ open Matrix.GeneralLinearGroup
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option backward.isDefEq.respectTransparency false
+
+/-- The full FC draft at bwangpj/formal-conjectures, 4eec9b3599e94f916f5cff2c8b8bdbcb3af16cad,
+FormalConjectures/Langlands/SymmetricPowerFunctoriality.lean, lines 113–126.
+The authors released the draft under Apache-2.0. -/
+def Original : Prop := Statement (@Satake.satakeParameters)
+
+/-- Definitional agreement with the full quantified proposition in the draft. -/
+theorem original_expanded : Original ↔
+    ∀ (k m : ℕ) [NeZero m] (f : automorphicForms (Fin m)), IsAutomorphicEigenform f →
+    ∃ g : automorphicForms (Fin ((m + k - 1).choose k)), IsAutomorphicEigenform g ∧
+      (∃ S : Finset Nat.Primes, ∀ p ∉ S, ∀ (a : Fin (m + 1) → ℂ)
+        (b : Fin ((m + k - 1).choose k + 1) → ℂ),
+        HasHeckeEigensystemAt p f a → HasHeckeEigensystemAt p g b →
+          ∃ α : Fin m → ℂ,
+            Satake.satakeParameters (p : ℕ) a = Finset.univ.val.map α ∧
+              Satake.satakeParameters (p : ℕ) b = Satake.symPowTransferFamily k α) ∧
+      ∀ (χ : ↥(centerUniversalEnveloping (Fin m)) →ₐ[ℂ] ℂ) (ν : Fin m → ℂ),
+        HasInfinitesimalCharacter f χ → HasHarishChandraParameter χ ν →
+          ∃ (χ' : ↥(centerUniversalEnveloping (Fin ((m + k - 1).choose k))) →ₐ[ℂ] ℂ)
+            (ν' : Fin ((m + k - 1).choose k) → ℂ),
+            HasInfinitesimalCharacter g χ' ∧ HasHarishChandraParameter χ' ν' ∧
+              Finset.univ.val.map ν' = symPowWeightFamily k ν := Iff.rfl
 
 private theorem incompatible (p : Nat.Primes) (z : ℂ)
     (he : ((p : ℕ) : ℂ) ^ 15 * z = ((p : ℕ) : ℂ) ^ 12)

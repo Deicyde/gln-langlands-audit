@@ -1,3 +1,0 @@
-Replaying 27 audit modules with Lean.Kernel.Environment.replay
-#[TermRestriction, SliceRank, TermRegular, CuspBound, SliceBlocks, SliceEquation, ExactOperators, SliceAutBlocks, SliceAut, Separate, NormTwistReal, NormTwistArch, CuspNorm, CuspNormLocal, NormTwist, JointSeries, HeckeSeries, BlockHecke, FullComparison, ExactSum, ExactSpectrum, CuspidalCompletion, CuspIntegral, CuspAverage, ExactCenter, ExactPolynomial, ExactInduction]
-Kernel replay succeeded for 695 declarations.

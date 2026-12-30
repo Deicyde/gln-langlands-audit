@@ -1,0 +1,309 @@
+[Default Lake build, selected output]
+info: Challenge.lean:3150:0: 'GlnChallenge.Draft.Corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Counterexample.lean:84:0: 'GlnChallenge.Draft.noSymmetricSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Counterexample.lean:85:0: 'GlnChallenge.Draft.not_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Conditional.lean:24:0: 'GlnChallenge.Draft.Rational.correctedFromChallenge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Build completed successfully (9111 jobs).
+
+[Expected rejection with import Results.All removed, retaining the axiom guard]
+'GlnChallenge.Draft.corrected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+NegativeControl.lean:24:0: error: Unexpected axiom in the unconditional theorem: sorryAx
+
+[Compiled reference scan, dependency trace and kernel replay]
+Repeated declaration in Proof.AdeleCenter and Proof.CentralHecke: GlnChallenge.Draft.instFactPrimeValNat_proof
+Repeated declaration in Proof.CorrectedReduction and Proof.NormalizationFix: GlnChallenge.Draft.analyticRoots.eq_1
+Repeated declaration in Proof.SatakeAgreement and Proof.StableWindow: GlnChallenge.Draft.instFactPrimeValNat_proof_3
+Repeated declaration in Proof.RationalInput and Proof.WindowOrbit: GlnChallenge.Draft.instFactPrimeValNat_proof_2
+Repeated declaration in Proof.CentralHecke and Proof.AdelicCommutation: GlnChallenge.Draft.instFactPrimeValNat_proof
+Repeated declaration in Proof.CapelliWeight and Proof.Regularity: GlnChallenge.Draft.HC.Capelli.det.eq_1
+Repeated declaration in Proof.CapelliWeight and Proof.Regularity: GlnChallenge.Draft.HC.Capelli.shift.eq_1
+Repeated declaration in Proof.FiniteTopology and Proof.RationalCoordinates: GlnChallenge.Draft.Rational.instFactPrimeValNat_proof_2
+Repeated declaration in Proof.ReturnLevel and Proof.RationalWindow: GlnChallenge.Draft.Rational.instFactPrimeValNat_proof_3
+Repeated declaration in Proof.RationalCoordinates and Proof.RationalUnits: GlnChallenge.Draft.Rational.instFactPrimeValNat_proof_2
+Repeated declaration in Proof.FiniteTopology and Proof.RationalUnits: GlnChallenge.Draft.Rational.project.congr_simp
+Repeated declaration in Proof.Regularity and Proof.CapelliSplit: GlnChallenge.Draft.HC.Capelli.det.eq_1
+Repeated declaration in Proof.Regularity and Proof.CapelliSplit: GlnChallenge.Draft.HC.Capelli.shift.eq_1
+Repeated declaration in Proof.CapelliSplit and Proof.QuadraticCapelli: GlnChallenge.Draft.HC.Capelli.det.eq_1
+Repeated declaration in Proof.CapelliSplit and Proof.QuadraticCapelli: GlnChallenge.Draft.HC.Capelli.shift.eq_1
+Repeated declaration in Proof.CanonicalMean and Proof.RealMultiplicity: GlnChallenge.Draft.JointCenter.System.shift.eq_1
+Repeated declaration in Proof.SatakeUnramified and Proof.NormTwist: RamanujanSelberg.q.eq_1
+Checking 184 audit modules
+#[Counterexample, Proof.Normalization, Proof.AdeleCenter, Challenge, Proof.CentralHecke, Proof.ArchCenter, Proof.ConstantWeight, Proof.VermaNonzero, Proof.VermaModel, Conditional, Proof.FullComparison, Proof.SliceEquation, Proof.ExactOperators, Proof.SupportComparison, Proof.TermEigen, Proof.Eigenspaces, Proof.SatakeGeneration, Proof.SatakeSpan, Proof.SatakeSpace, Proof.SatakeUnramified, Proof.SatakeCosets, Proof.SatakeTransform, Proof.SatakePrincipal, Proof.SatakeFrobenius, Proof.SatakeAgreement, Proof.ProductHecke, Proof.HeckeCoordinates, Proof.CorrectedReduction, Proof.NormalizationFix, Proof.IsobaricWitnesses, Proof.StrongTransfer, Proof.RationalInput, Proof.TraceTransport, Proof.HCTrace, Proof.KFiniteLie, Proof.JointExtraction, Proof.SliceHecke, Proof.JointCenter, Proof.FiniteTransport, Proof.OrbitSum, Proof.Criteria, Proof.PacketLift, Proof.QuotientEigenline, Proof.HCCharacter, Proof.HCWeights, Proof.HCMoments, Proof.AdelicQuotient, Proof.CyclicQuotient, Proof.ArchComparison, Proof.ArchUniqueness, Proof.GlnBridge, Proof.LocalProjection, Proof.SatakeLine, Proof.HeckeCells, Proof.ResidueMap, Proof.KernelLength, Proof.Obligations, Proof.CapelliWeight, Proof.Capelli, Proof.SliceEstimate, Proof.DerivativeGrowth, Proof.MixedReal, Proof.RationalPrime, Proof.SplitGL, Proof.CenterGrowth, Proof.CentralConjugation, Proof.AllSatake, Proof.ReturnForm, Proof.ReturnGrowth, Proof.StableWindow, Proof.WindowOrbit, Proof.AdelicCommutation, Proof.IntegralTranspose, Proof.GelfandHecke, Proof.FiniteTopology, Proof.FiniteAdeles, Proof.SmoothSection, Proof.ReturnLevel, Proof.Regularity, Proof.RationalCoordinates, Proof.RationalOutput, Proof.HCWeyl, Proof.HCLines, Proof.HCIntegral, Proof.HCTensor, Proof.HCStrings, Proof.RealAgreement, Proof.PrincipalStability, Proof.PrincipalDerivative, Proof.OrderedWeights, Proof.RationalWindow, Proof.HeckeWindow, Proof.CentralIntertwiner, Proof.PrincipalSeries, Proof.PrincipalCharacter, Proof.HCRight, Proof.CentralTransport, Proof.GraphLift, Proof.ResidueCells, Proof.LocalLattice, Proof.Bernstein, Proof.DerivativeFlows, Proof.RankOneConclusion, Proof.LineMultiplicity, Proof.RationalUnits, Proof.CyclicCenter, Proof.EigenMultiplicity, Proof.KernelHecke, Proof.OnePower, Proof.FamilySupport, Proof.GeometricSupport, Proof.LeviTerm, Proof.CapelliLevi, Proof.BlockExponential, Proof.LeviBlocks, Proof.RealParabolic, Proof.SiegelData, Proof.CuspSampling, Proof.CompactSampling, Proof.CapelliSplit, Proof.UnipotentCell, Proof.RationalCell, Proof.CuspidalSpan, Proof.CuspidalOrdinary, Proof.CuspidalPairing, Proof.RealComparison, Proof.AllRanks, Proof.BlockOrbit, Proof.FactorOrbit, Proof.BlockCharacter, Proof.DetProduct, Proof.FactorEquation, Proof.MonicDivisor, Proof.DetPolynomial, Proof.RealInduction, Proof.RealSpectrum, Proof.SiegelReduction, Proof.SiegelShortest, Proof.ReducedSets, Proof.ArithmeticCover, Proof.ScalarSystem, Proof.CompactSystem, Proof.QuadraticCapelli, Proof.BoundarySystem, Proof.SiegelSampling, Proof.BlockIdeal, Proof.LeviBridge, Proof.LeviMean, Proof.SmoothMean, Proof.CanonicalMean, Proof.FiniteSlices, Proof.BlockAlgebra, Proof.BlockGrowth, Proof.RegularSlices, Proof.BlockOrthogonal, Proof.RealMultiplicity, Proof.RealSystem, Proof.ArithmeticRestriction, Proof.RationalDecomposition, Proof.AdelicReduction, Proof.SliceRank, Proof.TermRegular, Proof.CuspBound, Proof.SliceBlocks, Proof.SliceAut, Proof.SliceAutBlocks, Proof.JointSeries, Proof.Separate, Proof.HeckeSeries, Proof.BlockHecke, Proof.ExactSum, Proof.NormTwist, Proof.NormTwistArch, Proof.NormTwistReal, Proof.CuspNorm, Proof.CuspNormLocal, Proof.ExactSpectrum, Proof.CuspidalCompletion, Proof.CuspIntegral, Proof.CuspAverage, Proof.ExactCenter, Proof.ExactPolynomial, Proof.ExactInduction, Proof.TermRestriction]
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.JointCenter.System.Column.terms._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.HC.chain._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.HC.entry._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.Transport.power._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.JointCenter.Bernstein.iter._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.JointCenter.Bernstein.Ladder.q._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): GlnChallenge.Draft.HC.moment._unsafe_rec
+Excluded from kernel replay (unsafe=false, partial=true): _private.Proof.QuadraticCapelli.0.GlnChallenge.Draft.HC.Capelli.rev._unsafe_rec
+5072 distinct declarations are eligible for Lean kernel replay.
+Checked 5080 declarations. No local axioms or direct references to sorryAx or Results.*.
+GlnChallenge.Draft.Rational.correctedFromChallenge
+  Direct sorryAx users reachable from the statement (257)
+  Additional direct sorryAx users in proof dependencies (0)
+
+Combined statement dependencies that refer directly to sorryAx (257)
+  PeriodRingTheory.eig_one
+  PadicHodge.factorPow_comp_completionLevel
+  EtaleCohomologyTheory.instEtaleEh
+  CharactersWithLocalConditions.Gal_anti
+  FontaineMazurTheory.Local.Parameters.AtEll.polynomialGaloisAction_twoPiI
+  GaussianFoundations.Flag.Score.const
+  GaussianFoundations.Integers.Acts.apply_apply
+  GeneralLinearForms.MainStatements₂.norm_pow_sub
+  EtaleCohomologyTheory.instIsRightAdjointSheafEtaleSmallEtaleTopologyModuleCatSheafPushforwardContinuousBcE
+  GaussianFoundations.Flag.instIsFiniteMeasureRealLaw
+  GaussianFoundations.Mat.one_app
+  PeriodRingTheory.fr_ιB
+  PadicHodge.instAwayAinfWithCoefficientsCastRP
+  GaussianFoundations.Lin.Sub.instAddSubgroupClassForallM
+  Maass.Adic.SizeLe.map
+  AutomorphicRepresentationsGL.exists_completion_hom_of_mem_plOv
+  GaussianFoundations.excess_triangle₄
+  PeriodRingTheory.instFactNotIsUnitAlgClosureIntegersCastOfIsFractionRingOfCharPResidueField
+  GaussianFoundations.Ranked.rank_prod
+  GaussianFoundations.Motives.GateOn.mul
+  FontaineMazurTheory.Local.Periods.exists_twoPiI
+  PeriodRingTheory.ultraK
+  PadicHodge.Good.mem
+  GaussianFoundations.Mat.pair_app
+  FontaineMazurTheory.Local.Parameters.AtEll.instAwayBmaxTwoPiIBcris
+  PeriodRingTheory.sharp_kummerCocycle_pflat
+  PadicHodge.G.jD_padicInt_bijective
+  RamanujanSelberg.blk_mul
+  PadicHodge.t_set
+  PadicHodge.Z.associated_tBdRPlus_xi
+  PadicHodge.instAwayAmaxWithCoefficientsCastBmaxPlusWithCoefficients
+  PeriodRingTheory.continuousOn_log_kummerCocycle
+  EtaleCohomologyTheory.etaleBaseChange_map_fst
+  PeriodRingTheory.isInducing_cyclotomicPeriod_mul
+  AutomorphicRepresentationsGL.ev_update_ne
+  PeriodRingTheory.toDeRham_apply_Ainf
+  GaussianFoundations.Motives.Aut.smul_le_smul
+  PeriodRingTheory.instIsDomainGaussNormCompletionRing
+  Maass.Wide.divisor_inf
+  GaussianFoundations.Flag.rk_le_top
+  EtaleCohomologyTheory.e_ext
+  AutomorphicRepresentationsGL.finite_placeLiesOver
+  GaussianFoundations.Ranked.rank_map
+  GaussianFoundations.Mat.sub_app
+  GaussianFoundations.Mat.zero_app
+  GaussianFoundations.Ideles.norm_uniformiser
+  GaussianFoundations.Lin.Map.pair_apply
+  WittGaussValuation.gaussSup_add_mul
+  Maass.Matrices.restrict_act
+  PadicHodge.ker_σ
+  PeriodRingTheory.isDomain_tilt
+  PeriodRingTheory.exists_galoisAction_completion
+  FontaineMazurTheory.Local.Parameters.AtEll.instIsScalarTowerPadicBmaxBcris
+  GaussianFoundations.Lin.Sub.rel_relOfMat
+  GaussianFoundations.Class.HasMap.one
+  PadicHodge.max
+  WittGaussValuation.gaussSup_mul_le
+  PeriodRingTheory.eig_iff
+  BaseChangeAndInduction.QuadraticCharacterInduction.mem_under
+  AutomorphicRepresentationsGL.ev_int
+  PadicHodge.isometry_gal
+  PeriodRingTheory.toDeRham_log_kummerCocycle_pflat
+  FontaineMazurTheory.Local.Periods.instPerfectFieldResidueFieldPadicInt
+  BaseChangeAndInduction.QuadraticCharacterInduction.continuous_iI
+  EtaleCohomologyTheory.shExt
+  PadicHodge.drs
+  GaussianFoundations.Ranked.rank_bot
+  PadicHodge.Mor.morphism_map_ainf
+  GaussianFoundations.Class.closed_top
+  GaussianFoundations.Galois.SubField.ext
+  GaussianFoundations.Lin.Sub.rel_relComp
+  AutomorphicRepresentationsGL.ev_update_self
+  BaseChangeAndInduction.QuadraticCharacterInduction.exists_ideleInclusion
+  PadicHodge.φA_sub
+  FontaineMazurTheory.Local.Periods.fr_algebraMap
+  PeriodRingTheory.instIsUltrametricDistCompletedAlgebraicClosure
+  PeriodRingTheory.isUnit_p_gaussCompletion
+  EtaleCohomologyTheory.shAb_aux
+  IntermediateField.isScalarTower_of_isScalarTower
+  PeriodRingTheory.instCharZeroCompletedAlgebraicClosure
+  PadicHodge.Z.ιp_i
+  EtaleCohomologyTheory.instPreservesFiniteLimitsShPb
+  GaussianFoundations.ht_inf_le
+  GaussianFoundations.ht_comap_le
+  ReciprocityAllWeights.EtaleCohomologyOfVarieties.X_mem
+  SymplecticTransfer.mem_int_iff
+  PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
+  GaussianFoundations.Hom.map_inf
+  WittGaussValuation.gaussValuation_p
+  PadicHodge.instIsAdicCompletePadicComplexIntegers₃SpanSingletonSetCast
+  PeriodRingTheory.norm_sharp_sub_one
+  PadicHodge.compMap_of
+  GaussianFoundations.Mat.nsmul_app
+  PeriodRingTheory.instCompleteSpaceCompletedAlgebraicClosure
+  AutomorphicRepresentationsGL.idele_ext_embeddingComponent
+  EtaleCohomologyTheory.etaleBaseChange_isPullback
+  GaussianFoundations.Galois.SubField.perm_iff
+  GaussianFoundations.Lin.Sub.mem_prod
+  PeriodRingTheory.exists_deRhamPlusAction
+  PadicHodge.good_σ
+  GaussianFoundations.Lin.Map.rel_graph
+  GaussianFoundations.sup_eq_map
+  PeriodRingTheory.Plus.a_q
+  PeriodRingTheory.exists_pFlat₂
+  GaussianFoundations.excess_self₃
+  PeriodRingTheory.toDeRham_injective₂
+  BaseChangeAndInduction.QuadraticCharacterInduction.norm_iL_le_one
+  GaussianFoundations.Class.Closed.inf
+  EtaleCohomologyTheory.instLinearShPb
+  EtaleCohomologyTheory.instIsContinuousEtaleBcESmallEtaleTopology
+  GaussianFoundations.Class.ext
+  AutomorphicRepresentationsGL.instFactCharCusp
+  PadicHodge.instFactNotIsUnitPadicComplexIntegers₃Cast
+  GaussianFoundations.Lin.Map.image_one
+  PadicHodge.J0_map
+  GaussianFoundations.Mat.add_app
+  AutomorphicRepresentationsGL.instNonemptyRp
+  GaussianFoundations.Mat.neg_app
+  PadicHodge.cM_alg
+  SectionsAndComplements.Close.FunctorialLifts.topologicalRingMatrix
+  WittGaussValuation.le_gaussSup_mul
+  PadicHodge.W.isUnit_dD_xB
+  PeriodRingTheory.rad_mem
+  PadicHodge.Mor.P_alg
+  QuaternionForms.PadicAbsoluteGaloisGroup.norm_apply
+  GaussianFoundations.Mat.zsmul_app
+  BaseChangeAndInduction.QuadraticCharacterInduction.iI_ratI_eq_ratI_map
+  PeriodRingTheory.instIsActGalKAlgClosureIntegersCompletedAlgebraicClosure
+  PadicHodge.W.tT_unit
+  LocalCorrespondence.instNumberFieldF
+  PadicHodge.p_ne_zero
+  SymmetricPowerDeduction.GlobalParameters₂.instIsGaloisRatOm
+  WeilDeligneTheory.WeilDeligneRep₂.instNonempty
+  PeriodRingTheory.exists_pow_mul_eq_of_frobenius_fixed
+  PadicHodge.good_φ
+  EtaleCohomologyTheory.instPreservesFiniteColimitsShPb
+  GaussianFoundations.Mat.app_natural
+  GaussianFoundations.Flag.on_Ici
+  GaussianFoundations.Flag.exists_law_map
+  EtaleCohomologyTheory.instAdditiveShPb
+  SymplecticTransfer.infPl
+  PadicHodge.G.algClosureToBdRPlus_padicInt
+  GaussianFoundations.Flag.on_empty
+  PeriodRingTheory.cyclotomicPeriod_spec
+  GaussianFoundations.Lin.Sub.Rel.add
+  GaussianFoundations.rk_nonneg
+  PeriodRingTheory.tB_pow_dvd_of_eigenvector
+  PeriodRingTheory.pflat_ne_zero
+  GaussianFoundations.Flag.ext
+  GaussianFoundations.rk_eq_zero
+  EtaleCohomologyTheory.instAdditiveShPush
+  PadicHodge.instIsLocalizationAcrisMuMonBcris
+  GaussianFoundations.Lin.Map.image_comp
+  GaussianFoundations.Flag.Score.memLp
+  PeriodRingTheory.eq_zero_of_lt
+  PadicHodge.gen_σ
+  PeriodRingTheory.discreteAbsoluteValue_le_pow_iff
+  AutomorphicRepresentationsGL.embeddingComponent_mul
+  PeriodRingTheory.toDeRham_smul₂
+  Maass.Legs.exists_pnorm_eq_pow
+  GaussianFoundations.Class.HasMap.comp
+  GaussianFoundations.Flag.law_univ
+  GaussianFoundations.Lin.Map.ext
+  PadicHodge.ex_iota
+  SymmetricPowerDeduction.instNumberFieldSubtypeOmMemIntermediateFieldRatK
+  GaussianFoundations.closed_neutral
+  PadicHodge.G.ex_alg
+  PeriodRingTheory.exists_toDeRham
+  Maass.Wide.divisor_nonneg
+  PeriodRingTheory.exists_padicToTiltCompletion
+  GaussianFoundations.Flag.on_univ
+  PadicHodge.Z.ex_ell
+  WeilDeligneTheory.Pt.instNumberFieldSubtypeQbMemFldK
+  Maass.Adic.Admissible.map
+  FontaineMazurTheory.Local.Periods.Range.chi_ne_zero
+  GaussianFoundations.Class.Closed.image
+  PeriodRingTheory.log_kummerCocycle_mul
+  BaseChangeAndInduction.LocalBaseChange₃.instCharCusp
+  PadicHodge.W.instAwayBmaxPlusWithCoefficientsTBBmaxInvertT
+  PadicHodge.norm_σC
+  WeilDeligneTheory.isIrr_triv
+  WeilDeligneTheory.exists_over
+  PadicHodge.instIsDomainFl
+  GaussianFoundations.ht_map_le
+  WittGaussValuation.gaussSup_add_le
+  GaussianFoundations.Motives.Aut.rk_smul
+  Maass.Adic.sum_weight
+  PadicHodge.ainfExtension_algebraMap
+  PeriodRingTheory.exists_smul_eq_mul_tilt
+  PadicHodge.instAwayAinfCastAinfP
+  GaussianFoundations.Lin.Sub.Rel.zero
+  PeriodRingTheory.continuous_galois_smul_tiltCompletion
+  GaussianFoundations.Lin.Sub.sup_eq_map
+  PeriodRingTheory.coeff_tiltMap
+  PeriodRingTheory.exists_tiltCompletion_action
+  ArtinAllFields.EF.MC.TupleDescent.DescentTheorem₂.unifGroup
+  PeriodRingTheory.completeK
+  EtaleCohomologyTheory.e_w
+  PeriodRingTheory.toDeRham_frobenius_mem_Bcris
+  GaussianFoundations.excess_eq_zero₂
+  AutomorphicRepresentationsGL.ext_ev
+  WittGaussValuation.gaussValuation_ne_zero
+  GaussianFoundations.Mat.pull_app
+  PadicHodge.iP_mem_M0_of_mem_Acris0
+  GaussianFoundations.exc_nonneg
+  PeriodRingTheory.exists_fr
+  PeriodRingTheory.exists_cyclotomicPeriod_associated
+  PadicHodge.ainfExtension_algebraMap_of_good
+  PeriodRingTheory.exists_tiltValuation
+  PadicHodge.kerP_le
+  GaussianFoundations.Flag.on_mono
+  GaussianFoundations.Ideles.finite_pnorm_le
+  FontaineMazurTheory.Local.Parameters.AtEll.polynomialFrobenius_twoPiI
+  PeriodRingTheory.instIsAlgClosedCompletedAlgebraicClosure
+  PeriodRingTheory.fr_smul
+  GaussianFoundations.neutral_perm
+  PeriodRingTheory.eventually_eq_pow_mul_of_frobenius_fixed
+  GaussianFoundations.Lin.Sub.map_le_iff
+  PadicHodge.G.coef_padicInt₂
+  PadicHodge.mem_padicComplexInt_iff_norm_le_one₃
+  PeriodRingTheory.qp_coe_eq_zp
+  PadicHodge.G.ex_t
+  PadicHodge.wittVector_map_padicInt
+  GaussianFoundations.Class.closed_iInf
+  GaussianFoundations.Motives.GateOn.inv
+  GaussianFoundations.Motives.GateOn.one
+  GaussianFoundations.Motives.Aut.smul_top
+  ArtinAllFields.EF.MC.TupleDescent.DescentTheorem₂.topRing
+  GaussianFoundations.Lin.Sub.rel_relProd
+  GaussianFoundations.Flag.law_Ici
+  PeriodRingTheory.smul_sharp_pFlat₂
+  PadicHodge.W.tBdRPlus_associated_xi
+  PadicHodge.Mor.P_mem
+  GaussianFoundations.Motives.GateOn.mono
+  EtaleCohomologyTheory.instLinearShPush
+  ArchimedeanLanglandsParameter.W_le
+  FontaineMazurTheory.Local.Parameters.AtEll.isUnit_incl
+  PeriodRingTheory.exists_theta
+  GaussianFoundations.Flag.antitone
+  PeriodRingTheory.isC
+  Maass.Adic.liftSize_apply
+  Maass.Adic.weight_cast_pos
+  PeriodRingTheory.smul_ιb
+  PeriodRingTheory.eigenvector_teichmullerLog
+  EtaleCohomologyTheory.instPreservesFiniteLimitsShPush
+  PeriodRingTheory.instAwayWittVectorCastB0
+  PadicHodge.θ_σA
+  EtaleCohomologyTheory.instPreservesFiniteLimitsEtaleBcE
+  Maass.Chart.kernel_map
+  GaussianFoundations.Flag.Score.cases
+  PadicHodge.G.thetaBdR_padicInt
+  GaussianFoundations.Motives.Fields.NumberFieldEmbedding.exists_fibre
+  GaussianFoundations.Ideles.one_lt_pnorm
+  FontaineMazurTheory.charP_residueField_padicInt
+  GaussianFoundations.Class.iInf_apply
+  PadicHodge.G.D_unit
+  GaussianFoundations.Galois.SubField.sInf_apply
+Replaying 107 audit modules with Lean.Kernel.Environment.replay
+#[Proof.WindowOrbit, Proof.FiniteTransport, Proof.OrbitSum, Proof.HeckeCoordinates, Proof.CorrectedReduction, Proof.CentralHecke, Challenge, Proof.NormalizationFix, Proof.Normalization, Proof.KFiniteLie, Proof.JointExtraction, Proof.SliceHecke, Proof.JointCenter, Proof.TraceTransport, Proof.HCTrace, Proof.PacketLift, Proof.QuotientEigenline, Proof.VermaNonzero, Proof.VermaModel, Proof.StableWindow, Proof.AdelicCommutation, Proof.IntegralTranspose, Proof.GelfandHecke, Proof.SplitGL, Proof.SmoothSection, Proof.MixedReal, Proof.RationalPrime, Proof.CenterGrowth, Proof.SmoothMean, Proof.CanonicalMean, Proof.BoundarySystem, Proof.SiegelSampling, Proof.SiegelData, Proof.CuspSampling, Proof.CompactSampling, Proof.Bernstein, Proof.DerivativeFlows, Proof.ArchCenter, Proof.SliceEstimate, Proof.DerivativeGrowth, Proof.CentralConjugation, Proof.ArithmeticCover, Proof.ScalarSystem, Proof.CompactSystem, Proof.QuadraticCapelli, Proof.Capelli, Proof.RealSpectrum, Proof.SiegelReduction, Proof.SiegelShortest, Proof.ReducedSets, Proof.SliceAutBlocks, Proof.LeviBlocks, Proof.RealParabolic, Proof.ReturnLevel, Proof.FiniteTopology, Proof.FiniteAdeles, Proof.ReturnGrowth, Proof.ResidueCells, Proof.RegularSlices, Proof.BlockOrthogonal, Proof.CentralTransport, Proof.PrincipalCharacter, Proof.HCRight, Proof.HCWeyl, Proof.HCLines, Proof.HCCharacter, Proof.ConstantWeight, Proof.HCWeights, Proof.HCMoments, Proof.HCIntegral, Proof.HCTensor, Proof.HCStrings, Proof.LeviBridge, Proof.LeviMean, Proof.FiniteSlices, Proof.RealInduction, Proof.EigenMultiplicity, Proof.CapelliLevi, Proof.BlockExponential, Proof.CapelliSplit, Proof.RationalUnits, Proof.RationalCell, Proof.PrincipalSeries, Proof.PrincipalDerivative, Proof.NormTwistReal, Proof.MonicDivisor, Proof.LocalProjection, Proof.HeckeWindow, Proof.FactorOrbit, Proof.BlockCharacter, Proof.DetProduct, Proof.FactorEquation, Proof.DetPolynomial, Proof.CyclicQuotient, Proof.CuspNormLocal, Proof.Criteria, Proof.CentralIntertwiner, Proof.CapelliWeight, Proof.BlockOrbit, Proof.BlockIdeal, Proof.BlockAlgebra, Proof.BlockGrowth, Proof.ArchUniqueness, Proof.AllRanks, Proof.AdelicReduction, Proof.AdeleCenter, Counterexample]
+Kernel replay succeeded for 3093 declarations.
+Replaying 77 audit modules with Lean.Kernel.Environment.replay
+#[Proof.UnipotentCell, Proof.CuspidalSpan, Proof.FamilySupport, Proof.KernelHecke, Proof.KernelLength, Proof.Obligations, Proof.SatakeFrobenius, Proof.SatakeAgreement, Proof.ProductHecke, Proof.IsobaricWitnesses, Proof.StrongTransfer, Proof.RationalInput, Proof.AdelicQuotient, Proof.ArchComparison, Proof.GlnBridge, Proof.AllSatake, Proof.ReturnForm, Proof.Regularity, Proof.RationalCoordinates, Proof.RationalOutput, Proof.RealAgreement, Proof.PrincipalStability, Proof.OrderedWeights, Proof.RationalWindow, Proof.GeometricSupport, Proof.TermRestriction, Proof.SliceRank, Proof.TermRegular, Proof.CuspBound, Proof.SupportComparison, Proof.TermEigen, Proof.Eigenspaces, Proof.SatakeGeneration, Proof.SatakeSpan, Proof.SatakeSpace, Proof.SatakeUnramified, Proof.SatakeCosets, Proof.SatakeTransform, Proof.SatakePrincipal, Proof.SatakeLine, Proof.HeckeCells, Proof.ResidueMap, Proof.GraphLift, Proof.LocalLattice, Proof.RankOneConclusion, Proof.LineMultiplicity, Proof.CyclicCenter, Proof.OnePower, Proof.LeviTerm, Proof.CuspidalOrdinary, Proof.CuspidalPairing, Proof.RealComparison, Proof.RealMultiplicity, Proof.RealSystem, Proof.ArithmeticRestriction, Proof.RationalDecomposition, Proof.SliceBlocks, Proof.SliceEquation, Proof.ExactOperators, Proof.SliceAut, Proof.Separate, Proof.NormTwistArch, Proof.CuspNorm, Proof.NormTwist, Proof.JointSeries, Proof.HeckeSeries, Proof.BlockHecke, Proof.FullComparison, Proof.ExactSum, Proof.ExactSpectrum, Proof.CuspidalCompletion, Proof.CuspIntegral, Proof.CuspAverage, Proof.ExactCenter, Proof.ExactPolynomial, Proof.ExactInduction, Conditional]
+Kernel replay succeeded for 1986 declarations.

@@ -1,0 +1,28 @@
+name = "gln_langlands_full"
+defaultTargets = ["Unconditional"]
+weakLeanArgs = ["-j2"]
+
+[[require]]
+name = "gln"
+git = "https://github.com/constantterm/gln"
+rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
+
+[[lean_lib]]
+name = "Gln"
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Proof"
+srcDir = ".."
+globs = ["Proof.+"]
+
+[[lean_lib]]
+name = "Conditional"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Unconditional"
+srcDir = "../.."
